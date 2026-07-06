@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find & Print Registration · University ERP</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f0f5fa 0%, #e6edf4 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ----- NAVBAR ----- */
+    .navbar {
+      background: #0b2b4f;
+      padding: 0.8rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #ffb347;
+      box-shadow: 0 4px 12px rgba(0, 20, 40, 0.1);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-brand i {
+      font-size: 2.2rem;
+      color: #ffd966;
+      background: #1e3a5f;
+      padding: 8px;
+      border-radius: 16px;
+    }
+
+    .nav-brand span {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #e3ecf3;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 30px;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: #1e405e;
+      color: white;
+    }
+
+    .nav-links a i {
+      color: #ffb347;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .back-btn {
+      background: #ffb347;
+      color: #0b2b4f;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      background: #ffa01c;
+      transform: translateY(-2px);
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1e405e;
+      padding: 6px 16px;
+      border-radius: 40px;
+      color: white;
+    }
+
+    .user-profile i {
+      color: #ffd966;
+      font-size: 1.3rem;
+    }
+
+    /* ----- MAIN CONTAINER ----- */
+    .main-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .registration-card {
+      max-width: 1200px;
+      width: 100%;
+      background: white;
+      border-radius: 40px;
+      box-shadow: 0 25px 45px -8px rgba(2, 35, 70, 0.2);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    /* Header */
+    .card-header {
+      background: linear-gradient(135deg, #0e3452 0%, #1a486b 100%);
+      padding: 2rem 2.5rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-left h1 i {
+      color: #ffb347;
+      font-size: 2rem;
+    }
+
+    .header-left p {
+      color: #bdd3e8;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    .print-btn {
+      background: #ffb347;
+      color: #0b2b4f;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .print-btn:hover {
+      background: #ffd966;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .print-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Form Section */
+    .form-section {
+      padding: 2.5rem;
+    }
+
+    .info-banner {
+      background: #e8f0fe;
+      border-left: 5px solid #ffb347;
+      padding: 16px 24px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #0b2b4f;
+    }
+
+    .info-banner i {
+      font-size: 1.8rem;
+      color: #ffb347;
+    }
+
+    .info-banner span {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .search-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px 30px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #1a3d5c;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group label i {
+      color: #ffb347;
+      width: 20px;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 14px 18px;
+      border: 2px solid #dde9f2;
+      border-radius: 20px;
+      font-size: 1rem;
+      transition: all 0.2s;
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #ffb347;
+      box-shadow: 0 0 0 4px rgba(255, 179, 71, 0.15);
+    }
+
+    .form-group input::placeholder {
+      color: #a0bedd;
+    }
+
+    .form-actions {
+      grid-column: span 2;
+      display: flex;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .find-btn {
+      background: #0b2b4f;
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .find-btn:hover {
+      background: #1a486b;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(11, 43, 79, 0.2);
+    }
+
+    .reset-btn {
+      background: #f0f5fa;
+      color: #1a3d5c;
+      border: 2px solid #dde9f2;
+      padding: 16px 32px;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s;
+    }
+
+    .reset-btn:hover {
+      background: white;
+      border-color: #ffb347;
+    }
+
+    /* Results Section */
+    .results-section {
+      margin-top: 30px;
+      display: none;
+    }
+
+    .results-section.show {
+      display: block;
+    }
+
+    .student-detail-card {
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+      border-radius: 28px;
+      border: 2px solid #e3ecf3;
+      overflow: hidden;
+    }
+
+    .student-header {
+      background: #0e3452;
+      padding: 20px 28px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .student-header h3 {
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .registration-status {
+      background: #2e7d32;
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .student-body {
+      padding: 28px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px 30px;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .detail-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6b8a9e;
+      font-weight: 600;
+    }
+
+    .detail-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0b2b4f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .detail-value i {
+      color: #ffb347;
+      font-size: 1.1rem;
+    }
+
+    .additional-info {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 2px dashed #dde9f2;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+
+    .info-label {
+      color: #6b8a9e;
+      font-weight: 500;
+    }
+
+    .info-value {
+      font-weight: 600;
+      color: #1a3d5c;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+
+    .print-detail-btn {
+      background: #0b2b4f;
+      color: white;
+      border: none;
+    }
+
+    .print-detail-btn:hover {
+      background: #1a486b;
+    }
+
+    .download-btn {
+      background: white;
+      color: #0b2b4f;
+      border: 2px solid #0b2b4f;
+    }
+
+    .download-btn:hover {
+      background: #f0f5fa;
+    }
+
+    .no-result {
+      background: #fee9e7;
+      color: #b81b1b;
+      padding: 20px 28px;
+      border-radius: 20px;
+      text-align: center;
+      border-left: 5px solid #d32f2f;
+    }
+
+    /* Print Styles */
+    @media print {
+      .navbar, .form-section, .action-buttons, .back-btn, .print-btn {
+        display: none !important;
+      }
+      
+      .registration-card {
+        box-shadow: none;
+        border: 2px solid #0b2b4f;
+      }
+      
+      .card-header {
+        background: #0b2b4f !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      
+      .student-detail-card {
+        break-inside: avoid;
+      }
+      
+      .results-section {
+        display: block !important;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .search-form {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+      .form-actions {
+        grid-column: span 1;
+        flex-direction: column;
+      }
+      .detail-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .navbar {
+        padding: 0.8rem 1.5rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .additional-info {
+        grid-template-columns: 1fr;
+      }
+      .card-header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+    }
+
+    /* Loading animation */
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Example data hint */
+    .example-hint {
+      font-size: 0.85rem;
+      color: #6b8a9e;
+      margin-top: 6px;
+    }
+
+    .example-hint i {
+      color: #ffb347;
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <i class="fas fa-university"></i>
+    <span>UniversityERP <small style="color:#bdd3e8; font-size:0.8rem;">· Registration</small></span>
+  </div>
+  
+  <div class="nav-links">
+    <a href="#"><i class="fas fa-home"></i> Dashboard</a>
+    <a href="#"><i class="fas fa-users"></i> Students</a>
+    <a href="#"><i class="fas fa-file-alt"></i> Registration</a>
+    <a href="#"><i class="fas fa-print"></i> Print</a>
+  </div>
+  
+  <div class="nav-right">
+    <button class="back-btn" onclick="history.back()">
+      <i class="fas fa-arrow-left"></i> Back
+    </button>
+    <div class="user-profile">
+      <i class="fas fa-user-circle"></i>
+      <span>Registrar Office</span>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main-container">
+  <div class="registration-card">
+    
+    <!-- Header -->
+    <div class="card-header">
+      <div class="header-left">
+        <h1>
+          <i class="fas fa-search"></i>
+          Find & Print Registration Detail
+        </h1>
+        <p>Click here, To Find the student registration detail.</p>
+      </div>
+      <button class="print-btn" id="quickPrintBtn" onclick="quickPrint()" disabled>
+        <i class="fas fa-print"></i> Print Registration
+      </button>
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-section">
+      <div class="info-banner">
+        <i class="fas fa-info-circle"></i>
+        <span>Enter the student details below to search for registration information. All fields are required for accurate results.</span>
+      </div>
+
+      <form id="registrationForm" class="search-form" onsubmit="return false;">
+        
+        <!-- Program/Class -->
+        <div class="form-group">
+          <label><i class="fas fa-graduation-cap"></i> Program/Class <span style="color: #d32f2f;">*</span></label>
+          <select id="program" required>
+            <option value="">Select Program/Class</option>
+            <option value="B.Tech CSE">B.Tech - Computer Science Engineering</option>
+            <option value="B.Tech ECE">B.Tech - Electronics & Communication</option>
+            <option value="B.Tech ME">B.Tech - Mechanical Engineering</option>
+            <option value="B.Tech CE">B.Tech - Civil Engineering</option>
+            <option value="BCA">BCA - Bachelor of Computer Applications</option>
+            <option value="MCA">MCA - Master of Computer Applications</option>
+            <option value="MBA">MBA - Master of Business Administration</option>
+            <option value="BBA">BBA - Bachelor of Business Administration</option>
+            <option value="B.Sc CS">B.Sc - Computer Science</option>
+            <option value="M.Sc DS">M.Sc - Data Science</option>
+          </select>
+          <div class="example-hint"><i class="far fa-lightbulb"></i> Example: B.Tech CSE</div>
+        </div>
+
+        <!-- Semester/Section -->
+        <div class="form-group">
+          <label><i class="fas fa-layer-group"></i> Semester/Section <span style="color: #d32f2f;">*</span></label>
+          <select id="semester" required>
+            <option value="">Select Semester/Section</option>
+            <option value="1st Sem (A)">1st Semester (Section A)</option>
+            <option value="1st Sem (B)">1st Semester (Section B)</option>
+            <option value="2nd Sem (A)">2nd Semester (Section A)</option>
+            <option value="2nd Sem (B)">2nd Semester (Section B)</option>
+            <option value="3rd Sem (A)">3rd Semester (Section A)</option>
+            <option value="3rd Sem (B)">3rd Semester (Section B)</option>
+            <option value="4th Sem (A)">4th Semester (Section A)</option>
+            <option value="4th Sem (B)">4th Semester (Section B)</option>
+            <option value="5th Sem (A)">5th Semester (Section A)</option>
+            <option value="5th Sem (B)">5th Semester (Section B)</option>
+            <option value="6th Sem (A)">6th Semester (Section A)</option>
+            <option value="6th Sem (B)">6th Semester (Section B)</option>
+            <option value="7th Sem">7th Semester</option>
+            <option value="8th Sem">8th Semester</option>
+          </select>
+          <div class="example-hint"><i class="far fa-lightbulb"></i> Example: 3rd Sem (A)</div>
+        </div>
+
+        <!-- Batch -->
+        <div class="form-group">
+          <label><i class="fas fa-calendar-alt"></i> Batch <span style="color: #d32f2f;">*</span></label>
+          <select id="batchYear" required>
+            <option value="">Select Batch Year</option>
+            <option value="2020-2024">2020-2024</option>
+            <option value="2021-2025">2021-2025</option>
+            <option value="2022-2026">2022-2026</option>
+            <option value="2023-2027">2023-2027</option>
+            <option value="2024-2028">2024-2028</option>
+          </select>
+        </div>
+
+        <!-- Select Batch (Additional dropdown as requested) -->
+        <div class="form-group">
+          <label><i class="fas fa-users"></i> Select Batch <span style="color: #d32f2f;">*</span></label>
+          <select id="selectBatch" required>
+            <option value="">Select Batch Group</option>
+            <option value="Morning">Morning Batch</option>
+            <option value="Afternoon">Afternoon Batch</option>
+            <option value="Evening">Evening Batch</option>
+            <option value="Weekend">Weekend Batch</option>
+          </select>
+        </div>
+
+        <!-- Reg.No. -->
+        <div class="form-group">
+          <label><i class="fas fa-id-card"></i> Reg.No. <span style="color: #d32f2f;">*</span></label>
+          <input type="text" id="regNumber" placeholder="Enter Registration Number" required>
+          <div class="example-hint"><i class="far fa-lightbulb"></i> Try: REG2024001 or REG2024002</div>
+        </div>
+
+        <!-- ID. 1 (Additional ID field as requested) -->
+        <div class="form-group">
+          <label><i class="fas fa-id-badge"></i> ID. 1 <span style="color: #d32f2f;">*</span></label>
+          <input type="text" id="id1" placeholder="Enter ID 1 (e.g., Student ID)" required>
+          <div class="example-hint"><i class="far fa-lightbulb"></i> Try: STU2024001 or STU2024002</div>
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="form-group">
+          <label><i class="fas fa-calendar"></i> Date of Birth <span style="color: #d32f2f;">*</span></label>
+          <input type="date" id="dob" required>
+          <div class="example-hint"><i class="far fa-lightbulb"></i> Format: DD/MM/YYYY</div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button type="submit" class="find-btn" id="findBtn" onclick="findRegistration()">
+            <i class="fas fa-search"></i> Find Registration
+          </button>
+          <button type="button" class="reset-btn" onclick="resetForm()">
+            <i class="fas fa-redo-alt"></i> Reset All Fields
+          </button>
+        </div>
+      </form>
+
+      <!-- Results Section -->
+      <div class="results-section" id="resultsSection">
+        <div id="resultsContent">
+          <!-- Results will be dynamically loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Sample student database (in production, this would come from backend)
+  const studentDatabase = [
+    {
+      regNumber: 'REG2024001',
+      id1: 'STU2024001',
+      dob: '2005-03-15',
+      program: 'B.Tech CSE',
+      semester: '3rd Sem (A)',
+      batchYear: '2022-2026',
+      selectBatch: 'Morning',
+      fullName: 'Alex Rivera',
+      fatherName: 'Michael Rivera',
+      motherName: 'Sarah Rivera',
+      email: 'alex.rivera@unierp.edu',
+      phone: '+1 (555) 123-4567',
+      address: '123 University Ave, Campus City, ST 12345',
+      admissionDate: '2022-08-15',
+      registrationStatus: 'Active',
+      registrationDate: '2022-07-20',
+      feeStatus: 'Paid',
+      photo: null
+    },
+    {
+      regNumber: 'REG2024002',
+      id1: 'STU2024002',
+      dob: '2004-08-22',
+      program: 'BCA',
+      semester: '4th Sem (B)',
+      batchYear: '2022-2026',
+      selectBatch: 'Afternoon',
+      fullName: 'Emma Watson',
+      fatherName: 'Robert Watson',
+      motherName: 'Linda Watson',
+      email: 'emma.watson@unierp.edu',
+      phone: '+1 (555) 987-6543',
+      address: '456 College Street, Campus City, ST 12345',
+      admissionDate: '2022-08-15',
+      registrationStatus: 'Active',
+      registrationDate: '2022-07-18',
+      feeStatus: 'Paid',
+      photo: null
+    },
+    {
+      regNumber: 'REG2024003',
+      id1: 'STU2024003',
+      dob: '2005-11-30',
+      program: 'MBA',
+      semester: '2nd Sem (A)',
+      batchYear: '2023-2027',
+      selectBatch: 'Evening',
+      fullName: 'John Smith',
+      fatherName: 'David Smith',
+      motherName: 'Mary Smith',
+      email: 'john.smith@unierp.edu',
+      phone: '+1 (555) 456-7890',
+      address: '789 Business Park, Campus City, ST 12345',
+      admissionDate: '2023-08-20',
+      registrationStatus: 'Active',
+      registrationDate: '2023-07-25',
+      feeStatus: 'Pending',
+      photo: null
+    }
+  ];
+
+  // Find registration function
+  function findRegistration() {
+    const program = document.getElementById('program').value;
+    const semester = document.getElementById('semester').value;
+    const batchYear = document.getElementById('batchYear').value;
+    const selectBatch = document.getElementById('selectBatch').value;
+    const regNumber = document.getElementById('regNumber').value.trim().toUpperCase();
+    const id1 = document.getElementById('id1').value.trim().toUpperCase();
+    const dob = document.getElementById('dob').value;
+
+    // Validate all fields
+    if (!program || !semester || !batchYear || !selectBatch || !regNumber || !id1 || !dob) {
+      alert('⚠️ Please fill in all required fields to search for registration details.');
+      return;
+    }
+
+    // Show loading state
+    const findBtn = document.getElementById('findBtn');
+    const originalText = findBtn.innerHTML;
+    findBtn.innerHTML = '<span class="loading-spinner"></span> Searching...';
+    findBtn.disabled = true;
+
+    // Simulate search delay
+    setTimeout(() => {
+      // Search for student
+      const student = studentDatabase.find(s => 
+        s.regNumber === regNumber && 
+        s.id1 === id1 && 
+        s.dob === dob &&
+        s.program === program &&
+        s.batchYear === batchYear &&
+        s.selectBatch === selectBatch
+      );
+
+      const resultsSection = document.getElementById('resultsSection');
+      const resultsContent = document.getElementById('resultsContent');
+      const quickPrintBtn = document.getElementById('quickPrintBtn');
+
+      if (student) {
+        // Check if semester matches (optional, for exact match)
+        const semesterMatch = student.semester === semester;
+        
+        // Display results
+        resultsContent.innerHTML = generateStudentDetailHTML(student, semesterMatch);
+        resultsSection.classList.add('show');
+        quickPrintBtn.disabled = false;
+        
+        // Scroll to results
+        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        // No results found
+        resultsContent.innerHTML = `
+          <div class="no-result">
+            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+            <h3 style="margin-bottom: 10px;">No Registration Found</h3>
+            <p>No student record matches the provided information.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Please verify all fields and try again.</p>
+            <p style="margin-top: 15px; font-size: 0.85rem; color: #6b8a9e;">
+              <i class="far fa-lightbulb"></i> Try these test credentials:<br>
+              Reg.No: REG2024001 | ID.1: STU2024001 | DOB: 2005-03-15 | Program: B.Tech CSE | Batch: 2022-2026 | Select Batch: Morning
+            </p>
+          </div>
+        `;
+        resultsSection.classList.add('show');
+        quickPrintBtn.disabled = true;
+      }
+
+      // Reset button
+      findBtn.innerHTML = originalText;
+      findBtn.disabled = false;
+    }, 800);
+  }
+
+  // Generate student detail HTML
+  function generateStudentDetailHTML(student, semesterMatch) {
+    const age = calculateAge(student.dob);
+    
+    return `
+      <div class="student-detail-card">
+        <div class="student-header">
+          <h3>
+            <i class="fas fa-user-graduate"></i>
+            ${student.fullName}
+          </h3>
+          <span class="registration-status">
+            <i class="fas fa-check-circle"></i> Registration: ${student.registrationStatus}
+          </span>
+        </div>
+        
+        <div class="student-body">
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-id-card"></i> Registration No.</span>
+              <span class="detail-value">${student.regNumber}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-id-badge"></i> Student ID (ID.1)</span>
+              <span class="detail-value">${student.id1}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-calendar"></i> Date of Birth</span>
+              <span class="detail-value">${formatDate(student.dob)} (Age: ${age})</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-graduation-cap"></i> Program/Class</span>
+              <span class="detail-value">${student.program}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-layer-group"></i> Semester/Section</span>
+              <span class="detail-value">
+                ${student.semester}
+                ${!semesterMatch ? '<span style="font-size:0.8rem; color:#e65100; margin-left:8px;">(Partial match)</span>' : ''}
+              </span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-calendar-alt"></i> Batch</span>
+              <span class="detail-value">${student.batchYear} (${student.selectBatch})</span>
+            </div>
+          </div>
+          
+          <div class="additional-info">
+            <div>
+              <div class="info-row">
+                <span class="info-label">Full Name:</span>
+                <span class="info-value">${student.fullName}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Father's Name:</span>
+                <span class="info-value">${student.fatherName}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Mother's Name:</span>
+                <span class="info-value">${student.motherName}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span class="info-value">${student.email}</span>
+              </div>
+            </div>
+            <div>
+              <div class="info-row">
+                <span class="info-label">Phone:</span>
+                <span class="info-value">${student.phone}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Admission Date:</span>
+                <span class="info-value">${formatDate(student.admissionDate)}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Registration Date:</span>
+                <span class="info-value">${formatDate(student.registrationDate)}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Fee Status:</span>
+                <span class="info-value" style="color: ${student.feeStatus === 'Paid' ? '#2e7d32' : '#e65100'};">${student.feeStatus}</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="info-row" style="margin-top: 20px;">
+            <span class="info-label">Address:</span>
+            <span class="info-value">${student.address}</span>
+          </div>
+          
+          <div class="action-buttons">
+            <button class="action-btn print-detail-btn" onclick="printRegistrationDetail()">
+              <i class="fas fa-print"></i> Print Registration Detail
+            </button>
+            <button class="action-btn download-btn" onclick="downloadRegistrationPDF()">
+              <i class="fas fa-download"></i> Download as PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Helper functions
+  function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  function calculateAge(dobString) {
+    const dob = new Date(dobString);
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const monthDiff = today.getMonth() - dob.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+      age--;
+    }
+    return age;
+  }
+
+  function resetForm() {
+    document.getElementById('registrationForm').reset();
+    document.getElementById('resultsSection').classList.remove('show');
+    document.getElementById('quickPrintBtn').disabled = true;
+  }
+
+  function quickPrint() {
+    if (document.getElementById('resultsSection').classList.contains('show')) {
+      window.print();
+    }
+  }
+
+  function printRegistrationDetail() {
+    window.print();
+  }
+
+  function downloadRegistrationPDF() {
+    alert('📄 PDF Download: In production, this would generate a PDF of the registration details.\n\nRegistration details are ready for download.');
+    
+    // In a real implementation, you would use a library like jsPDF
+    const student = studentDatabase.find(s => 
+      s.regNumber === document.getElementById('regNumber').value.trim().toUpperCase()
+    );
+    
+    if (student) {
+      console.log('Downloading registration for:', student.fullName);
+    }
+  }
+
+  function goBack() {
+    if (confirm('Return to Dashboard?')) {
+      alert('← Returning to Dashboard...');
+      // In production: window.location.href = 'dashboard.html';
+    }
+  }
+
+  // Auto-fill with example data for testing (double-click on header)
+  document.querySelector('.header-left h1').addEventListener('dblclick', function() {
+    document.getElementById('program').value = 'B.Tech CSE';
+    document.getElementById('semester').value = '3rd Sem (A)';
+    document.getElementById('batchYear').value = '2022-2026';
+    document.getElementById('selectBatch').value = 'Morning';
+    document.getElementById('regNumber').value = 'REG2024001';
+    document.getElementById('id1').value = 'STU2024001';
+    document.getElementById('dob').value = '2005-03-15';
+    
+    // Show hint
+    alert('✅ Test data loaded! Click "Find Registration" to search.');
+  });
+
+  // Initialize date input with max as today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('dob').setAttribute('max', today);
+  
+  // Add keyboard shortcut (Ctrl+Enter to search)
+  document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && e.key === 'Enter') {
+      findRegistration();
+    }
+  });
+
+  console.log('📋 Find & Print Registration page loaded. Double-click the title to load test data.');
+</script>
+
+</body>
+</html>

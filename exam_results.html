@@ -1,0 +1,734 @@
+<!-- PHP content removed -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Results Management · University ERP</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; }
+    body { background: #f0f2f5; display: flex; flex-direction: column; min-height: 100vh; }
+    
+    .top-header { background: #0b2b4f; padding: 0.5rem 2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #ffb347; position: sticky; top: 0; z-index: 100; }
+    .logo-area { display: flex; align-items: center; gap: 10px; }
+    .logo-area i { font-size: 2rem; color: #ffd966; }
+    .logo-area h1 { color: white; font-size: 1.5rem; font-weight: 600; }
+    .search-area { display: flex; align-items: center; background: white; border-radius: 40px; padding: 5px 5px 5px 20px; min-width: 350px; }
+    .search-area i { color: #6b8a9e; }
+    .search-area input { border: none; outline: none; padding: 10px 15px; font-size: 0.9rem; width: 100%; }
+    .search-area button { background: #ffb347; border: none; padding: 8px 20px; border-radius: 40px; color: #0b2b4f; font-weight: 600; cursor: pointer; }
+    .admin-control { display: flex; align-items: center; gap: 20px; }
+    .admin-badge { display: flex; align-items: center; gap: 8px; background: #1e405e; padding: 8px 16px; border-radius: 40px; color: white; }
+    .admin-badge a { text-decoration: none; color: white; display: flex; align-items: center; gap: 8px; }
+    .logout-btn { background: #d32f2f; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 6px; text-decoration: none; }
+    
+    .main-layout { display: flex; flex: 1; }
+    .sidebar { width: 280px; background: #0b2b4f; box-shadow: 2px 0 10px rgba(0,0,0,0.05); padding: 1.5rem 0.5rem; overflow-y: auto; max-height: calc(100vh - 65px); position: sticky; top: 65px; }
+    .sidebar-section { margin-bottom: 15px; }
+    .sidebar-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: white; padding: 0 12px 8px; font-weight: 600; }
+    .sidebar-menu { list-style: none; }
+    .module-group { margin-bottom: 2px; }
+    .module-group summary { list-style: none; cursor: pointer; }
+    .module-group summary::-webkit-details-marker { display: none; }
+    .module-group summary .menu-link { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; color: #ffb347; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.15s; }
+    .module-group summary .menu-link i { width: 22px; font-size: 1.1rem; color: #ffb347; }
+    .module-group summary .menu-link .arrow { margin-left: auto; font-size: 0.7rem; transition: transform 0.2s; }
+    .module-group[open] summary .menu-link .arrow { transform: rotate(90deg); }
+    .module-group summary .menu-link:hover { background: #f0f5fa; color: #0b2b4f; }
+    .module-submenu { margin-left: 34px; margin-top: 5px; margin-bottom: 8px; }
+    .module-submenu a { display: flex; align-items: center; gap: 10px; padding: 8px 12px; font-size: 0.8rem; color: #5a7a8e; text-decoration: none; border-radius: 10px; transition: all 0.15s; }
+    .module-submenu a i { font-size: 0.7rem; color: #ffb347; width: 14px; }
+    .module-submenu a:hover { background: #e8f0fe; color: #0b2b4f; }
+    .simple-menu-item a { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; color: #ffb347; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.15s; }
+    .simple-menu-item a i { width: 22px; font-size: 1.1rem; color: #ffb347; }
+    .simple-menu-item a:hover { background: #f0f5fa; color: #0b2b4f; }
+    .simple-menu-item a.active { background: #1e405e; color: white; }
+    
+    .content-area { flex: 1; padding: 1.5rem 2rem; background: #f0f2f5; overflow-y: auto; }
+    .welcome-banner { background: linear-gradient(135deg, #0e3452 0%, #1a486b 100%); border-radius: 24px; padding: 1.5rem 2rem; margin-bottom: 25px; color: white; display: flex; align-items: center; justify-content: space-between; }
+    .welcome-text h2 { font-size: 1.5rem; margin-bottom: 5px; }
+    .welcome-icon i { font-size: 3rem; color: #ffd966; }
+    
+    .stats-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; margin-bottom: 25px; }
+    .stat-box { background: white; border-radius: 20px; padding: 1rem; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid #e8ecf0; }
+    .stat-info h4 { font-size: 0.7rem; color: #6b8a9e; margin-bottom: 5px; text-transform: uppercase; }
+    .stat-info h3 { font-size: 1.5rem; font-weight: 700; color: #0b2b4f; }
+    .stat-icon { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+    
+    .card { background: white; border-radius: 24px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid #e8ecf0; margin-bottom: 25px; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 10px; }
+    .card-header h3 { color: #0b2b4f; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .card-header h3 i { color: #ffb347; }
+    
+    .alert { padding: 12px 18px; border-radius: 16px; margin-bottom: 20px; font-size: 0.9rem; }
+    .alert-success { background: #e8f5e9; color: #2e7d32; border-left: 4px solid #2e7d32; }
+    .alert-error { background: #ffebee; color: #c62828; border-left: 4px solid #c62828; }
+    
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full-width { grid-column: span 3; }
+    .form-group label { font-weight: 600; color: #1a3d5c; font-size: 0.85rem; }
+    .form-group label i { color: #ffb347; margin-right: 5px; }
+    .form-group input, .form-group select { padding: 10px 14px; border: 1px solid #e0e9f0; border-radius: 12px; font-size: 0.9rem; background: white; }
+    
+    .marks-group { background: #f8fafc; padding: 15px; border-radius: 16px; margin-top: 10px; }
+    .marks-title { font-weight: 600; color: #0b2b4f; margin-bottom: 15px; font-size: 0.9rem; }
+    .marks-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+    
+    .btn { padding: 10px 24px; border-radius: 30px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; border: none; font-size: 0.9rem; text-decoration: none; }
+    .btn-primary { background: #0b2b4f; color: white; }
+    .btn-success { background: #2e7d32; color: white; }
+    .btn-danger { background: #d32f2f; color: white; }
+    .btn-warning { background: #ffb347; color: #0b2b4f; }
+    .btn-info { background: #1565c0; color: white; }
+    .btn-outline { background: transparent; border: 1px solid #dde9f2; color: #3d5a73; }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    
+    .filter-bar { display: flex; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; align-items: flex-end; }
+    .filter-group { display: flex; flex-direction: column; gap: 5px; }
+    .filter-group label { font-size: 0.7rem; font-weight: 600; color: #6b8a9e; text-transform: uppercase; }
+    .filter-group input, .filter-group select { padding: 8px 12px; border: 1px solid #e0e9f0; border-radius: 12px; font-size: 0.85rem; min-width: 140px; }
+    
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #f8fafc; padding: 14px 12px; text-align: left; font-weight: 600; color: #1a3d5c; font-size: 0.75rem; text-transform: uppercase; border-bottom: 2px solid #e0e9f0; position: sticky; top: 0; }
+    td { padding: 14px 12px; border-bottom: 1px solid #eef2f6; color: #3d5a73; font-size: 0.85rem; }
+    tr:hover { background: #f8fafc; }
+    
+    .badge { padding: 4px 10px; border-radius: 30px; font-size: 0.7rem; font-weight: 600; display: inline-block; }
+    .badge-success { background: #e8f5e9; color: #2e7d32; }
+    .badge-warning { background: #fff3e0; color: #e65100; }
+    .badge-danger { background: #ffebee; color: #c62828; }
+    .badge-info { background: #e3f2fd; color: #1565c0; }
+    .badge-secondary { background: #f5f5f5; color: #757575; }
+    
+    .action-icons { display: flex; gap: 8px; }
+    .action-icon { width: 32px; height: 32px; border-radius: 8px; border: none; background: #f0f5fa; color: #3d5a73; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.2s; }
+    .action-icon:hover { background: #0b2b4f; color: white; transform: translateY(-2px); }
+    
+    .empty-state { text-align: center; padding: 60px 20px; color: #6b8a9e; }
+    .empty-state i { font-size: 4rem; margin-bottom: 15px; opacity: 0.4; }
+    
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+    .modal-content { background: white; border-radius: 24px; padding: 2rem; max-width: 900px; width: 90%; max-height: 85vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .modal-header h3 { color: #0b2b4f; }
+    .close-modal { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #6b8a9e; }
+    
+    .checkbox-group { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .checkbox-group input { width: 18px; height: 18px; cursor: pointer; }
+    
+    .bulk-actions { display: flex; gap: 10px; margin-bottom: 15px; align-items: center; flex-wrap: wrap; }
+    .select-all { display: flex; align-items: center; gap: 8px; }
+    
+    @media (max-width: 1200px) { .form-grid { grid-template-columns: repeat(2, 1fr); } .stats-row { grid-template-columns: repeat(3, 1fr); } .marks-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) { .sidebar { display: none; } .stats-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px) { .search-area { min-width: 200px; } .top-header { flex-wrap: wrap; gap: 10px; } .content-area { padding: 1rem; } .filter-bar { flex-direction: column; } .filter-group { width: 100%; } }
+  </style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="logo-area">
+    <i class="fas fa-university"></i>
+    <h1>University ERP <span>Results</span></h1>
+  </div>
+  <div class="search-area">
+    <i class="fas fa-search"></i>
+    <input type="text" placeholder="Search Students, Reg Number...">
+    <button type="button">Search</button>
+  </div>
+  <div class="admin-control">
+    <div class="admin-badge"><a href="admincontrol.html"><i class="fas fa-user-shield"></i><span>Admin Control</span></a></div>
+    <a href="index.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</header>
+
+<div class="main-layout">
+  <!-- LEFT SIDEBAR - COMPLETE VERSION -->
+  <aside class="sidebar">
+    <!-- Dashboard Link -->
+    <div class="sidebar-section">
+      <ul class="sidebar-menu">
+        <li class="simple-menu-item">
+          <a href="dashboard.html">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ALL 18 MODULES -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">📋 All Modules (18)</div>
+      <ul class="sidebar-menu">
+        
+        <!-- 1. Web CMS / Add Course -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <a href="addcourse.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; width: 100%;"></a>
+                  <i class="fas fa-globe"></i>
+                  <span>Add Course</span>
+                  <i class="fas fa-chevron-right arrow" style="margin-left: auto;"></i>
+                </a>
+              </span>
+            </summary>
+          </details>
+        </li>
+
+        <!-- 2. Front Desk -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-desktop"></i>
+                <span>Front Desk</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#frontdesk-visitor"><i class="fas fa-user-plus"></i> Visitor Log</a>
+              <a href="#frontdesk-inquiry"><i class="fas fa-question-circle"></i> Inquiry</a>
+              <a href="#frontdesk-call-log"><i class="fas fa-phone"></i> Call Log</a>
+              <a href="#frontdesk-postal"><i class="fas fa-envelope"></i> Postal</a>
+              <a href="#frontdesk-complaint"><i class="fas fa-exclamation"></i> Complaint</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 3. Student & Staff -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-users"></i>
+                <span>Student & Staff</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="student-registration.html"><i class="fas fa-user-graduate"></i> Student Registration</a>
+              <a href="guardian-registration.html"><i class="fas fa-user-shield"></i> Guardian Registration</a>
+              <a href="staff-registration.html"><i class="fas fa-chalkboard-user"></i> Staff Registration</a>
+              <a href="#student-staff-directory"><i class="fas fa-address-book"></i> Directory</a>
+              <a href="#student-staff-idcard"><i class="fas fa-id-card"></i> ID Card</a>
+              <a href="#student-staff-disable"><i class="fas fa-user-slash"></i> Disable Reason</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 4. Account -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <a href="account.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; width: 100%;">
+                  <i class="fas fa-calculator"></i>
+                  <span>Account</span>
+                  <i class="fas fa-chevron-right arrow" style="margin-left: auto;"></i>
+                </a>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="feescollection.html"><i class="fas fa-money-bill"></i> Fees Collection</a>
+              <a href="#account-salary"><i class="fas fa-hand-holding-usd"></i> Staff Payroll</a>
+              <a href="#account-transaction"><i class="fas fa-exchange-alt"></i> Transaction</a>
+              <a href="#account-ledger"><i class="fas fa-book"></i> Ledger</a>
+              <a href="#account-bank"><i class="fas fa-university"></i> Bank Account</a>
+              <a href="#account-report"><i class="fas fa-chart-bar"></i> Reports</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 5. Inventory -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <a href="inventory.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; width: 100%;">
+                  <i class="fas fa-boxes"></i>
+                  <span>Inventory</span>
+                  <i class="fas fa-chevron-right arrow" style="margin-left: auto;"></i>
+                </a>
+              </span>
+            </summary>
+          </details>
+        </li>
+
+        <!-- 6. Library -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-book"></i>
+                <span>Library</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="library.html"><i class="fas fa-book-open"></i> Books</a>
+              <a href="issue_books.html"><i class="fas fa-bookmark"></i> Issue Book</a>
+              <a href="return_books.html"><i class="fas fa-undo"></i> Return Book</a>
+              <a href="library_members.html"><i class="fas fa-users"></i> Members</a>
+              <a href="#library-fine"><i class="fas fa-coins"></i> Fine</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 7. Attendance -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-calendar-check"></i>
+                <span>Attendance</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="student_attendance.html"><i class="fas fa-user-graduate"></i> Student Attendance</a>
+              <a href="staff_attendance.html"><i class="fas fa-user-tie"></i> Staff Attendance</a>
+              <a href="attendance_report.html"><i class="fas fa-chart-line"></i> Report</a>
+              <a href="holidays.html"><i class="fas fa-calendar"></i> Holiday</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 8. Exam (ACTIVE - Results page) -->
+        <li class="module-group">
+          <details open>
+            <summary>
+              <span class="menu-link" style="background: #1e405e; color: white;">
+                <i class="fas fa-file-alt"></i>
+                <span>Exam</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="exam_schedule.html"><i class="fas fa-calendar-alt"></i> Schedule</a>
+              <a href="exam_mark_ledger.html"><i class="fas fa-pencil-alt"></i> Marks Entry</a>
+              <a href="exam_results.html" style="background: #e8f0fe; color: #0b2b4f; font-weight: 500;"><i class="fas fa-trophy"></i> Results</a>
+              <a href="offline_upload_results.html"><i class="fas fa-file-excel"></i> Offline Result</a>
+              <a href="#exam-admit"><i class="fas fa-ticket-alt"></i> Admit Card</a>
+              <a href="#exam-routine"><i class="fas fa-clock"></i> Routine</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 9. Certificate -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-certificate"></i>
+                <span>Certificate</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#certificate-issue"><i class="fas fa-print"></i> Issue Certificate</a>
+              <a href="#certificate-history"><i class="fas fa-history"></i> Issue History</a>
+              <a href="#certificate-bonafide"><i class="fas fa-file"></i> Bonafide</a>
+              <a href="#certificate-character"><i class="fas fa-user-check"></i> Character</a>
+              <a href="#certificate-transfer"><i class="fas fa-exchange-alt"></i> Transfer</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 10. Hostel -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-building"></i>
+                <span>Hostel</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#hostel-rooms"><i class="fas fa-door-open"></i> Rooms</a>
+              <a href="#hostel-resident"><i class="fas fa-user"></i> Residents</a>
+              <a href="#hostel-allocation"><i class="fas fa-bed"></i> Room Allocation</a>
+              <a href="#hostel-fees"><i class="fas fa-money-bill"></i> Hostel Fees</a>
+              <a href="#hostel-mess"><i class="fas fa-utensils"></i> Mess/Food</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 11. Transport -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-bus"></i>
+                <span>Transport</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#transport-vehicle"><i class="fas fa-bus-alt"></i> Vehicles</a>
+              <a href="#transport-route"><i class="fas fa-route"></i> Routes</a>
+              <a href="#transport-student"><i class="fas fa-users"></i> Students</a>
+              <a href="#transport-staff"><i class="fas fa-user-tie"></i> Staff</a>
+              <a href="#transport-fees"><i class="fas fa-ticket-alt"></i> Transport Fees</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 12. Assignment -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-tasks"></i>
+                <span>Assignment</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#assignment-create"><i class="fas fa-plus-circle"></i> Create</a>
+              <a href="#assignment-list"><i class="fas fa-list"></i> All Assignments</a>
+              <a href="#assignment-submit"><i class="fas fa-upload"></i> Submissions</a>
+              <a href="#assignment-grade"><i class="fas fa-star"></i> Grading</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 13. Application -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-file-signature"></i>
+                <span>Application</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#application-leave"><i class="fas fa-calendar-minus"></i> Leave</a>
+              <a href="#application-admission"><i class="fas fa-user-plus"></i> Admission</a>
+              <a href="#application-scholarship"><i class="fas fa-award"></i> Scholarship</a>
+              <a href="#application-other"><i class="fas fa-ellipsis-h"></i> Other</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 14. Upload Download -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Upload Download</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#upload-docs"><i class="fas fa-upload"></i> Upload</a>
+              <a href="#download-docs"><i class="fas fa-download"></i> Download</a>
+              <a href="#file-manager"><i class="fas fa-folder"></i> File Manager</a>
+              <a href="#syllabus"><i class="fas fa-book"></i> Syllabus</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 15. Meeting -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-video"></i>
+                <span>Meeting</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#meeting-schedule"><i class="fas fa-calendar-plus"></i> Schedule</a>
+              <a href="#meeting-join"><i class="fas fa-video"></i> Join Meeting</a>
+              <a href="#meeting-history"><i class="fas fa-history"></i> History</a>
+              <a href="#meeting-recording"><i class="fas fa-record-vinyl"></i> Recordings</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 16. Alert -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-bell"></i>
+                <span>Alert</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#alert-notice"><i class="fas fa-bullhorn"></i> Notice Board</a>
+              <a href="#alert-sms"><i class="fas fa-sms"></i> Send SMS</a>
+              <a href="#alert-email"><i class="fas fa-envelope"></i> Send Email</a>
+              <a href="#alert-template"><i class="fas fa-code"></i> Templates</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 17. Academic -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Academic</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#academic-class"><i class="fas fa-chalkboard"></i> Class</a>
+              <a href="#academic-section"><i class="fas fa-layer-group"></i> Section</a>
+              <a href="#academic-subject"><i class="fas fa-book"></i> Subject</a>
+              <a href="#academic-syllabus"><i class="fas fa-list"></i> Syllabus</a>
+              <a href="#academic-timetable"><i class="fas fa-table"></i> Time Table</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 18. More -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-ellipsis-h"></i>
+                <span>More</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#more-settings"><i class="fas fa-cog"></i> Settings</a>
+              <a href="#more-report"><i class="fas fa-chart-pie"></i> Reports</a>
+              <a href="#more-backup"><i class="fas fa-database"></i> Backup</a>
+              <a href="#more-help"><i class="fas fa-question-circle"></i> Help</a>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">⚡ Quick Actions</div>
+      <ul class="sidebar-menu">
+        <li class="simple-menu-item"><a href="#"><i class="fas fa-user-plus"></i><span>Add Student</span></a></li>
+        <li class="simple-menu-item"><a href="#"><i class="fas fa-user-tie"></i><span>Add Staff</span></a></li>
+        <li class="simple-menu-item"><a href="#"><i class="fas fa-book-medical"></i><span>Add Book</span></a></li>
+        <li class="simple-menu-item"><a href="student_attendance.html"><i class="fas fa-calendar-plus"></i><span>Mark Attendance</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="content-area">
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <h2>Exam Results Management 🏆</h2>
+        <p>Manage student results, generate report cards, and publish results online.</p>
+      </div>
+      <div class="welcome-icon"><i class="fas fa-chart-line"></i></div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-info"><h4>Total Students</h4><h3> $totalStudents </h3></div><div class="stat-icon" style="background:#e3f2fd; color:#1565c0;"><i class="fas fa-users"></i></div></div>
+      <div class="stat-box"><div class="stat-info"><h4>Passed</h4><h3> $totalPass </h3></div><div class="stat-icon" style="background:#e8f5e9; color:#2e7d32;"><i class="fas fa-check-circle"></i></div></div>
+      <div class="stat-box"><div class="stat-info"><h4>Failed</h4><h3> $totalFail </h3></div><div class="stat-icon" style="background:#ffebee; color:#c62828;"><i class="fas fa-times-circle"></i></div></div>
+      <div class="stat-box"><div class="stat-info"><h4>Absent</h4><h3> $totalAbsent </h3></div><div class="stat-icon" style="background:#fff3e0; color:#e65100;"><i class="fas fa-user-slash"></i></div></div>
+      <div class="stat-box"><div class="stat-info"><h4>Pass %</h4><h3> $totalStudents > 0 ? round(($totalPass / $totalStudents) * 100, 1) : 0 %</h3></div><div class="stat-icon" style="background:#f3e5f5; color:#6a1b9a;"><i class="fas fa-percent"></i></div></div>
+      <div class="stat-box"><div class="stat-info"><h4>Avg %</h4><h3> round($avgPercentage, 1) %</h3></div><div class="stat-icon" style="background:#e0f7fa; color:#00838f;"><i class="fas fa-chart-simple"></i></div></div>
+    </div>
+
+    <!-- PHP content removed -->
+      <div class="alert alert-success">✅  $success </div>
+    <!-- PHP content removed -->
+      <div class="alert alert-success">✅ Result deleted successfully.</div>
+    <!-- PHP content removed -->
+      <div class="alert alert-success">✅ Selected results deleted successfully.</div>
+    <!-- PHP content removed -->
+
+    <!-- Add Result Button -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-plus-circle"></i> Add New Result</h3>
+        <button onclick="document.getElementById('addModal').style.display='flex'" class="btn btn-primary"><i class="fas fa-plus"></i> Add Result</button>
+      </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="card">
+      <div class="card-header"><h3><i class="fas fa-filter"></i> Filter Results</h3></div>
+      <form method="GET" class="filter-bar">
+        <div class="filter-group"><label>Year</label><select name="year"><option value="">All Years</option><!-- PHP content removed --><option  $filter_year==$y?'selected':'' > $y </option><!-- PHP content removed --><option>2024</option><option>2025</option><option>2026</option></select></div>
+        <div class="filter-group"><label>Exam</label><select name="exam_title"><option value="">All Exams</option><!-- PHP content removed --><option  $filter_exam==$e?'selected':'' > $e </option><!-- PHP content removed --></select></div>
+        <div class="filter-group"><label>Program/Class</label><select name="program_class"><option value="">All Programs</option><!-- PHP content removed --><option  $filter_class==$c?'selected':'' > $c </option><!-- PHP content removed --></select></div>
+        <div class="filter-group"><label>Semester/Section</label><input type="text" name="semester_section" placeholder="Semester" value=" htmlspecialchars($filter_semester) "></div>
+        <div class="filter-group"><label>Subject</label><select name="subject_name"><option value="">All Subjects</option><!-- PHP content removed --><option  $filter_subject==$sub?'selected':'' > $sub </option><!-- PHP content removed --></select></div>
+        <div class="filter-group"><label>Batch</label><select name="batch"><option value="">All Batches</option><!-- PHP content removed --><option  $filter_batch==$b?'selected':'' > $b </option><!-- PHP content removed --></select></div>
+        <div class="filter-group"><label>Result Status</label><select name="result_status"><option value="">All Status</option><option  $filter_status=='Pass'?'selected':'' >Pass</option><option  $filter_status=='Fail'?'selected':'' >Fail</option><option  $filter_status=='Absent'?'selected':'' >Absent</option></select></div>
+        <div class="filter-actions"><button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search"></i> Search</button><a href="exam_results.html" class="btn btn-outline btn-sm"><i class="fas fa-redo"></i> Reset</a></div>
+      </form>
+    </div>
+
+    <!-- Results List -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-table"></i> Exam Results List</h3>
+        <span> count($results)  record(s) found</span>
+      </div>
+
+      <!-- PHP content removed -->
+      <form method="POST" id="bulkForm">
+        <div class="bulk-actions">
+          <div class="select-all"><input type="checkbox" id="selectAllCheckbox"> <label>Select All</label></div>
+          <button type="submit" name="bulk_delete" class="btn btn-danger btn-sm" onclick="return confirm('Delete selected results?')"><i class="fas fa-trash"></i> Delete Selected</button>
+          <button type="submit" name="publish_results" class="btn btn-success btn-sm"><i class="fas fa-globe"></i> Publish Selected</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th><input type="checkbox" id="selectAll"></th><th>S.N.</th><th>Reg.No</th><th>Student Name</th><th>Exam</th><th>Subject</th><th>Program</th><th>Sem/Sec</th><th>Total</th><th>Max</th><th>%</th><th>Grade</th><th>GP</th><th>Status</th><th>Published</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              <!-- PHP content removed -->
+              <tr>
+                <td><input type="checkbox" name="result_ids[]" value=" $r['id'] " class="result-checkbox"></td>
+                <td> $i+1 </td>
+                <td> htmlspecialchars($r['reg_number']) </td>
+                <td><strong> htmlspecialchars($r['student_name']) </strong></td>
+                <td> htmlspecialchars($r['exam_title']) <br><small> $r['exam_type'] </small></td>
+                <td> htmlspecialchars($r['subject_name']) <br><small> $r['subject_code'] </small></td>
+                <td> htmlspecialchars($r['program_class']) </td>
+                <td> htmlspecialchars($r['semester_section']) </td>
+                <td><strong> round($r['total_marks'], 1) </strong></td>
+                <td> $r['max_total'] </td>
+                <td> round($r['percentage'], 1) %</td>
+                <td><span class="badge badge-info"> $r['grade'] </span></td>
+                <td> $r['grade_point'] </td>
+                <td><!-- PHP content removed --><span class="badge  $statusClass "> $r['result_status'] </span></td>
+                <td> $r['published'] ? '<span class="badge badge-success"><i class="fas fa-check"></i> Yes</span>' : '<span class="badge badge-secondary"><i class="fas fa-clock"></i> No</span>' </td>
+                <td>
+                  <div class="action-icons">
+                    <a href="?edit_id= $r['id'] " class="action-icon" title="Edit"><i class="fas fa-edit"></i></a>
+                    <a href="?delete_id= $r['id'] " class="action-icon" style="background:#ffebee; color:#c62828;" onclick="return confirm('Delete this result?')" title="Delete"><i class="fas fa-trash"></i></a>
+                  </div>
+                </td>
+              </tr>
+              <!-- PHP content removed -->
+            </tbody>
+          </table>
+        </div>
+      </form>
+      <!-- PHP content removed -->
+      <div class="empty-state"><i class="fas fa-chart-simple"></i><p>No exam results found.</p><p style="font-size:0.8rem;">Please add results or adjust your filters.</p></div>
+      <!-- PHP content removed -->
+    </div>
+  </main>
+</div>
+
+<!-- Add Result Modal -->
+<div id="addModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header"><h3><i class="fas fa-plus-circle"></i> Add Exam Result</h3><button class="close-modal" onclick="document.getElementById('addModal').style.display='none'">&times;</button></div>
+    <form method="POST">
+      <div class="form-grid">
+        <div class="form-group"><label><i class="fas fa-calendar"></i> Year *</label><select name="year" required><option>2024</option><option>2025</option><option>2026</option></select></div>
+        <div class="form-group"><label><i class="fas fa-calendar-alt"></i> Month *</label><select name="month" required><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+        <div class="form-group"><label><i class="fas fa-file-alt"></i> Exam Title *</label><input type="text" name="exam_title" placeholder="e.g., Final Examination 2025" required></div>
+        <div class="form-group"><label><i class="fas fa-tag"></i> Exam Type</label><select name="exam_type"><option>Mid Term</option><option>Final Term</option><option>Quiz</option><option>Assignment</option><option>Practical</option><option>Viva</option></select></div>
+        <div class="form-group"><label><i class="fas fa-graduation-cap"></i> Program/Class *</label><select name="program_class" required><option>B.Tech CSE</option><option>BCA</option><option>MCA</option><option>MBA</option><option>BBA</option></select></div>
+        <div class="form-group"><label><i class="fas fa-layer-group"></i> Semester/Section *</label><input type="text" name="semester_section" placeholder="e.g., 3rd Semester - A" required></div>
+        <div class="form-group"><label><i class="fas fa-book"></i> Subject Name *</label><input type="text" name="subject_name" placeholder="Subject Name" required></div>
+        <div class="form-group"><label><i class="fas fa-barcode"></i> Subject Code</label><input type="text" name="subject_code" placeholder="e.g., CS301"></div>
+        <div class="form-group"><label><i class="fas fa-users"></i> Batch *</label><select name="batch" required><option>2020-2024</option><option>2021-2025</option><option>2022-2026</option><option>2023-2027</option></select></div>
+        <div class="form-group"><label><i class="fas fa-id-card"></i> Registration Number *</label><input type="text" name="reg_number" placeholder="e.g., STU2024001" required></div>
+        <div class="form-group"><label><i class="fas fa-user"></i> Student Name *</label><input type="text" name="student_name" placeholder="Full Name" required></div>
+      </div>
+      
+      <div class="marks-group">
+        <div class="marks-title"><i class="fas fa-chart-line"></i> Marks Details</div>
+        <div class="marks-row">
+          <div class="form-group"><label>Theory Marks</label><input type="number" name="theory_marks" step="0.01" min="0" value="0"></div>
+          <div class="form-group"><label>Max Theory</label><input type="number" name="max_theory" step="0.01" value="100"></div>
+          <div class="form-group"><label>Practical Marks</label><input type="number" name="practical_marks" step="0.01" min="0" value="0"></div>
+          <div class="form-group"><label>Max Practical</label><input type="number" name="max_practical" step="0.01" value="100"></div>
+          <div class="form-group"><label>Assignment Marks</label><input type="number" name="assignment_marks" step="0.01" min="0" value="0"></div>
+          <div class="form-group"><label>Max Assignment</label><input type="number" name="max_assignment" step="0.01" value="50"></div>
+          <div class="form-group"><label>Quiz Marks</label><input type="number" name="quiz_marks" step="0.01" min="0" value="0"></div>
+          <div class="form-group"><label>Max Quiz</label><input type="number" name="max_quiz" step="0.01" value="50"></div>
+          <div class="form-group"><label>Attendance Marks</label><input type="number" name="attendance_marks" step="0.01" min="0" value="0"></div>
+          <div class="form-group"><label>Max Attendance</label><input type="number" name="max_attendance" step="0.01" value="10"></div>
+        </div>
+      </div>
+      
+      <div class="checkbox-group"><input type="checkbox" name="is_absent" id="absent"><label for="absent">Mark as Absent</label></div>
+      
+      <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('addModal').style.display='none'">Cancel</button>
+        <button type="submit" name="add_result" class="btn btn-success"><i class="fas fa-save"></i> Save Result</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Result Modal -->
+<!-- PHP content removed -->
+<div id="editModal" class="modal" style="display: flex;">
+  <div class="modal-content">
+    <div class="modal-header"><h3><i class="fas fa-edit"></i> Edit Exam Result</h3><a href="exam_results.html" class="close-modal">&times;</a></div>
+    <form method="POST">
+      <input type="hidden" name="result_id" value=" $editResult['id'] ">
+      <div class="form-grid">
+        <div class="form-group"><label>Student Name</label><input type="text" value=" htmlspecialchars($editResult['student_name']) " disabled></div>
+        <div class="form-group"><label>Registration Number</label><input type="text" value=" htmlspecialchars($editResult['reg_number']) " disabled></div>
+        <div class="form-group"><label>Subject</label><input type="text" value=" htmlspecialchars($editResult['subject_name']) " disabled></div>
+      </div>
+      
+      <div class="marks-group">
+        <div class="marks-title">Update Marks</div>
+        <div class="marks-row">
+          <div class="form-group"><label>Theory Marks</label><input type="number" name="theory_marks" step="0.01" value=" $editResult['theory_marks'] "></div>
+          <div class="form-group"><label>Practical Marks</label><input type="number" name="practical_marks" step="0.01" value=" $editResult['practical_marks'] "></div>
+          <div class="form-group"><label>Assignment Marks</label><input type="number" name="assignment_marks" step="0.01" value=" $editResult['assignment_marks'] "></div>
+          <div class="form-group"><label>Quiz Marks</label><input type="number" name="quiz_marks" step="0.01" value=" $editResult['quiz_marks'] "></div>
+          <div class="form-group"><label>Attendance Marks</label><input type="number" name="attendance_marks" step="0.01" value=" $editResult['attendance_marks'] "></div>
+        </div>
+      </div>
+      
+      <div class="checkbox-group"><input type="checkbox" name="is_absent" id="edit_absent"  $editResult['is_absent'] ? 'checked' : '' ><label for="edit_absent">Mark as Absent</label></div>
+      
+      <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+        <a href="exam_results.html" class="btn btn-outline">Cancel</a>
+        <button type="submit" name="update_result" class="btn btn-primary"><i class="fas fa-save"></i> Update Result</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- PHP content removed -->
+
+<script>
+  // Select All functionality
+  const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+  if (selectAllCheckbox) {
+    selectAllCheckbox.addEventListener('change', function() {
+      const checkboxes = document.querySelectorAll('.result-checkbox');
+      checkboxes.forEach(cb => cb.checked = this.checked);
+    });
+  }
+  
+  // Close modal on outside click
+  window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+      event.target.style.display = 'none';
+    }
+  }
+</script>
+</body>
+</html>

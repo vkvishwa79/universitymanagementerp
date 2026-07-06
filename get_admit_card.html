@@ -1,0 +1,69 @@
+<!-- PHP content removed -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admit Card -  htmlspecialchars($card['student_name']) </title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f0f2f5; padding: 20px; }
+        .admit-card { max-width: 800px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden; }
+        .admit-card-header { background: #0b2b4f; color: white; padding: 20px; text-align: center; }
+        .admit-card-header h2 { margin: 0; font-size: 24px; }
+        .admit-card-header p { margin: 5px 0 0; opacity: 0.8; }
+        .admit-card-body { padding: 20px; }
+        .admit-card-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; }
+        .info-row { display: flex; border-bottom: 1px solid #e0e9f0; padding: 8px 0; }
+        .info-label { font-weight: 600; width: 140px; color: #0b2b4f; }
+        .info-value { flex: 1; color: #3d5a73; }
+        .exam-schedule { background: #f8fafc; padding: 15px; border-radius: 12px; margin-top: 15px; }
+        .exam-schedule h4 { color: #0b2b4f; margin-bottom: 10px; }
+        .signature-section { display: flex; justify-content: space-between; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e9f0; }
+        .signature { text-align: center; }
+        .signature-line { width: 200px; border-top: 1px solid #000; margin-top: 40px; padding-top: 5px; }
+        @media print {
+            body { background: white; padding: 0; }
+            .admit-card { box-shadow: none; margin: 0; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="admit-card">
+    <div class="admit-card-header">
+        <h2>UNIVERSITY ERP</h2>
+        <p>Admit Card for Examination</p>
+    </div>
+    <div class="admit-card-body">
+        <div class="admit-card-info">
+            <div class="info-row"><div class="info-label">Admit Card No:</div><div class="info-value"> htmlspecialchars($card['admit_card_number']) </div></div>
+            <div class="info-row"><div class="info-label">Issue Date:</div><div class="info-value"> $card['issue_date'] </div></div>
+            <div class="info-row"><div class="info-label">Student Name:</div><div class="info-value"> htmlspecialchars($card['student_name']) </div></div>
+            <div class="info-row"><div class="info-label">Registration No:</div><div class="info-value"> htmlspecialchars($card['reg_number']) </div></div>
+            <div class="info-row"><div class="info-label">Father's Name:</div><div class="info-value"> htmlspecialchars($card['father_name'] ?? 'N/A') </div></div>
+            <div class="info-row"><div class="info-label">Mother's Name:</div><div class="info-value"> htmlspecialchars($card['mother_name'] ?? 'N/A') </div></div>
+            <div class="info-row"><div class="info-label">Date of Birth:</div><div class="info-value"> $card['date_of_birth'] ?? 'N/A' </div></div>
+            <div class="info-row"><div class="info-label">Program/Class:</div><div class="info-value"> htmlspecialchars($card['program_class']) </div></div>
+            <div class="info-row"><div class="info-label">Semester/Section:</div><div class="info-value"> htmlspecialchars($card['semester_section']) </div></div>
+            <div class="info-row"><div class="info-label">Batch:</div><div class="info-value"> htmlspecialchars($card['batch']) </div></div>
+        </div>
+        
+        <div class="exam-schedule">
+            <h4>Exam Schedule</h4>
+            <div class="info-row"><div class="info-label">Exam Title:</div><div class="info-value"> htmlspecialchars($card['exam_title']) </div></div>
+            <div class="info-row"><div class="info-label">Exam Date:</div><div class="info-value"> $card['exam_date'] </div></div>
+            <div class="info-row"><div class="info-label">Exam Time:</div><div class="info-value"> date('h:i A', strtotime($card['start_time']))  to  date('h:i A', strtotime($card['end_time'])) </div></div>
+            <div class="info-row"><div class="info-label">Venue:</div><div class="info-value"> htmlspecialchars($card['venue']) </div></div>
+            <!-- PHP content removed -->
+            <div class="info-row"><div class="info-label">Instructions:</div><div class="info-value"> nl2br(htmlspecialchars($card['instructions'])) </div></div>
+            <!-- PHP content removed -->
+        </div>
+        
+        <div class="signature-section">
+            <div class="signature"><div class="signature-line"></div><p>Student Signature</p></div>
+            <div class="signature"><div class="signature-line"></div><p>Controller of Examination</p></div>
+            <div class="signature"><div class="signature-line"></div><p>Principal/Dean</p></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

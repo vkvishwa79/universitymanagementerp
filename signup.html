@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>University ERP · Student Sign Up</title>
+    <!-- Font Awesome Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(145deg, #f0f5fa 0%, #e6edf4 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Navigation Bar */
+      .navbar {
+        background: #0b2b4f;
+        backdrop-filter: blur(4px);
+        box-shadow: 0 8px 20px rgba(0, 20, 40, 0.12);
+        padding: 0.7rem 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        border-bottom: 3px solid #ffb347;
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .nav-brand i {
+        font-size: 2.2rem;
+        color: #ffd966;
+        background: #1e3a5f;
+        padding: 8px;
+        border-radius: 16px;
+      }
+
+      .nav-brand span {
+        font-size: 1.7rem;
+        font-weight: 600;
+        color: white;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: #e3ecf3;
+        text-decoration: none;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        border-radius: 30px;
+        transition: all 0.2s;
+      }
+
+      .nav-links a i {
+        color: #ffb347;
+      }
+
+      .nav-links a:hover {
+        background: #1e405e;
+        color: white;
+      }
+
+      .nav-right {
+        display: flex;
+        gap: 20px;
+      }
+
+      .quick-badge {
+        background: #2e5a7f;
+        padding: 6px 16px;
+        border-radius: 40px;
+        color: #f9fafc;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .quick-badge i {
+        color: #ffd966;
+      }
+
+      /* Main container */
+      .main-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.5rem;
+      }
+
+      .signup-card {
+        max-width: 750px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-radius: 40px;
+        box-shadow: 0 25px 45px -8px rgba(2, 35, 70, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        overflow: hidden;
+        transition: transform 0.2s;
+      }
+
+      .card-header {
+        background: linear-gradient(135deg, #0e3452 0%, #1a486b 100%);
+        padding: 1.8rem 2rem;
+        text-align: center;
+        color: white;
+      }
+
+      .card-header h1 {
+        font-size: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .card-header h1 i {
+        color: #ffb347;
+        font-size: 2rem;
+      }
+
+      .card-header p {
+        opacity: 0.85;
+        margin-top: 6px;
+        font-size: 0.9rem;
+      }
+
+      .form-body {
+        padding: 2rem 2rem 1.8rem;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem 1.8rem;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .form-field label {
+        font-weight: 600;
+        color: #1e3a5f;
+        font-size: 0.85rem;
+        letter-spacing: 0.3px;
+      }
+
+      .form-field label .required {
+        color: #e74c3c;
+        margin-left: 4px;
+      }
+
+      .form-field input,
+      .form-field select {
+        padding: 12px 14px;
+        border: 1.5px solid #d4e0e8;
+        border-radius: 16px;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+        background: white;
+        outline: none;
+      }
+
+      .form-field input:focus,
+      .form-field select:focus {
+        border-color: #0b2b4f;
+        box-shadow: 0 0 0 3px rgba(11, 43, 79, 0.1);
+      }
+
+      .form-field input:read-only {
+        background: #f0f4f8;
+        cursor: not-allowed;
+        border-color: #cbdbe0;
+      }
+
+      .dob-group {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .dob-group select {
+        flex: 1;
+        padding: 12px 8px;
+      }
+
+      .gender-options {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        padding: 8px 0;
+      }
+      .gender-options label {
+        font-weight: normal;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+      .gender-options input {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        margin: 0;
+      }
+
+      .submit-btn {
+        background: #0b2b4f;
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 48px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        transition: 0.15s;
+        margin-top: 1rem;
+      }
+
+      .submit-btn:hover {
+        background: #1a486b;
+        transform: translateY(-2px);
+      }
+
+      .signin-link {
+        text-align: center;
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e2edf2;
+        font-size: 0.9rem;
+      }
+
+      .signin-link a {
+        color: #0b2b4f;
+        font-weight: 700;
+        text-decoration: none;
+        border-bottom: 1px dashed #ffb347;
+      }
+
+      .signin-link a:hover {
+        color: #ffb347;
+      }
+
+      /* Success credentials panel */
+      .credentials-panel {
+        background: linear-gradient(135deg, #e8f5e9, #c8e6d9);
+        border-radius: 28px;
+        padding: 1.8rem;
+        margin-top: 1rem;
+        text-align: center;
+        border: 1px solid #a5d6a7;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      }
+      .credentials-panel h3 {
+        color: #1e6b3b;
+        margin-bottom: 1rem;
+        font-size: 1.4rem;
+      }
+      .credential-row {
+        background: white;
+        border-radius: 20px;
+        padding: 12px 16px;
+        margin: 12px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      }
+      .credential-label {
+        font-weight: 700;
+        color: #0b2b4f;
+      }
+      .credential-value {
+        font-family: monospace;
+        font-size: 1.1rem;
+        letter-spacing: 0.5px;
+        background: #f0f5fa;
+        padding: 4px 12px;
+        border-radius: 40px;
+        font-weight: 600;
+      }
+      .continue-btn {
+        background: #0b2b4f;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 48px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 1rem;
+        transition: 0.15s;
+      }
+      .continue-btn:hover {
+        background: #1a486b;
+        transform: translateY(-2px);
+      }
+      .error-message {
+        padding: 12px 16px;
+        border-radius: 20px;
+        margin-bottom: 1.5rem;
+        display: none;
+        align-items: center;
+        gap: 10px;
+        background: #fee9e7;
+        color: #b81b1b;
+        border-left: 5px solid #d32f2f;
+      }
+
+      @media (max-width: 650px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+        .navbar {
+          padding: 0.7rem 1.2rem;
+        }
+        .nav-links {
+          gap: 12px;
+        }
+        .form-body {
+          padding: 1.5rem;
+        }
+        .credential-row {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand">
+        <i class="fas fa-university"></i>
+        <span>UniversityERP</span>
+      </div>
+      <div class="nav-links"></div>
+      <div class="nav-right">
+        <div class="quick-badge"><i class="fas fa-headset"></i> Helpdesk</div>
+      </div>
+    </nav>
+
+    <div class="main-wrapper">
+      <div class="signup-card">
+        <div class="card-header">
+          <h1><i class="fas fa-user-plus"></i> Registration</h1>
+          <p>Create your student account to access all resources</p>
+        </div>
+        <div class="form-body">
+          <div id="errorMsg" class="error-message">
+            <i class="fas fa-exclamation-circle"></i> <span></span>
+          </div>
+
+          <!-- Registration Form -->
+          <div id="registrationFormContainer">
+            <form id="registrationForm">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label>Course <span class="required">*</span></label>
+                  <select id="course" required>
+                    <option value="" disabled selected>Select Course</option>
+                    <option value="B.Tech Computer Science">
+                      B.Tech Computer Science
+                    </option>
+                    <option value="B.Tech Electronics">
+                      B.Tech Electronics
+                    </option>
+                    <option value="B.Sc Physics">B.Sc Physics</option>
+                    <option value="B.Sc Mathematics">B.Sc Mathematics</option>
+                    <option value="B.Com">B.Com</option>
+                    <option value="MBA">MBA</option>
+                    <option value="MCA">MCA</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label>Student Name <span class="required">*</span></label>
+                  <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter Student Name"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label>Gender <span class="required">*</span></label>
+                  <div class="gender-options">
+                    <label
+                      ><input
+                        type="radio"
+                        name="gender"
+                        value="Male"
+                        required
+                      />
+                      Male</label
+                    >
+                    <label
+                      ><input type="radio" name="gender" value="Female" />
+                      Female</label
+                    >
+                    <label
+                      ><input type="radio" name="gender" value="Other" />
+                      Other</label
+                    >
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label>Date of Birth <span class="required">*</span></label>
+                  <div class="dob-group">
+                    <select id="dobDay" required>
+                      <option value="" disabled selected>Day</option>
+                    </select>
+                    <select id="dobMonth" required>
+                      <option value="" disabled selected>Month</option>
+                      <option value="1">Jan</option>
+                      <option value="2">Feb</option>
+                      <option value="3">Mar</option>
+                      <option value="4">Apr</option>
+                      <option value="5">May</option>
+                      <option value="6">Jun</option>
+                      <option value="7">Jul</option>
+                      <option value="8">Aug</option>
+                      <option value="9">Sep</option>
+                      <option value="10">Oct</option>
+                      <option value="11">Nov</option>
+                      <option value="12">Dec</option>
+                    </select>
+                    <select id="dobYear" required>
+                      <option value="" disabled selected>Year</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label>Father Name <span class="required">*</span></label>
+                  <input
+                    type="text"
+                    id="fatherName"
+                    placeholder="Enter Father Name"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label>Mother's Name <span class="required">*</span></label>
+                  <input
+                    type="text"
+                    id="motherName"
+                    placeholder="Enter Mother Name"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label>Category <span class="required">*</span></label>
+                  <select id="category" required>
+                    <option value="" disabled selected>Select Category</option>
+                    <option value="General">General</option>
+                    <option value="OBC">OBC</option>
+                    <option value="SC">SC</option>
+                    <option value="ST">ST</option>
+                    <option value="EWS">EWS</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label>Email ID <span class="required">*</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter Email ID"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label>Phone Number <span class="required">*</span></label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter Valid Mobile No."
+                    pattern="[0-9]{10}"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label>Fees (₹) <span class="required">*</span></label>
+                  <input type="number" id="fees" value="200" readonly />
+                </div>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i> Register Now
+              </button>
+            </form>
+            <div class="signin-link">
+              Already a member? <a href="signin.html">Sign In</a>
+            </div>
+          </div>
+
+          <!-- Credentials Display Panel (hidden initially) -->
+          <div id="credentialsPanel" style="display: none">
+            <div class="credentials-panel">
+              <h3>
+                <i class="fas fa-check-circle"></i> Registration Successful!
+              </h3>
+              <p>
+                Your student account has been created. Please note your
+                credentials below.
+              </p>
+              <div class="credential-row">
+                <span class="credential-label">📘 Application Number:</span>
+                <span class="credential-value" id="appNumber"></span>
+              </div>
+              <div class="credential-row">
+                <span class="credential-label">🔐 Temporary Password:</span>
+                <span class="credential-value" id="tempPassword"></span>
+              </div>
+              <p style="margin-top: 12px; font-size: 0.85rem; color: #2c5a2e">
+                <i class="fas fa-key"></i> Use these credentials to sign in. You
+                can change your password after first login.
+              </p>
+              <button id="continueToSignInBtn" class="continue-btn">
+                <i class="fas fa-sign-in-alt"></i> Continue to Sign In
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Populate Day and Year dropdowns
+      const daySelect = document.getElementById("dobDay");
+      const yearSelect = document.getElementById("dobYear");
+      for (let i = 1; i <= 31; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = i;
+        daySelect.appendChild(opt);
+      }
+      const currentYear = new Date().getFullYear();
+      for (let y = currentYear - 20; y >= 1950; y--) {
+        const opt = document.createElement("option");
+        opt.value = y;
+        opt.textContent = y;
+        yearSelect.appendChild(opt);
+      }
+
+      // References
+      const course = document.getElementById("course");
+      const studentName = document.getElementById("studentName");
+      const genderRadios = document.querySelectorAll('input[name="gender"]');
+      const dobDay = document.getElementById("dobDay");
+      const dobMonth = document.getElementById("dobMonth");
+      const dobYear = document.getElementById("dobYear");
+      const fatherName = document.getElementById("fatherName");
+      const motherName = document.getElementById("motherName");
+      const category = document.getElementById("category");
+      const email = document.getElementById("email");
+      const phone = document.getElementById("phone");
+      const feesInput = document.getElementById("fees");
+
+      // Helper: check if all required fields are filled
+      function areAllFieldsFilled() {
+        if (!course.value) return false;
+        if (!studentName.value.trim()) return false;
+        let genderSelected = false;
+        for (let r of genderRadios)
+          if (r.checked) {
+            genderSelected = true;
+            break;
+          }
+        if (!genderSelected) return false;
+        if (!dobDay.value || !dobMonth.value || !dobYear.value) return false;
+        if (!fatherName.value.trim()) return false;
+        if (!motherName.value.trim()) return false;
+        if (!category.value) return false;
+        const emailVal = email.value.trim();
+        if (!emailVal || !emailVal.includes("@")) return false;
+        const phoneVal = phone.value.trim();
+        if (!phoneVal || !/^\d{10}$/.test(phoneVal)) return false;
+        return true;
+      }
+
+      // Generate random application number and password
+      function generateApplicationNumber() {
+        const year = new Date().getFullYear();
+        const randomNum = Math.floor(Math.random() * 100000)
+          .toString()
+          .padStart(5, "0");
+        return `UNI${year}${randomNum}`;
+      }
+      function generateTemporaryPassword(length = 8) {
+        const chars =
+          "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+        let pass = "";
+        for (let i = 0; i < length; i++) {
+          pass += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return pass;
+      }
+
+      // Form submission handler
+      const form = document.getElementById("registrationForm");
+      const formContainer = document.getElementById(
+        "registrationFormContainer",
+      );
+      const credentialsPanel = document.getElementById("credentialsPanel");
+      const errorDiv = document.getElementById("errorMsg");
+      const appNumberSpan = document.getElementById("appNumber");
+      const tempPasswordSpan = document.getElementById("tempPassword");
+
+      function showError(message) {
+        errorDiv.querySelector("span").innerText = message;
+        errorDiv.style.display = "flex";
+        setTimeout(() => {
+          errorDiv.style.display = "none";
+        }, 4000);
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        errorDiv.style.display = "none";
+
+        // Validate all required fields
+        if (!areAllFieldsFilled()) {
+          showError(
+            "Please fill all required fields (Course, Name, Gender, DOB, Father/Mother Name, Category, Email, Phone).",
+          );
+          return;
+        }
+        const emailVal = email.value.trim();
+        if (!emailVal.includes("@") || !emailVal.includes(".")) {
+          showError("Enter a valid email address.");
+          return;
+        }
+        const phoneVal = phone.value.trim();
+        if (!/^\d{10}$/.test(phoneVal)) {
+          showError("Phone number must be exactly 10 digits.");
+          return;
+        }
+
+        // Fees is read-only and set to 1000, but validate just in case
+        const feesVal = parseFloat(feesInput.value);
+        if (isNaN(feesVal) || feesVal !== 200) {
+          showError(
+            "Registration fee is fixed at ₹200. Please contact support.",
+          );
+          return;
+        }
+
+        // Generate credentials
+        const appNumber = generateApplicationNumber();
+        const tempPass = generateTemporaryPassword(8);
+
+        // Display in panel
+        appNumberSpan.innerText = appNumber;
+        tempPasswordSpan.innerText = tempPass;
+
+        // Log for demo
+        console.log("Registration Data:", {
+          course: course.value,
+          studentName: studentName.value.trim(),
+          gender: document.querySelector('input[name="gender"]:checked')?.value,
+          dob: `${dobDay.value} ${dobMonth.options[dobMonth.selectedIndex]?.text} ${dobYear.value}`,
+          fatherName: fatherName.value.trim(),
+          motherName: motherName.value.trim(),
+          category: category.value,
+          email: emailVal,
+          phone: phoneVal,
+          fees: feesVal,
+          applicationNumber: appNumber,
+          tempPassword: tempPass,
+        });
+
+        // Hide registration form, show credentials panel
+        formContainer.style.display = "none";
+        credentialsPanel.style.display = "block";
+      });
+
+      // Continue to sign in button
+      const continueBtn = document.getElementById("continueToSignInBtn");
+      continueBtn.addEventListener("click", function () {
+        window.location.href = "login.html";
+      });
+
+      // Phone input restrict to digits only
+      phone.addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "").slice(0, 10);
+      });
+    </script>
+  </body>
+</html>

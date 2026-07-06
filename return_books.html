@@ -1,0 +1,351 @@
+<!-- PHP content removed -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Return Books · University ERP</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+      }
+      body {
+        background: #f0f2f5;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .top-header {
+        background: #0b2b4f;
+        padding: 0.8rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 3px solid #ffb347;
+      }
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo-area i {
+        font-size: 2rem;
+        color: #ffd966;
+      }
+      .logo-area h1 {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+      .logo-area span {
+        color: #bdd3e8;
+        font-size: 0.85rem;
+        margin-left: 8px;
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #1e405e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        color: white;
+      }
+      .back-btn {
+        background: #ffb347;
+        color: #0b2b4f;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 2rem;
+        width: 100%;
+      }
+      .page-header {
+        background: white;
+        border-radius: 20px;
+        padding: 1.2rem 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .page-header h2 {
+        color: #0b2b4f;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .page-header h2 i {
+        color: #ffb347;
+      }
+
+      .card {
+        background: white;
+        border-radius: 24px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e8ecf0;
+        margin-bottom: 25px;
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.2rem;
+      }
+      .card-header h3 {
+        color: #0b2b4f;
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .alert {
+        padding: 12px 18px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+      }
+      .alert-success {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border-left: 4px solid #2e7d32;
+      }
+      .alert-error {
+        background: #ffebee;
+        color: #c62828;
+        border-left: 4px solid #c62828;
+      }
+      .alert-info {
+        background: #e3f2fd;
+        color: #1565c0;
+        border-left: 4px solid #1565c0;
+      }
+
+      .search-box {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .search-box input {
+        flex: 1;
+        padding: 10px 14px;
+        border: 1px solid #e0e9f0;
+        border-radius: 12px;
+        font-size: 0.9rem;
+      }
+      .btn {
+        padding: 10px 24px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: #0b2b4f;
+        color: white;
+      }
+      .btn-warning {
+        background: #e65100;
+        color: white;
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        background: #f8fafc;
+        padding: 14px 12px;
+        text-align: left;
+        font-weight: 600;
+        color: #1a3d5c;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        border-bottom: 2px solid #e0e9f0;
+      }
+      td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #eef2f6;
+        color: #3d5a73;
+        font-size: 0.9rem;
+      }
+      tr:hover {
+        background: #f8fafc;
+      }
+      .badge-issued {
+        background: #e3f2fd;
+        color: #1565c0;
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+      .empty-state {
+        text-align: center;
+        padding: 30px;
+        color: #6b8a9e;
+      }
+      .empty-state i {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        opacity: 0.5;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="logo-area">
+        <i class="fas fa-university"></i>
+        <h1>UniERP <span>Library</span></h1>
+      </div>
+      <div class="header-actions">
+        <div class="user-profile">
+          <i class="fas fa-user-tie"></i><span>Librarian</span>
+        </div>
+        <a href="dashboard.html" class="back-btn"
+          ><i class="fas fa-arrow-left"></i> Dashboard</a
+        >
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="page-header">
+        <h2><i class="fas fa-undo"></i> Return Books</h2>
+      </div>
+
+      <!-- PHP content removed -->
+      <div class="alert alert-success"> $message </div>
+      <!-- PHP content removed -->
+      <div class="alert alert-error"> $error </div>
+      <!-- PHP content removed -->
+
+      <!-- Search Student -->
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fas fa-search"></i> Search Student</h3>
+        </div>
+        <form method="GET" action="return_books.html">
+          <div class="search-box">
+            <input
+              type="text"
+              name="search"
+              placeholder="Enter Application No. or Student Name"
+              required
+              value=" isset($_GET['search']) ? htmlspecialchars($_GET['search']) : '' "
+            />
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-search"></i> Search
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Student Info & Issued Books -->
+      <!-- PHP content removed -->
+      <div class="card">
+        <div class="card-header">
+          <h3>
+            <i class="fas fa-user"></i> 
+            htmlspecialchars($student['student_name'])  (
+            htmlspecialchars($student['application_number']) )
+          </h3>
+          <span style="color: #6b8a9e"
+            > count($issuedBooks) 
+            book(s) issued</span
+          >
+        </div>
+
+        <!-- PHP content removed -->
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Issue Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- PHP content removed -->
+              <tr>
+                <td> $i + 1 </td>
+                <td> htmlspecialchars($book['title']) </td>
+                <td> htmlspecialchars($book['author']) </td>
+                <td> date('d M Y', strtotime($book['issue_date'])) </td>
+                <td>
+                  <a
+                    href="?search= urlencode($student['application_number']) &return_id= $book['issue_id'] "
+                    class="btn btn-warning btn-sm"
+                    onclick="return confirm('Return this book?');"
+                  >
+                    <i class="fas fa-undo"></i> Return
+                  </a>
+                </td>
+              </tr>
+              <!-- PHP content removed -->
+            </tbody>
+          </table>
+        </div>
+        <!-- PHP content removed -->
+        <div class="empty-state">
+          <i class="fas fa-check-circle"></i>
+          <p>This student has no outstanding books.</p>
+        </div>
+        <!-- PHP content removed -->
+      </div>
+      <!-- PHP content removed -->
+      <!-- No student found (error already shown above) -->
+      <!-- PHP content removed -->
+      <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> Enter a student's application number
+        or name to see their issued books.
+      </div>
+      <!-- PHP content removed -->
+    </div>
+  </body>
+</html>

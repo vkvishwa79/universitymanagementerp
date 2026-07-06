@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academics · Springfield Academy</title>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafd;
+      color: #1a2e44;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 2rem;
+    }
+
+    /* Logo only (simple header) */
+    .logo-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .logo-header i {
+      font-size: 2rem;
+      color: #0a2e5c;
+      background: #e3edf8;
+      padding: 10px;
+      border-radius: 16px;
+    }
+
+    .logo-header span {
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      color: #0b2b4a;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b2f4e 0%, #123b5e 100%);
+      border-radius: 32px;
+      padding: 3rem 2.5rem;
+      margin: 1rem 0 2.5rem;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 700px;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1.5rem;
+      color: #0a253c;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title i {
+      color: #1a5f9e;
+      font-size: 1.9rem;
+    }
+
+    /* Programs by level */
+    .level-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .level-tab {
+      background: white;
+      border: 1px solid #d4e0ec;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #2c577b;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .level-tab.active {
+      background: #0a2e5c;
+      color: white;
+      border-color: #0a2e5c;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .program-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.8rem;
+      border: 1px solid #e1ecf5;
+      box-shadow: 0 10px 20px -5px rgba(0, 30, 60, 0.05);
+      transition: transform 0.2s;
+    }
+
+    .program-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -8px rgba(0, 40, 70, 0.1);
+    }
+
+    .program-icon {
+      background: #e3f0fd;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .program-icon i {
+      font-size: 1.8rem;
+      color: #0e4b7a;
+    }
+
+    .program-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .program-meta {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+      font-size: 0.85rem;
+      color: #55728f;
+    }
+
+    .program-meta span i {
+      margin-right: 4px;
+    }
+
+    .badge {
+      background: #e7f0fa;
+      padding: 5px 12px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1b5a89;
+      display: inline-block;
+    }
+
+    /* Departments table */
+    .dept-table {
+      background: white;
+      border-radius: 28px;
+      padding: 0.5rem;
+      border: 1px solid #e1ecf5;
+      overflow-x: auto;
+      margin: 1.5rem 0 2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px;
+    }
+
+    th {
+      text-align: left;
+      padding: 1.2rem 1.5rem;
+      background: #f2f8ff;
+      font-weight: 600;
+      color: #1d3a5c;
+      font-size: 0.95rem;
+    }
+
+    td {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid #e4ecf3;
+    }
+
+    .dept-name {
+      font-weight: 700;
+      color: #0f2d47;
+    }
+
+    .dept-chair {
+      font-size: 0.85rem;
+      color: #60758b;
+    }
+
+    /* Stats cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.8rem;
+      border-radius: 24px;
+      border: 1px solid #e1ecf5;
+      text-align: center;
+    }
+
+    .stat-card i {
+      font-size: 2.2rem;
+      color: #1d5b96;
+      margin-bottom: 0.8rem;
+    }
+
+    .stat-card h3 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #0a2e5c;
+    }
+
+    /* Research & Resources */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .resource-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid #e1ecf5;
+    }
+
+    .resource-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .resource-list {
+      list-style: none;
+    }
+
+    .resource-list li {
+      padding: 0.8rem 0;
+      border-bottom: 1px dashed #d1dee9;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .resource-list i {
+      color: #1a5f9e;
+      width: 24px;
+    }
+
+    /* Academic calendar */
+    .calendar-card {
+      background: #ecf5fc;
+      border-radius: 28px;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .calendar-item {
+      background: white;
+      padding: 1.2rem;
+      border-radius: 20px;
+    }
+
+    .calendar-date {
+      font-weight: 700;
+      color: #1a5f9e;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      border-top: 1px solid #cbdae8;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      color: #3e6582;
+    }
+
+    @media (max-width: 900px) {
+      .programs-grid, .stats-grid, .calendar-grid { grid-template-columns: repeat(2,1fr); }
+      .resources-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .programs-grid, .stats-grid, .calendar-grid { grid-template-columns: 1fr; }
+      .hero { padding: 2rem 1.5rem; }
+      .hero h1 { font-size: 2.4rem; }
+      .container { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Simple Logo Header (no nav) -->
+  <div class="logo-header">
+    <i class="fas fa-tree"></i>
+    <span>vivek Academy</span>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Academic Excellence</h1>
+    <p>vivek Academy offers 60+ undergraduate and graduate programs across 8 schools, with a 13:1 student-faculty ratio and world-class research opportunities.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card"><i class="fas fa-book-open"></i><h3>60+</h3><p>Degree Programs</p></div>
+    <div class="stat-card"><i class="fas fa-users"></i><h3>13:1</h3><p>Student-Faculty Ratio</p></div>
+    <div class="stat-card"><i class="fas fa-flask"></i><h3>$48M</h3><p>Research Funding</p></div>
+    <div class="stat-card"><i class="fas fa-globe"></i><h3>92%</h3><p>Graduate Placement</p></div>
+  </div>
+
+  <!-- Programs by Level -->
+  <div class="section-title">
+    <i class="fas fa-diploma"></i>
+    <span>Academic Programs</span>
+  </div>
+
+  <div class="level-tabs">
+    <span class="level-tab active" onclick="filterPrograms('all')">All Programs</span>
+    <span class="level-tab" onclick="filterPrograms('Undergraduate')">Undergraduate</span>
+    <span class="level-tab" onclick="filterPrograms('Graduate')">Graduate</span>
+    <span class="level-tab" onclick="filterPrograms('Doctoral')">Doctoral</span>
+  </div>
+
+  <div class="programs-grid" id="programsGrid">
+    <!-- Programs will be populated by JS -->
+  </div>
+
+  <!-- Schools & Departments -->
+  <div class="section-title">
+    <i class="fas fa-building"></i>
+    <span>Schools & Departments</span>
+  </div>
+
+  <div class="dept-table">
+    <table>
+      <thead>
+        <tr>
+          <th>School / Department</th>
+          <th>Dean / Chair</th>
+          <th>Programs</th>
+          <th>Students</th>
+        </tr>
+      </thead>
+      <tbody id="deptTableBody">
+        <!-- Populated by JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Research & Academic Resources -->
+  <div class="section-title">
+    <i class="fas fa-microscope"></i>
+    <span>Research & Resources</span>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <h3><i class="fas fa-flask"></i> Research Centers</h3>
+      <ul class="resource-list">
+        <li><i class="fas fa-arrow-right"></i> Climate & Sustainability Institute</li>
+        <li><i class="fas fa-arrow-right"></i> AI & Society Research Lab</li>
+        <li><i class="fas fa-arrow-right"></i> Advanced Materials Center</li>
+        <li><i class="fas fa-arrow-right"></i> Public Health Research Group</li>
+        <li><i class="fas fa-arrow-right"></i> Humanities Digital Archive</li>
+      </ul>
+    </div>
+    <div class="resource-card">
+      <h3><i class="fas fa-tools"></i> Academic Resources</h3>
+      <ul class="resource-list">
+        <li><i class="fas fa-check-circle"></i> Knowledge Commons Library (24/7)</li>
+        <li><i class="fas fa-check-circle"></i> Writing & Tutoring Center</li>
+        <li><i class="fas fa-check-circle"></i> Career Development Services</li>
+        <li><i class="fas fa-check-circle"></i> Study Abroad & Exchange</li>
+        <li><i class="fas fa-check-circle"></i> Undergraduate Research Program</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Academic Calendar -->
+  <div class="section-title">
+    <i class="fas fa-calendar-alt"></i>
+    <span>Academic Calendar 2026</span>
+  </div>
+
+  <div class="calendar-card">
+    <div class="calendar-grid">
+      <div class="calendar-item">
+        <div class="calendar-date"><i class="far fa-calendar"></i> Jan 15, 2026</div>
+        <strong>Spring Semester Begins</strong>
+        <p style="color:#55728f; margin-top:5px;">Classes commence</p>
+      </div>
+      <div class="calendar-item">
+        <div class="calendar-date"><i class="far fa-calendar"></i> Mar 10-24, 2026</div>
+        <strong>Midterm Examinations</strong>
+        <p style="color:#55728f; margin-top:5px;">All schools</p>
+      </div>
+      <div class="calendar-item">
+        <div class="calendar-date"><i class="far fa-calendar"></i> May 5-15, 2026</div>
+        <strong>Final Examinations</strong>
+        <p style="color:#55728f; margin-top:5px;">Spring term</p>
+      </div>
+      <div class="calendar-item">
+        <div class="calendar-date"><i class="far fa-calendar"></i> May 24, 2026</div>
+        <strong>Commencement</strong>
+        <p style="color:#55728f; margin-top:5px;">Graduation ceremony</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Honors & Special Programs -->
+  <div class="section-title">
+    <i class="fas fa-star"></i>
+    <span>Honors & Special Programs</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3,1fr); gap:1.8rem; margin-bottom:2rem;">
+    <div class="program-card">
+      <div class="program-icon"><i class="fas fa-crown"></i></div>
+      <h3>Honors College</h3>
+      <p>Rigorous curriculum for high-achieving students with thesis requirement and priority registration.</p>
+      <span class="badge" style="margin-top:1rem; display:inline-block;">350+ students</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon"><i class="fas fa-globe"></i></div>
+      <h3>Global Scholars</h3>
+      <p>Study abroad integrated with degree requirements across 30+ partner universities worldwide.</p>
+      <span class="badge" style="margin-top:1rem; display:inline-block;">25 countries</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon"><i class="fas fa-briefcase"></i></div>
+      <h3>Co-op & Internship</h3>
+      <p>Paid professional experience with 200+ industry partners. 85% receive job offers.</p>
+      <span class="badge" style="margin-top:1rem; display:inline-block;">1,200 placements</span>
+    </div>
+  </div>
+
+  <footer>
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+      <span>© 2026 vivek Academy · Office of the Provost</span>
+      <span><i class="fas fa-phone"></i> Academic Affairs: +1 (800) 555-0199</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // Programs data
+    const programs = [
+      { name: 'Computer Science', level: 'Undergraduate', school: 'Engineering', duration: '4 years', icon: 'fa-code' },
+      { name: 'Business Administration', level: 'Undergraduate', school: 'Business', duration: '4 years', icon: 'fa-chart-line' },
+      { name: 'Psychology', level: 'Undergraduate', school: 'Arts & Sciences', duration: '4 years', icon: 'fa-brain' },
+      { name: 'Data Science (MS)', level: 'Graduate', school: 'Engineering', duration: '2 years', icon: 'fa-database' },
+      { name: 'MBA', level: 'Graduate', school: 'Business', duration: '2 years', icon: 'fa-briefcase' },
+      { name: 'Clinical Psychology (PhD)', level: 'Doctoral', school: 'Arts & Sciences', duration: '5 years', icon: 'fa-comment-medical' },
+      { name: 'Mechanical Engineering', level: 'Undergraduate', school: 'Engineering', duration: '4 years', icon: 'fa-gear' },
+      { name: 'Economics', level: 'Undergraduate', school: 'Arts & Sciences', duration: '4 years', icon: 'fa-coins' },
+      { name: 'Public Health (MPH)', level: 'Graduate', school: 'Public Health', duration: '2 years', icon: 'fa-heart-pulse' },
+    ];
+
+    const depts = [
+      { name: 'Computer Science', chair: 'Dr. Sarah Chen', programs: 4, students: 850 },
+      { name: 'Business School', chair: 'Dr. Michael Okonkwo', programs: 6, students: 1200 },
+      { name: 'Psychology', chair: 'Dr. Elena Vasquez', programs: 3, students: 620 },
+      { name: 'Mechanical Engineering', chair: 'Dr. James Wright', programs: 3, students: 480 },
+      { name: 'Economics', chair: 'Dr. Priya Sharma', programs: 4, students: 550 },
+      { name: 'Public Health', chair: 'Dr. David Kim', programs: 5, students: 700 },
+    ];
+
+    function renderPrograms(filterLevel = 'all') {
+      const grid = document.getElementById('programsGrid');
+      const filtered = filterLevel === 'all' ? programs : programs.filter(p => p.level === filterLevel);
+      grid.innerHTML = filtered.map(p => `
+        <div class="program-card">
+          <div class="program-icon"><i class="fas ${p.icon}"></i></div>
+          <h3>${p.name}</h3>
+          <p style="color:#55728f; margin-bottom:8px;">${p.school}</p>
+          <div class="program-meta">
+            <span><i class="far fa-clock"></i> ${p.duration}</span>
+            <span><i class="fas fa-tag"></i> ${p.level}</span>
+          </div>
+          <span class="badge">Fall intake</span>
+        </div>
+      `).join('');
+    }
+
+    function renderDepts() {
+      const tbody = document.getElementById('deptTableBody');
+      tbody.innerHTML = depts.map(d => `
+        <tr>
+          <td><span class="dept-name">${d.name}</span><br><span class="dept-chair">${d.chair}</span></td>
+          <td>${d.chair.split(' ').slice(-1)[0]}</td>
+          <td>${d.programs}</td>
+          <td>${d.students}</td>
+        </tr>
+      `).join('');
+    }
+
+    window.filterPrograms = function(level) {
+      document.querySelectorAll('.level-tab').forEach(tab => {
+        tab.classList.remove('active');
+        if (tab.textContent.includes(level === 'all' ? 'All' : level)) {
+          tab.classList.add('active');
+        }
+      });
+      renderPrograms(level);
+    };
+
+    // Initial render
+    renderPrograms();
+    renderDepts();
+
+    // Tab click update
+    document.querySelectorAll('.level-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        const level = this.textContent.includes('All') ? 'all' : 
+                     this.textContent.includes('Undergraduate') ? 'Undergraduate' :
+                     this.textContent.includes('Graduate') ? 'Graduate' : 'Doctoral';
+        filterPrograms(level);
+      });
+    });
+  })();
+</script>
+</body>
+</html>

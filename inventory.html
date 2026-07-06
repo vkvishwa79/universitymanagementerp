@@ -1,0 +1,1728 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventory Management · University ERP</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+      }
+
+      body {
+        background: #f5f7fa;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .top-header {
+        background: #0b2b4f;
+        padding: 0.8rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 3px solid #ffb347;
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo-area i {
+        font-size: 2rem;
+        color: #ffd966;
+      }
+      .logo-area h1 {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+      .logo-area span {
+        color: #bdd3e8;
+        font-size: 0.85rem;
+        margin-left: 8px;
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #1e405e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        color: white;
+      }
+      .back-btn {
+        background: #ffb347;
+        color: #0b2b4f;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .inventory-container {
+        display: flex;
+        flex: 1;
+      }
+      .inventory-sidebar {
+        width: 280px;
+        background: #0b2b4f;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        padding: 1.5rem 0.5rem;
+        overflow-y: auto;
+      }
+      .sidebar-title {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #6b8a9e;
+        padding: 0 12px 8px;
+        font-weight: 600;
+      }
+      .sidebar-menu {
+        list-style: none;
+      }
+      .sidebar-menu li {
+        margin-bottom: 3px;
+      }
+      .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        color: #3d5a73;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .sidebar-menu a i {
+        width: 22px;
+        color: #ffb347;
+      }
+      .sidebar-menu a:hover {
+        background: #f0f5fa;
+      }
+      .sidebar-menu a.active {
+        background: #0b2b4f;
+        color: white;
+      }
+      .submenu {
+        margin-left: 34px;
+        display: none;
+      }
+      .submenu.show {
+        display: block;
+      }
+      .submenu a {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+      }
+      .has-submenu .arrow {
+        margin-left: auto;
+        font-size: 0.7rem;
+        transition: transform 0.2s;
+      }
+      .has-submenu.open .arrow {
+        transform: rotate(90deg);
+      }
+
+      .inventory-content {
+        flex: 1;
+        padding: 1.5rem 2rem;
+        background: #f5f7fa;
+        overflow-y: auto;
+      }
+      .page-section {
+        display: none;
+      }
+      .page-section.active {
+        display: block;
+      }
+      .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 25px;
+      }
+      .page-header h2 {
+        color: #0b2b4f;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .tab-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #e0e9f0;
+        padding-bottom: 10px;
+      }
+      .tab-btn {
+        padding: 8px 16px;
+        background: transparent;
+        border: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #6b8a9e;
+        cursor: pointer;
+        border-radius: 20px;
+      }
+      .tab-btn:hover {
+        background: #f0f5fa;
+      }
+      .tab-btn.active {
+        background: #0b2b4f;
+        color: white;
+      }
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+
+      .card {
+        background: white;
+        border-radius: 24px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e8ecf0;
+        margin-bottom: 25px;
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.2rem;
+      }
+      .card-header h3 {
+        color: #0b2b4f;
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .filter-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      .filter-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .filter-input,
+      .filter-select {
+        padding: 8px 16px;
+        border: 1px solid #e0e9f0;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        background: white;
+      }
+      .search-box {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 1px solid #e0e9f0;
+        border-radius: 30px;
+        padding: 4px 4px 4px 16px;
+      }
+      .search-box input {
+        border: none;
+        outline: none;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+      .search-box button {
+        background: #ffb347;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 30px;
+        color: #0b2b4f;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        font-size: 0.85rem;
+      }
+      .btn-primary {
+        background: #0b2b4f;
+        color: white;
+      }
+      .btn-success {
+        background: #2e7d32;
+        color: white;
+      }
+      .btn-warning {
+        background: #e65100;
+        color: white;
+      }
+      .btn-danger {
+        background: #d32f2f;
+        color: white;
+      }
+      .btn-outline {
+        background: transparent;
+        border: 1px solid #e0e9f0;
+        color: #3d5a73;
+      }
+      .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .form-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .form-group.full-width {
+        grid-column: span 3;
+      }
+      .form-group label {
+        font-weight: 600;
+        color: #1a3d5c;
+        font-size: 0.8rem;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        padding: 10px 14px;
+        border: 1px solid #e0e9f0;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        background: white;
+      }
+      .required::after {
+        content: " *";
+        color: #d32f2f;
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        background: #f8fafc;
+        padding: 12px 10px;
+        text-align: left;
+        font-weight: 600;
+        color: #1a3d5c;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        border-bottom: 2px solid #e0e9f0;
+        white-space: nowrap;
+      }
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #eef2f6;
+        color: #3d5a73;
+        font-size: 0.85rem;
+      }
+      .badge {
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+      .badge-success {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .badge-warning {
+        background: #fff3e0;
+        color: #e65100;
+      }
+      .action-icons {
+        display: flex;
+        gap: 5px;
+      }
+      .action-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        border: none;
+        background: #f0f5fa;
+        color: #3d5a73;
+        cursor: pointer;
+      }
+
+      .profile-upload {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .profile-preview {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: #f0f5fa;
+        border: 2px dashed #ffb347;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: #6b8a9e;
+      }
+      .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 20px;
+      }
+      .page-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        border: 1px solid #e0e9f0;
+        background: white;
+        cursor: pointer;
+      }
+      .page-btn.active {
+        background: #0b2b4f;
+        color: white;
+      }
+
+      @media (max-width: 1200px) {
+        .form-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .form-group.full-width {
+          grid-column: span 2;
+        }
+      }
+      @media (max-width: 900px) {
+        .inventory-sidebar {
+          display: none;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .form-group.full-width {
+          grid-column: span 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="logo-area">
+        <i class="fas fa-university"></i>
+        <h1>UniERP <span>Inventory</span></h1>
+      </div>
+      <div class="header-actions">
+        <div class="user-profile">
+          <i class="fas fa-user-tie"></i><span>Admin</span>
+        </div>
+        <a href="dashboard.html" class="back-btn"
+          ><i class="fas fa-arrow-left"></i> Dashboard</a
+        >
+      </div>
+    </header>
+
+    <div class="inventory-container">
+      <aside class="inventory-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-title">Main Modules</div>
+          <ul class="sidebar-menu">
+            <li>
+              <div class="has-submenu" onclick="toggleSubmenu(this)">
+                <a
+                  ><i class="fas fa-boxes"></i> Class Assets
+                  <i class="fas fa-chevron-right arrow"></i
+                ></a>
+              </div>
+              <div class="submenu">
+                <a onclick="switchToTab('classAssets', 'asset')"
+                  ><i class="fas fa-circle"></i> Asset</a
+                >
+                <a onclick="switchToTab('classAssets', 'classAsset')"
+                  ><i class="fas fa-circle"></i> Class Asset</a
+                >
+              </div>
+            </li>
+            <li>
+              <div class="has-submenu" onclick="toggleSubmenu(this)">
+                <a
+                  ><i class="fas fa-cubes"></i> Product/Assets
+                  <i class="fas fa-chevron-right arrow"></i
+                ></a>
+              </div>
+              <div class="submenu">
+                <a onclick="switchToTab('productAssets', 'add')"
+                  ><i class="fas fa-circle"></i> Add</a
+                >
+                <a onclick="switchToTab('productAssets', 'detail')"
+                  ><i class="fas fa-circle"></i> Detail</a
+                >
+                <a onclick="switchToTab('productAssets', 'category')"
+                  ><i class="fas fa-circle"></i> Category</a
+                >
+              </div>
+            </li>
+            <li>
+              <div class="has-submenu" onclick="toggleSubmenu(this)">
+                <a
+                  ><i class="fas fa-users"></i> Customer
+                  <i class="fas fa-chevron-right arrow"></i
+                ></a>
+              </div>
+              <div class="submenu">
+                <a onclick="switchToTab('customer', 'detail')"
+                  ><i class="fas fa-circle"></i> Detail</a
+                >
+                <a onclick="switchToTab('customer', 'registration')"
+                  ><i class="fas fa-circle"></i> Registration</a
+                >
+                <a onclick="switchToTab('customer', 'documents')"
+                  ><i class="fas fa-circle"></i> Documents</a
+                >
+                <a onclick="switchToTab('customer', 'notes')"
+                  ><i class="fas fa-circle"></i> Notes</a
+                >
+              </div>
+            </li>
+            <li>
+              <div class="has-submenu" onclick="toggleSubmenu(this)">
+                <a
+                  ><i class="fas fa-truck"></i> Vendor
+                  <i class="fas fa-chevron-right arrow"></i
+                ></a>
+              </div>
+              <div class="submenu">
+                <a onclick="switchToTab('vendor', 'detail')"
+                  ><i class="fas fa-circle"></i> Detail</a
+                >
+                <a onclick="switchToTab('vendor', 'registration')"
+                  ><i class="fas fa-circle"></i> Registration</a
+                >
+                <a onclick="switchToTab('vendor', 'documents')"
+                  ><i class="fas fa-circle"></i> Documents</a
+                >
+                <a onclick="switchToTab('vendor', 'notes')"
+                  ><i class="fas fa-circle"></i> Notes</a
+                >
+              </div>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="inventory-content">
+        <!-- ==================== 1. CLASS ASSETS ==================== -->
+        <div class="page-section active" id="section-classAssets">
+          <div class="page-header">
+            <h2><i class="fas fa-boxes"></i> Class Assets</h2>
+          </div>
+          <div class="tab-nav">
+            <button
+              class="tab-btn active"
+              onclick="showClassAssetsTab('asset')"
+            >
+              Asset
+            </button>
+            <button class="tab-btn" onclick="showClassAssetsTab('classAsset')">
+              Class Asset
+            </button>
+          </div>
+
+          <!-- Asset Tab -->
+          <div class="tab-content active" id="classAssets-asset">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-cog"></i> Asset Manager</h3>
+                <button
+                  class="btn btn-outline btn-sm"
+                  onclick="alert('Detail View')"
+                >
+                  <i class="fas fa-eye"></i> Detail
+                </button>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 5px;
+                  margin-bottom: 20px;
+                  border-bottom: 1px solid #e0e9f0;
+                  padding-bottom: 10px;
+                "
+              >
+                <button class="tab-btn active" style="background: transparent">
+                  Assets
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Sem Assets
+                </button>
+              </div>
+              <div class="card-header"><h3>Create Asset</h3></div>
+              <div style="display: flex; gap: 15px; align-items: flex-end">
+                <div class="form-group" style="flex: 1">
+                  <label>Asset Title</label
+                  ><input type="text" placeholder="e.g. Projector, Laptop" />
+                </div>
+                <div>
+                  <button class="btn btn-success">
+                    <i class="fas fa-check"></i> Active</button
+                  ><button class="btn btn-warning">
+                    <i class="fas fa-ban"></i> In-Active</button
+                  ><button class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>S.N.</th>
+                      <th>Asset</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Projector (Epson)</td>
+                      <td><span class="badge badge-success">Active</span></td>
+                      <td>
+                        <button class="action-icon">
+                          <i class="fas fa-edit"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Whiteboard</td>
+                      <td><span class="badge badge-success">Active</span></td>
+                      <td>
+                        <button class="action-icon">
+                          <i class="fas fa-edit"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="empty-state" style="display: none">
+                <i class="fas fa-box-open"></i>
+                <p>No Asset data found. Please Filter Asset to show.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Class Asset Tab -->
+          <div class="tab-content" id="classAssets-classAsset">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-cog"></i> Sem./Sec. Assets Manager</h3>
+                <button
+                  class="btn btn-outline btn-sm"
+                  onclick="alert('Detail View')"
+                >
+                  <i class="fas fa-eye"></i> Detail
+                </button>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 5px;
+                  margin-bottom: 20px;
+                  border-bottom: 1px solid #e0e9f0;
+                  padding-bottom: 10px;
+                "
+              >
+                <button class="tab-btn" style="background: transparent">
+                  Assets
+                </button>
+                <button class="tab-btn active" style="background: transparent">
+                  Sem Assets
+                </button>
+              </div>
+              <div class="card-header">
+                <h3>Sem Assets List | Add Assets on Sem</h3>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h4><i class="fas fa-filter"></i> Filter Sem./Sec. Assets</h4>
+                </div>
+                <div class="filter-bar">
+                  <select class="filter-select">
+                    <option>Program/Class</option>
+                  </select>
+                  <select class="filter-select">
+                    <option>Select Semester/Section</option>
+                  </select>
+                  <button class="btn btn-primary">
+                    <i class="fas fa-search"></i> Filter
+                  </button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header"><h4>Sem./Sec. Assets List</h4></div>
+                <p style="color: #6b8a9e; margin-bottom: 15px">
+                  Sem./Sec. Assets Record list on table. Filter Sem./Sec. Assets
+                  using the filter.
+                </p>
+                <div class="table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>S.N.</th>
+                        <th>Program/Class</th>
+                        <th>Semester/Sec.</th>
+                        <th>Assets</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>B.Tech CSE</td>
+                        <td>3rd Sem (A)</td>
+                        <td>Projector, Whiteboard</td>
+                        <td>
+                          <button class="action-icon">
+                            <i class="fas fa-edit"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="empty-state" style="display: none">
+                  <i class="fas fa-box-open"></i>
+                  <p>
+                    No Sem./Sec. Assets data found. Please Filter Sem./Sec.
+                    Assets to show.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 2. PRODUCT/ASSETS ==================== -->
+        <div class="page-section" id="section-productAssets">
+          <div class="page-header">
+            <h2><i class="fas fa-cubes"></i> Product/Assets</h2>
+          </div>
+          <div class="tab-nav">
+            <button class="tab-btn active" onclick="showProductTab('add')">
+              Add
+            </button>
+            <button class="tab-btn" onclick="showProductTab('detail')">
+              Detail
+            </button>
+            <button class="tab-btn" onclick="showProductTab('category')">
+              Category
+            </button>
+          </div>
+
+          <!-- Add -->
+          <div class="tab-content active" id="product-add">
+            <div class="card">
+              <div class="card-header">
+                <h3>
+                  <i class="fas fa-plus-circle"></i> Bulk Product Registration
+                </h3>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 5px;
+                  margin-bottom: 20px;
+                  border-bottom: 1px solid #e0e9f0;
+                  padding-bottom: 10px;
+                "
+              >
+                <button class="tab-btn" style="background: transparent">
+                  Detail
+                </button>
+                <button class="tab-btn active" style="background: transparent">
+                  Registration
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Bulk Registration
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Category
+                </button>
+              </div>
+              <p style="margin-bottom: 15px">
+                <span style="color: #d32f2f"
+                  >Red mark input field are required.</span
+                >
+              </p>
+              <h4>Product Info</h4>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="required">Category</label
+                  ><select>
+                    <option>Select Category</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Select Sub Category....</label
+                  ><select>
+                    <option></option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="required">Code</label
+                  ><input type="text" value="PRO436123" />
+                </div>
+                <div class="form-group">
+                  <label class="required">Name</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>Warranty/Expire</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label class="required">Stock</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label class="required">Cost Price</label
+                  ><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label class="required">Sale Price</label
+                  ><input type="text" />
+                </div>
+                <div class="form-group full-width">
+                  <label>Description</label><textarea rows="2"></textarea>
+                </div>
+              </div>
+              <div style="display: flex; gap: 30px; margin-top: 20px">
+                <div>
+                  <label>Image</label>
+                  <div class="profile-upload">
+                    <div class="profile-preview">
+                      <i class="fas fa-camera"></i>
+                    </div>
+                    <div>
+                      <input type="file" /><br /><small
+                        >Product No file chosen</small
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <label>Avatar</label>
+                  <div class="profile-upload">
+                    <div class="profile-preview">
+                      <i class="fas fa-user"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top: 20px">
+                <button class="btn btn-success">
+                  <i class="fas fa-save"></i> Save Product</button
+                ><button class="btn btn-outline">
+                  <i class="fas fa-upload"></i> Bulk Import
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detail -->
+          <div class="tab-content" id="product-detail">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-filter"></i> Filter Product/Assets</h3>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 5px;
+                  margin-bottom: 20px;
+                  border-bottom: 1px solid #e0e9f0;
+                  padding-bottom: 10px;
+                "
+              >
+                <button class="tab-btn active" style="background: transparent">
+                  Detail
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Registration
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Bulk Registration
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Category
+                </button>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Category</label
+                  ><select>
+                    <option>Select Category</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Select Sub Category....</label
+                  ><select>
+                    <option></option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Code</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>Name</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>Warranty/Expire</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>Price -TO-</label
+                  ><input type="text" placeholder="Min - Max" />
+                </div>
+                <div class="form-group">
+                  <label>Status</label
+                  ><select>
+                    <option>Select Status</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-top: 15px">
+                <button class="btn btn-success">
+                  <i class="fas fa-check"></i> Active
+                </button>
+                <button class="btn btn-warning">
+                  <i class="fas fa-ban"></i> In-Active
+                </button>
+                <button class="btn btn-danger">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+                <button class="btn btn-primary" style="float: right">
+                  <i class="fas fa-search"></i> Filter
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Code</th>
+                      <th>Category</th>
+                      <th>Image</th>
+                      <th>Name</th>
+                      <th>Price</th>
+                      <th>Stock</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>PRO001</td>
+                      <td>Electronics</td>
+                      <td><i class="fas fa-image"></i></td>
+                      <td>Laptop</td>
+                      <td>₹45000</td>
+                      <td>25</td>
+                      <td><span class="badge badge-success">Active</span></td>
+                      <td>
+                        <button class="action-icon">
+                          <i class="fas fa-edit"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="empty-state" style="display: none">
+                <i class="fas fa-box-open"></i>
+                <p>No Product/Assets data found.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div class="tab-content" id="product-category">
+            <div class="card">
+              <div class="card-header">
+                <h3>
+                  <i class="fas fa-plus-circle"></i> Create Product Category
+                </h3>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 5px;
+                  margin-bottom: 20px;
+                  border-bottom: 1px solid #e0e9f0;
+                  padding-bottom: 10px;
+                "
+              >
+                <button class="tab-btn" style="background: transparent">
+                  Detail
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Registration
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Bulk Registration
+                </button>
+                <button class="tab-btn active" style="background: transparent">
+                  Category
+                </button>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label>Title</label
+                  ><input type="text" placeholder="e.g. Printer" />
+                </div>
+                <div class="form-group">
+                  <label>Name</label><input type="text" />
+                </div>
+              </div>
+              <div style="margin-top: 15px">
+                <button class="btn btn-success">
+                  <i class="fas fa-check"></i> Active
+                </button>
+                <button class="btn btn-warning">
+                  <i class="fas fa-ban"></i> In-Active
+                </button>
+                <button class="btn btn-danger">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+                <button class="btn btn-primary" style="float: right">
+                  <i class="fas fa-plus"></i> Create
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>S.N.</th>
+                      <th>Category</th>
+                      <th>Sub-Category</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Electronics</td>
+                      <td>Computers</td>
+                      <td><span class="badge badge-success">Active</span></td>
+                      <td>
+                        <button class="action-icon">
+                          <i class="fas fa-edit"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="empty-state" style="display: none">
+                <i class="fas fa-tags"></i>
+                <p>No Product Category data found.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 3. CUSTOMER ==================== -->
+        <div class="page-section" id="section-customer">
+          <div class="page-header">
+            <h2><i class="fas fa-users"></i> Customer</h2>
+          </div>
+          <div class="tab-nav">
+            <button class="tab-btn active" onclick="showCustomerTab('detail')">
+              Detail
+            </button>
+            <button class="tab-btn" onclick="showCustomerTab('registration')">
+              Registration
+            </button>
+            <button class="tab-btn" onclick="showCustomerTab('documents')">
+              Documents
+            </button>
+            <button class="tab-btn" onclick="showCustomerTab('notes')">
+              Notes
+            </button>
+          </div>
+
+          <!-- Customer Detail -->
+          <div class="tab-content active" id="customer-detail">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-filter"></i> Filter Customer</h3>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 5px;
+                  margin-bottom: 20px;
+                  border-bottom: 1px solid #e0e9f0;
+                  padding-bottom: 10px;
+                "
+              >
+                <button class="tab-btn active" style="background: transparent">
+                  Detail
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Registration
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Bulk Registration
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Documents
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Notes
+                </button>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>RegNo</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>Name</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>E-mail</label><input type="email" />
+                </div>
+                <div class="form-group">
+                  <label>Tel</label><input type="tel" />
+                </div>
+                <div class="form-group">
+                  <label>Mobile</label><input type="tel" />
+                </div>
+                <div class="form-group">
+                  <label>Status</label
+                  ><select>
+                    <option>Select Status</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-top: 15px">
+                <button class="btn btn-success">
+                  <i class="fas fa-check"></i> Active
+                </button>
+                <button class="btn btn-warning">
+                  <i class="fas fa-ban"></i> In-Active
+                </button>
+                <button class="btn btn-danger">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+                <button class="btn btn-primary" style="float: right">
+                  <i class="fas fa-search"></i> Filter
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>RegNo</th>
+                      <th>Customer</th>
+                      <th>Address</th>
+                      <th>Mobile</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>CUS001</td>
+                      <td>ABC Supplies</td>
+                      <td>123 Main St</td>
+                      <td>9876543210</td>
+                      <td><span class="badge badge-success">Active</span></td>
+                      <td>
+                        <button class="action-icon">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="empty-state" style="display: none">
+                <i class="fas fa-users-slash"></i>
+                <p>No Customer data found.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Registration -->
+          <div class="tab-content" id="customer-registration">
+            <div class="card">
+              <div class="card-header">
+                <h3>
+                  <i class="fas fa-user-plus"></i> Bulk Customer Registration
+                </h3>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 5px;
+                  margin-bottom: 20px;
+                  border-bottom: 1px solid #e0e9f0;
+                  padding-bottom: 10px;
+                "
+              >
+                <button class="tab-btn" style="background: transparent">
+                  Detail
+                </button>
+                <button class="tab-btn active" style="background: transparent">
+                  Registration
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Bulk Registration
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Documents
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Notes
+                </button>
+              </div>
+              <h4>General Information</h4>
+              <div class="profile-upload" style="margin-bottom: 15px">
+                <div class="profile-preview"><i class="fas fa-user"></i></div>
+                <small>profile image</small>
+              </div>
+              <p>
+                <span style="color: #d32f2f"
+                  >Red mark input field are required.</span
+                >
+              </p>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="required">RegNo</label
+                  ><input type="text" value="CUS709017" />
+                </div>
+                <div class="form-group">
+                  <label class="required">Name</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label class="required">E-mail</label><input type="email" />
+                </div>
+                <div class="form-group full-width">
+                  <label>Address</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>Type</label
+                  ><select>
+                    <option>New Customer</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Tel</label><input type="tel" />
+                </div>
+                <div class="form-group">
+                  <label>Mobile 1</label><input type="tel" />
+                </div>
+                <div class="form-group">
+                  <label>Mobile 2</label><input type="tel" />
+                </div>
+              </div>
+              <h4 style="margin: 20px 0">Opening Balance *</h4>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label>Debit (+)</label
+                  ><input type="text" placeholder="Amount" />
+                </div>
+                <div class="form-group">
+                  <label>Credit (-)</label
+                  ><input type="text" placeholder="Amount" />
+                </div>
+              </div>
+              <h4 style="margin: 20px 0">Extra Info</h4>
+              <div class="form-group"><textarea rows="3"></textarea></div>
+              <div style="margin-top: 20px">
+                <button class="btn btn-success">
+                  <i class="fas fa-save"></i> Register Customer</button
+                ><button class="btn btn-outline">
+                  <i class="fas fa-upload"></i> Bulk Import
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Documents -->
+          <div class="tab-content" id="customer-documents">
+            <div class="card">
+              <div class="card-header">
+                <h3>
+                  <i class="fas fa-plus-circle"></i> Create Customer Documents
+                </h3>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 5px;
+                  margin-bottom: 20px;
+                  border-bottom: 1px solid #e0e9f0;
+                  padding-bottom: 10px;
+                "
+              >
+                <button class="tab-btn" style="background: transparent">
+                  Detail
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Registration
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Bulk Registration
+                </button>
+                <button class="tab-btn active" style="background: transparent">
+                  Documents
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Notes
+                </button>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Reg.No.</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>Title</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>Select File</label><input type="file" /><small
+                    >No file chosen</small
+                  >
+                </div>
+                <div class="form-group full-width">
+                  <label>Description</label><textarea rows="2"></textarea>
+                </div>
+              </div>
+              <div style="margin-top: 15px">
+                <button class="btn btn-success">
+                  <i class="fas fa-check"></i> Active
+                </button>
+                <button class="btn btn-warning">
+                  <i class="fas fa-ban"></i> In-Active
+                </button>
+                <button class="btn btn-danger">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+                <button class="btn btn-primary" style="float: right">
+                  <i class="fas fa-save"></i> Save
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>S.N.</th>
+                      <th>Reg.No.</th>
+                      <th>Customer Documents</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>CUS001</td>
+                      <td>Contract.pdf</td>
+                      <td><span class="badge badge-success">Active</span></td>
+                      <td>
+                        <button class="action-icon">
+                          <i class="fas fa-download"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="empty-state" style="display: none">
+                <i class="fas fa-file"></i>
+                <p>No Customer Documents data found.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Notes -->
+          <div class="tab-content" id="customer-notes">
+            <div class="card">
+              <div class="card-header">
+                <h3>
+                  <i class="fas fa-plus-circle"></i> Create Customer Notes
+                </h3>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 5px;
+                  margin-bottom: 20px;
+                  border-bottom: 1px solid #e0e9f0;
+                  padding-bottom: 10px;
+                "
+              >
+                <button class="tab-btn" style="background: transparent">
+                  Detail
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Registration
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Bulk Registration
+                </button>
+                <button class="tab-btn" style="background: transparent">
+                  Documents
+                </button>
+                <button class="tab-btn active" style="background: transparent">
+                  Notes
+                </button>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Reg.No.</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>Sub</label><input type="text" />
+                </div>
+                <div class="form-group full-width">
+                  <label>Note</label><textarea rows="3"></textarea>
+                </div>
+              </div>
+              <div style="margin-top: 15px">
+                <button class="btn btn-success">
+                  <i class="fas fa-check"></i> Active
+                </button>
+                <button class="btn btn-warning">
+                  <i class="fas fa-ban"></i> In-Active
+                </button>
+                <button class="btn btn-danger">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+                <button class="btn btn-primary" style="float: right">
+                  <i class="fas fa-save"></i> Save Note
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>S.N.</th>
+                      <th>Reg.No.</th>
+                      <th>Customer Notes</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>CUS001</td>
+                      <td>Follow up call scheduled</td>
+                      <td><span class="badge badge-success">Active</span></td>
+                      <td>
+                        <button class="action-icon">
+                          <i class="fas fa-edit"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="empty-state" style="display: none">
+                <i class="fas fa-sticky-note"></i>
+                <p>No Customer Notes data found.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 4. VENDOR ==================== -->
+        <div class="page-section" id="section-vendor">
+          <div class="page-header">
+            <h2><i class="fas fa-truck"></i> Vendor Management</h2>
+          </div>
+          <div class="tab-nav">
+            <button class="tab-btn active" onclick="showVendorTab('detail')">
+              Detail
+            </button>
+            <button class="tab-btn" onclick="showVendorTab('registration')">
+              Registration
+            </button>
+            <button class="tab-btn" onclick="showVendorTab('documents')">
+              Documents
+            </button>
+            <button class="tab-btn" onclick="showVendorTab('notes')">
+              Notes
+            </button>
+          </div>
+
+          <!-- Vendor Detail -->
+          <div class="tab-content active" id="vendor-detail">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-filter"></i> Filter Vendor</h3>
+              </div>
+              <div class="filter-bar">
+                <input
+                  type="text"
+                  class="filter-input"
+                  placeholder="Vendor Name"
+                /><input
+                  type="text"
+                  class="filter-input"
+                  placeholder="Contact"
+                /><select class="filter-select">
+                  <option>All Status</option></select
+                ><button class="btn btn-primary">
+                  <i class="fas fa-search"></i> Filter
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Vendor ID</th>
+                      <th>Name</th>
+                      <th>Contact</th>
+                      <th>Email</th>
+                      <th>Products</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>VEN001</td>
+                      <td>Tech Supplies</td>
+                      <td>9876543210</td>
+                      <td>sales@tech.com</td>
+                      <td>Computers</td>
+                      <td><span class="badge badge-success">Active</span></td>
+                      <td>
+                        <button class="action-icon">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vendor Registration -->
+          <div class="tab-content" id="vendor-registration">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-user-plus"></i> Vendor Registration</h3>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="required">Vendor Name</label
+                  ><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label class="required">Contact Person</label
+                  ><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label class="required">Mobile</label><input type="tel" />
+                </div>
+                <div class="form-group">
+                  <label>Phone</label><input type="tel" />
+                </div>
+                <div class="form-group">
+                  <label class="required">Email</label><input type="email" />
+                </div>
+                <div class="form-group">
+                  <label>Website</label><input type="url" />
+                </div>
+                <div class="form-group full-width">
+                  <label>Address</label><textarea rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>GST No.</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>PAN No.</label><input type="text" />
+                </div>
+                <div class="form-group">
+                  <label>Payment Terms</label
+                  ><select>
+                    <option>Net 30</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-top: 20px">
+                <button class="btn btn-success">
+                  <i class="fas fa-save"></i> Register Vendor
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vendor Documents -->
+          <div class="tab-content" id="vendor-documents">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-file-alt"></i> Vendor Documents</h3>
+              </div>
+              <div class="empty-state">
+                <i class="fas fa-file"></i>
+                <p>No Vendor Documents data found.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vendor Notes -->
+          <div class="tab-content" id="vendor-notes">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-sticky-note"></i> Vendor Notes</h3>
+              </div>
+              <div class="empty-state">
+                <i class="fas fa-sticky-note"></i>
+                <p>No Vendor Notes data found.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      function toggleSubmenu(el) {
+        el.classList.toggle("open");
+        el.nextElementSibling.classList.toggle("show");
+      }
+      function switchToMainSection(s) {
+        document
+          .querySelectorAll(".page-section")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById("section-" + s).classList.add("active");
+      }
+      function switchToTab(section, tab) {
+        switchToMainSection(section);
+        if (section === "classAssets") showClassAssetsTab(tab);
+        else if (section === "productAssets") showProductTab(tab);
+        else if (section === "customer") showCustomerTab(tab);
+        else if (section === "vendor") showVendorTab(tab);
+      }
+      function showClassAssetsTab(t) {
+        document
+          .querySelectorAll("#section-classAssets .tab-content")
+          .forEach((c) => c.classList.remove("active"));
+        document
+          .querySelectorAll("#section-classAssets .tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("classAssets-" + t).classList.add("active");
+        event.target.classList.add("active");
+      }
+      function showProductTab(t) {
+        document
+          .querySelectorAll("#section-productAssets .tab-content")
+          .forEach((c) => c.classList.remove("active"));
+        document
+          .querySelectorAll("#section-productAssets .tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("product-" + t).classList.add("active");
+        if (event) event.target.classList.add("active");
+      }
+      function showCustomerTab(t) {
+        document
+          .querySelectorAll("#section-customer .tab-content")
+          .forEach((c) => c.classList.remove("active"));
+        document
+          .querySelectorAll("#section-customer .tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("customer-" + t).classList.add("active");
+        if (event) event.target.classList.add("active");
+      }
+      function showVendorTab(t) {
+        document
+          .querySelectorAll("#section-vendor .tab-content")
+          .forEach((c) => c.classList.remove("active"));
+        document
+          .querySelectorAll("#section-vendor .tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("vendor-" + t).classList.add("active");
+        if (event) event.target.classList.add("active");
+      }
+    </script>
+  </body>
+</html>

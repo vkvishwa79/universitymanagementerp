@@ -1,0 +1,227 @@
+<!-- PHP content removed -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Book · University ERP</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f0f5fa 0%, #e6edf4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background: #0b2b4f;
+            padding: 0.7rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            border-bottom: 3px solid #ffb347;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .nav-brand i {
+            font-size: 2.2rem;
+            color: #ffd966;
+            background: #1e3a5f;
+            padding: 8px;
+            border-radius: 16px;
+        }
+        .nav-brand span {
+            font-size: 1.7rem;
+            font-weight: 600;
+        }
+        .nav-links a {
+            color: #e3ecf3;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 20px;
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: #ffb347; }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            flex: 1;
+        }
+        .card {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(0,20,40,0.15);
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        h2 {
+            color: #0b2b4f;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h2 i { color: #ffb347; }
+        .alert {
+            padding: 12px 18px;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        .alert-success {
+            background: #e8f5e9;
+            color: #1e6b3b;
+            border-left: 5px solid #4caf50;
+        }
+        .alert-error {
+            background: #fee9e7;
+            color: #b81b1b;
+            border-left: 5px solid #d32f2f;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th {
+            background: #0b2b4f;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #dce5ec;
+            color: #1e3a5f;
+        }
+        tr:hover { background: #f0f5fa; }
+        .btn-issue {
+            background: #ffb347;
+            color: #0b2b4f;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-issue:hover:not(:disabled) {
+            background: #ffa01c;
+            transform: translateY(-1px);
+        }
+        .btn-issue:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            color: #666;
+        }
+        .badge {
+            display: inline-block;
+            background: #e0e7ef;
+            color: #0b2b4f;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .available { background: #d4edda; color: #155724; }
+        .unavailable { background: #f8d7da; color: #721c24; }
+        .back-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: #0b2b4f;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover { text-decoration: underline; }
+        @media (max-width: 600px) {
+            .navbar { padding: 0.7rem 1rem; }
+            td, th { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <i class="fas fa-university"></i>
+        <span>UniversityERP</span>
+    </div>
+    <div class="nav-links">
+        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="issue_book.html" style="color:#ffb347;"><i class="fas fa-book"></i> Issue Book</a>
+        <a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h2><i class="fas fa-book-open"></i> Issue a Book</h2>
+        <p style="color:#3e5f7a; margin-bottom:1rem;">Welcome, <strong><!-- PHP content removed --></strong>. Select a book to issue (14-day lending).</p>
+
+        <!-- PHP content removed -->
+            <div class="alert alert-success"><i class="fas fa-check-circle"></i> <!-- PHP content removed --></div>
+        <!-- PHP content removed -->
+        <!-- PHP content removed -->
+            <div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> <!-- PHP content removed --></div>
+        <!-- PHP content removed -->
+
+        <!-- PHP content removed -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Available / Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- PHP content removed -->
+                        <tr>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed --></td>
+                            <td>
+                                <span class="badge <!-- PHP content removed -->">
+                                    <!-- PHP content removed -->
+                                </span>
+                            </td>
+                            <td>
+                                <form method="POST" style="display:inline;">
+                                    <input type="hidden" name="book_id" value="<!-- PHP content removed -->">
+                                    <button type="submit" class="btn-issue"
+                                        <!-- PHP content removed -->>
+                                        <i class="fas fa-hand-holding"></i> Issue
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    <!-- PHP content removed -->
+                </tbody>
+            </table>
+        <!-- PHP content removed -->
+            <p>No books available in the library.</p>
+        <!-- PHP content removed -->
+
+        <a href="dashboard.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

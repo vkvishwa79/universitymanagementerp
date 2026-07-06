@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Fees · University ERP</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+      }
+
+      body {
+        background: #f5f7fa;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .top-header {
+        background: #0b2b4f;
+        padding: 0.8rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 3px solid #ffb347;
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo-area i {
+        font-size: 2rem;
+        color: #ffd966;
+      }
+
+      .logo-area h1 {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .logo-area span {
+        color: #bdd3e8;
+        font-size: 0.85rem;
+        margin-left: 8px;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .date-display {
+        color: white;
+        background: #1e405e;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-size: 0.9rem;
+      }
+
+      .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #1e405e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        color: white;
+      }
+
+      .back-btn {
+        background: #ffb347;
+        color: #0b2b4f;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .fees-container {
+        display: flex;
+        flex: 1;
+      }
+
+      .fees-sidebar {
+        width: 280px;
+        background: white;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        padding: 1.5rem 0.5rem;
+      }
+
+      .sidebar-title {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #6b8a9e;
+        padding: 0 12px 8px;
+        font-weight: 600;
+      }
+
+      .sidebar-menu {
+        list-style: none;
+      }
+
+      .sidebar-menu li {
+        margin-bottom: 3px;
+      }
+
+      .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        color: #3d5a73;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .sidebar-menu a i {
+        width: 22px;
+        color: #ffb347;
+      }
+
+      .sidebar-menu a:hover {
+        background: #f0f5fa;
+      }
+
+      .sidebar-menu a.active {
+        background: #0b2b4f;
+        color: white;
+      }
+
+      .sidebar-menu a.active i {
+        color: #ffd966;
+      }
+
+      .summary-card {
+        background: #f8fafc;
+        border-radius: 16px;
+        padding: 16px;
+        margin-top: 10px;
+      }
+
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #e8ecf0;
+      }
+
+      .summary-item:last-child {
+        border-bottom: none;
+      }
+
+      .fees-content {
+        flex: 1;
+        padding: 1.5rem 2rem;
+        background: #f5f7fa;
+      }
+
+      .page-section {
+        display: none;
+      }
+
+      .page-section.active {
+        display: block;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 25px;
+      }
+
+      .page-header h2 {
+        color: #0b2b4f;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 25px;
+      }
+
+      .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 1.3rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e8ecf0;
+      }
+
+      .stat-info h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #0b2b4f;
+      }
+
+      .stat-info p {
+        color: #6b8a9e;
+        font-size: 0.85rem;
+      }
+
+      .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+      }
+
+      .icon-green {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .icon-orange {
+        background: #fff3e0;
+        color: #e65100;
+      }
+      .icon-blue {
+        background: #e3f2fd;
+        color: #1565c0;
+      }
+      .icon-red {
+        background: #ffebee;
+        color: #c62828;
+      }
+
+      .two-column {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 25px;
+        margin-bottom: 25px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 24px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e8ecf0;
+        margin-bottom: 25px;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.2rem;
+      }
+
+      .card-header h3 {
+        color: #0b2b4f;
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .filter-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .filter-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .filter-input,
+      .filter-select {
+        padding: 8px 16px;
+        border: 1px solid #e0e9f0;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        background: white;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 1px solid #e0e9f0;
+        border-radius: 30px;
+        padding: 4px 4px 4px 16px;
+      }
+
+      .search-box input {
+        border: none;
+        outline: none;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+
+      .search-box button {
+        background: #ffb347;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 30px;
+        color: #0b2b4f;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        font-size: 0.85rem;
+      }
+
+      .btn-primary {
+        background: #0b2b4f;
+        color: white;
+      }
+      .btn-success {
+        background: #2e7d32;
+        color: white;
+      }
+      .btn-warning {
+        background: #e65100;
+        color: white;
+      }
+      .btn-outline {
+        background: transparent;
+        border: 1px solid #e0e9f0;
+        color: #3d5a73;
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: #f8fafc;
+        padding: 12px 10px;
+        text-align: left;
+        font-weight: 600;
+        color: #1a3d5c;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        border-bottom: 2px solid #e0e9f0;
+      }
+
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #eef2f6;
+        color: #3d5a73;
+        font-size: 0.85rem;
+      }
+
+      .badge {
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .badge-success {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .badge-warning {
+        background: #fff3e0;
+        color: #e65100;
+      }
+      .badge-danger {
+        background: #ffebee;
+        color: #c62828;
+      }
+
+      .quick-receive-box {
+        background: linear-gradient(135deg, #e8f0fe 0%, #f0f5fa 100%);
+        border-radius: 20px;
+        padding: 20px;
+        border: 2px dashed #ffb347;
+      }
+
+      .student-verify-result {
+        margin-top: 20px;
+        padding: 15px;
+        background: white;
+        border-radius: 16px;
+        display: block;
+      }
+
+      .student-info-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .form-group label {
+        font-weight: 600;
+        color: #1a3d5c;
+        font-size: 0.8rem;
+      }
+
+      .form-group input,
+      .form-group select {
+        padding: 10px 14px;
+        border: 1px solid #e0e9f0;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        background: white;
+      }
+
+      .fee-head-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .fee-tag {
+        padding: 6px 14px;
+        background: #f0f5fa;
+        border-radius: 30px;
+        font-size: 0.8rem;
+        color: #3d5a73;
+        cursor: pointer;
+      }
+
+      .fee-tag:hover,
+      .fee-tag.active {
+        background: #0b2b4f;
+        color: white;
+      }
+
+      .balance-alert {
+        background: #fff3e0;
+        border-left: 4px solid #e65100;
+        padding: 12px 16px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .action-icons {
+        display: flex;
+        gap: 5px;
+      }
+
+      .action-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        border: none;
+        background: #f0f5fa;
+        color: #3d5a73;
+        cursor: pointer;
+      }
+
+      .action-icon:hover {
+        background: #0b2b4f;
+        color: white;
+      }
+
+      .total-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: 30px;
+        margin-top: 20px;
+        padding: 15px;
+        background: #f8fafc;
+        border-radius: 12px;
+      }
+
+      .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 20px;
+      }
+
+      .page-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        border: 1px solid #e0e9f0;
+        background: white;
+        cursor: pointer;
+      }
+
+      .page-btn.active {
+        background: #0b2b4f;
+        color: white;
+      }
+
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-overlay.show {
+        display: flex;
+      }
+
+      .modal-content {
+        background: white;
+        border-radius: 24px;
+        padding: 2rem;
+        max-width: 400px;
+        width: 90%;
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+
+      .modal-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      @media (max-width: 1200px) {
+        .two-column {
+          grid-template-columns: 1fr;
+        }
+        .stats-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .fees-sidebar {
+          display: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .stats-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="logo-area">
+        <i class="fas fa-university"></i>
+        <h1>UniERP <span>Account Fees</span></h1>
+      </div>
+
+      <div class="header-actions">
+        <div class="date-display">
+          <i class="fas fa-calendar-alt"></i>
+          Monday, April 20, 2026
+        </div>
+        <div class="user-profile">
+          <i class="fas fa-user-tie"></i>
+          <span>Accountant</span>
+        </div>
+        <a href="dashboard.html" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Dashboard
+        </a>
+      </div>
+    </header>
+
+    <div class="fees-container">
+      <aside class="fees-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-title">Fee Management</div>
+          <ul class="sidebar-menu">
+            <li>
+              <a class="active" onclick="showSection('overview')"
+                ><i class="fas fa-chart-pie"></i> Overview</a
+              >
+            </li>
+            <li>
+              <a onclick="showSection('quickReceive')"
+                ><i class="fas fa-bolt"></i> Quick Receive</a
+              >
+            </li>
+            <li>
+              <a onclick="showSection('collectFees')"
+                ><i class="fas fa-hand-holding-usd"></i> Collect Fees</a
+              >
+            </li>
+            <li>
+              <a onclick="showSection('feeHistory')"
+                ><i class="fas fa-history"></i> Fee History</a
+              >
+            </li>
+            <li>
+              <a onclick="showSection('balanceReport')"
+                ><i class="fas fa-scale-balanced"></i> Balance Report</a
+              >
+            </li>
+            <li>
+              <a onclick="showSection('feeHeads')"
+                ><i class="fas fa-tags"></i> Fee Heads</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-title">Today's Summary</div>
+          <div class="summary-card">
+            <div class="summary-item">
+              <span class="summary-label">Collected Today</span
+              ><span style="color: #2e7d32; font-weight: 600">₹45,600</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Pending Today</span
+              ><span style="color: #c62828; font-weight: 600">₹12,400</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Total Receipts</span
+              ><span style="font-weight: 600">8</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Online Payments</span
+              ><span style="font-weight: 600">12</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-title">Quick Links</div>
+          <ul class="sidebar-menu">
+            <li>
+              <a onclick="printReceipt()"
+                ><i class="fas fa-receipt"></i> Print Receipt</a
+              >
+            </li>
+            <li>
+              <a onclick="sendReminder()"
+                ><i class="fas fa-sms"></i> Send Reminder</a
+              >
+            </li>
+            <li>
+              <a onclick="openExportModal()"
+                ><i class="fas fa-download"></i> Export Report</a
+              >
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="fees-content">
+        <!-- OVERVIEW SECTION -->
+        <div class="page-section active" id="section-overview">
+          <div class="page-header">
+            <h2><i class="fas fa-chart-pie"></i> Fees Overview</h2>
+            <div>
+              <button class="btn btn-outline" onclick="openExportModal()">
+                <i class="fas fa-download"></i> Export
+              </button>
+              <button
+                class="btn btn-primary"
+                onclick="showSection('quickReceive')"
+              >
+                <i class="fas fa-plus"></i> Quick Receive
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-info">
+                <h3>₹1.24Cr</h3>
+                <p>Total Collection</p>
+              </div>
+              <div class="stat-icon icon-green">
+                <i class="fas fa-trend-up"></i>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-info">
+                <h3>₹3.2L</h3>
+                <p>Pending Dues</p>
+              </div>
+              <div class="stat-icon icon-orange">
+                <i class="fas fa-clock"></i>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-info">
+                <h3>₹45.6K</h3>
+                <p>Today's Collection</p>
+              </div>
+              <div class="stat-icon icon-blue">
+                <i class="fas fa-calendar-day"></i>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-info">
+                <h3>₹12.4K</h3>
+                <p>Overdue</p>
+              </div>
+              <div class="stat-icon icon-red">
+                <i class="fas fa-exclamation-circle"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-column">
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-history"></i> Recent Transactions</h3>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Reg.No.</th>
+                      <th>Name</th>
+                      <th>Fee Head</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>STU2024001</td>
+                      <td>Alex Rivera</td>
+                      <td>Tuition Fee</td>
+                      <td>₹45,000</td>
+                      <td><span class="badge badge-success">Paid</span></td>
+                    </tr>
+                    <tr>
+                      <td>STU2024015</td>
+                      <td>Emma Watson</td>
+                      <td>Hostel Fee</td>
+                      <td>₹25,000</td>
+                      <td><span class="badge badge-success">Paid</span></td>
+                    </tr>
+                    <tr>
+                      <td>STU2024033</td>
+                      <td>Michael Brown</td>
+                      <td>Tuition Fee</td>
+                      <td>₹45,000</td>
+                      <td><span class="badge badge-warning">Pending</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-chart-bar"></i> Collection by Fee Head</h3>
+              </div>
+              <div style="padding: 10px">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 15px;
+                  "
+                >
+                  <span>Tuition Fee</span><strong>₹8.5L (68%)</strong>
+                </div>
+                <div
+                  style="
+                    height: 8px;
+                    background: #e8ecf0;
+                    border-radius: 10px;
+                    margin-bottom: 15px;
+                  "
+                >
+                  <div
+                    style="
+                      width: 68%;
+                      height: 100%;
+                      background: #2e7d32;
+                      border-radius: 10px;
+                    "
+                  ></div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 15px;
+                  "
+                >
+                  <span>Hostel Fee</span><strong>₹2.5L (20%)</strong>
+                </div>
+                <div
+                  style="
+                    height: 8px;
+                    background: #e8ecf0;
+                    border-radius: 10px;
+                    margin-bottom: 15px;
+                  "
+                >
+                  <div
+                    style="
+                      width: 20%;
+                      height: 100%;
+                      background: #1565c0;
+                      border-radius: 10px;
+                    "
+                  ></div>
+                </div>
+                <div style="display: flex; justify-content: space-between">
+                  <span>Library Fee</span><strong>₹75K (6%)</strong>
+                </div>
+                <div
+                  style="
+                    height: 8px;
+                    background: #e8ecf0;
+                    border-radius: 10px;
+                    margin-top: 5px;
+                  "
+                >
+                  <div
+                    style="
+                      width: 6%;
+                      height: 100%;
+                      background: #e65100;
+                      border-radius: 10px;
+                    "
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>
+                <i
+                  class="fas fa-exclamation-triangle"
+                  style="color: #e65100"
+                ></i>
+                Students with Overdue Fees
+              </h3>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reg.No.</th>
+                    <th>Name</th>
+                    <th>Program</th>
+                    <th>Due Amount</th>
+                    <th>Days Overdue</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>STU2024033</td>
+                    <td>Michael Brown</td>
+                    <td>B.Tech CSE</td>
+                    <td>₹45,000</td>
+                    <td>5 days</td>
+                  </tr>
+                  <tr>
+                    <td>STU2024018</td>
+                    <td>Lisa Chen</td>
+                    <td>BCA</td>
+                    <td>₹25,000</td>
+                    <td>10 days</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK RECEIVE SECTION -->
+        <div class="page-section" id="section-quickReceive">
+          <div class="page-header">
+            <h2><i class="fas fa-bolt"></i> Quick Receive</h2>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-search"></i> Search & Verify Student</h3>
+            </div>
+            <div class="quick-receive-box">
+              <div class="filter-bar">
+                <input
+                  type="text"
+                  class="filter-input"
+                  placeholder="Enter Registration Number"
+                  style="flex: 1"
+                  id="quickRegNo"
+                  value="STU2024001"
+                />
+                <button class="btn btn-primary" onclick="verifyStudent()">
+                  <i class="fas fa-search"></i> Verify
+                </button>
+              </div>
+
+              <div class="student-verify-result" id="studentVerifyResult">
+                <h4 style="margin-bottom: 15px; color: #0b2b4f">
+                  <i class="fas fa-user-check" style="color: #2e7d32"></i>
+                  Student Verified
+                </h4>
+                <div class="student-info-row">
+                  <div>
+                    <strong>Name:</strong>
+                    <span id="studentName">Alex Rivera</span>
+                  </div>
+                  <div>
+                    <strong>Reg.No.:</strong>
+                    <span id="studentRegNo">STU2024001</span>
+                  </div>
+                  <div>
+                    <strong>Program:</strong>
+                    <span id="studentProgram">B.Tech CSE</span>
+                  </div>
+                  <div>
+                    <strong>Semester:</strong>
+                    <span id="studentSemester">3rd Sem (A)</span>
+                  </div>
+                  <div>
+                    <strong>Father:</strong>
+                    <span id="studentFather">Michael Rivera</span>
+                  </div>
+                  <div>
+                    <strong>Contact:</strong>
+                    <span id="studentContact">9876543210</span>
+                  </div>
+                </div>
+
+                <h4 style="margin: 20px 0 15px; color: #0b2b4f">
+                  Outstanding Dues
+                </h4>
+                <div class="table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Fee Head</th>
+                        <th>Amount</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="duesTableBody">
+                      <tr>
+                        <td>Tuition Fee (Apr 2026)</td>
+                        <td>₹45,000</td>
+                        <td>Apr 15, 2026</td>
+                        <td>
+                          <span class="badge badge-warning">Pending</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Library Fee</td>
+                        <td>₹5,000</td>
+                        <td>Apr 10, 2026</td>
+                        <td>
+                          <span class="badge badge-warning">Pending</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div
+                  style="margin-top: 15px; text-align: right; font-weight: 600"
+                >
+                  Total Due:
+                  <span style="color: #c62828" id="totalDue">₹50,000</span>
+                </div>
+
+                <h4 style="margin: 20px 0 15px; color: #0b2b4f">
+                  Receive Payment
+                </h4>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 15px;
+                  "
+                >
+                  <div class="form-group">
+                    <label>Amount</label
+                    ><input type="text" value="50000" id="receiveAmount" />
+                  </div>
+                  <div class="form-group">
+                    <label>Method</label
+                    ><select id="paymentMethod">
+                      <option>Cash</option>
+                      <option>Card</option>
+                      <option>Online</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Date</label
+                    ><input type="date" value="2026-04-20" id="paymentDate" />
+                  </div>
+                </div>
+                <div style="margin-top: 20px; display: flex; gap: 10px">
+                  <button class="btn btn-success" onclick="receivePayment()">
+                    <i class="fas fa-check-circle"></i> Receive Payment
+                  </button>
+                  <button class="btn btn-outline" onclick="printReceipt()">
+                    <i class="fas fa-print"></i> Print Receipt
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLLECT FEES SECTION -->
+        <div class="page-section" id="section-collectFees">
+          <div class="page-header">
+            <h2><i class="fas fa-hand-holding-usd"></i> Collect Fees</h2>
+            <button class="btn btn-outline" onclick="openExportModal()">
+              <i class="fas fa-download"></i> Export
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="filter-bar">
+              <div class="filter-left">
+                <select class="filter-select">
+                  <option>All Programs</option>
+                  <option>B.Tech CSE</option>
+                  <option>BCA</option>
+                </select>
+                <select class="filter-select">
+                  <option>All Semesters</option>
+                  <option>1st Sem</option>
+                  <option>3rd Sem</option>
+                </select>
+              </div>
+              <div class="search-box">
+                <input type="text" placeholder="Search..." /><button>
+                  <i class="fas fa-search"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-users"></i> Student List</h3>
+            </div>
+            <div class="fee-head-tags">
+              <span class="fee-tag active" onclick="filterByFeeHead('all')"
+                >All Fees</span
+              >
+              <span class="fee-tag" onclick="filterByFeeHead('tuition')"
+                >Tuition Fee</span
+              >
+              <span class="fee-tag" onclick="filterByFeeHead('hostel')"
+                >Hostel Fee</span
+              >
+              <span class="fee-tag" onclick="filterByFeeHead('library')"
+                >Library Fee</span
+              >
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" /></th>
+                    <th>S.N.</th>
+                    <th>Reg.No.</th>
+                    <th>Name</th>
+                    <th>Program</th>
+                    <th>Total Due</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input type="checkbox" /></td>
+                    <td>1</td>
+                    <td>STU2024001</td>
+                    <td>Alex Rivera</td>
+                    <td>B.Tech CSE</td>
+                    <td>₹50,000</td>
+                    <td>
+                      <button
+                        class="btn btn-primary btn-sm"
+                        onclick="
+                          showSection('quickReceive');
+                          document.getElementById('quickRegNo').value =
+                            'STU2024001';
+                          verifyStudent();
+                        "
+                      >
+                        Collect
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" /></td>
+                    <td>2</td>
+                    <td>STU2024002</td>
+                    <td>Emma Watson</td>
+                    <td>BCA</td>
+                    <td>₹0</td>
+                    <td><span class="badge badge-success">Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" /></td>
+                    <td>3</td>
+                    <td>STU2024005</td>
+                    <td>John Doe</td>
+                    <td>B.Tech CSE</td>
+                    <td>₹25,000</td>
+                    <td>
+                      <button
+                        class="btn btn-primary btn-sm"
+                        onclick="
+                          showSection('quickReceive');
+                          document.getElementById('quickRegNo').value =
+                            'STU2024005';
+                          verifyStudent();
+                        "
+                      >
+                        Collect
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEE HISTORY SECTION -->
+        <div class="page-section" id="section-feeHistory">
+          <div class="page-header">
+            <h2><i class="fas fa-history"></i> Fee History</h2>
+            <button class="btn btn-outline" onclick="openExportModal()">
+              <i class="fas fa-download"></i> Export
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="filter-bar">
+              <input type="date" class="filter-input" value="2026-04-01" />
+              <span>-</span>
+              <input type="date" class="filter-input" value="2026-04-20" />
+              <select class="filter-select">
+                <option>All Methods</option>
+                <option>Cash</option>
+                <option>Online</option>
+              </select>
+              <div class="search-box">
+                <input type="text" placeholder="Search..." /><button>
+                  <i class="fas fa-search"></i>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>S.N.</th>
+                    <th>Receipt No.</th>
+                    <th>Reg.No.</th>
+                    <th>Name</th>
+                    <th>Fee Head</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>RCP-001</td>
+                    <td>STU2024001</td>
+                    <td>Alex Rivera</td>
+                    <td>Tuition</td>
+                    <td>₹45,000</td>
+                    <td>Apr 20</td>
+                    <td>
+                      <button class="action-icon" onclick="printReceipt()">
+                        <i class="fas fa-print"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>RCP-002</td>
+                    <td>STU2024015</td>
+                    <td>Emma Watson</td>
+                    <td>Hostel</td>
+                    <td>₹25,000</td>
+                    <td>Apr 20</td>
+                    <td>
+                      <button class="action-icon" onclick="printReceipt()">
+                        <i class="fas fa-print"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>RCP-003</td>
+                    <td>STU2024022</td>
+                    <td>John Smith</td>
+                    <td>Library</td>
+                    <td>₹5,000</td>
+                    <td>Apr 19</td>
+                    <td>
+                      <button class="action-icon" onclick="printReceipt()">
+                        <i class="fas fa-print"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="total-row">
+              <span><strong>Total:</strong> 24 transactions</span
+              ><span><strong>Amount:</strong> ₹12,40,000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BALANCE REPORT SECTION -->
+        <div class="page-section" id="section-balanceReport">
+          <div class="page-header">
+            <h2><i class="fas fa-scale-balanced"></i> Balance Report</h2>
+            <div>
+              <button class="btn btn-warning btn-sm" onclick="sendReminder()">
+                <i class="fas fa-bell"></i> Reminder
+              </button>
+              <button
+                class="btn btn-outline btn-sm"
+                onclick="openExportModal()"
+              >
+                <i class="fas fa-download"></i> Export
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="filter-bar">
+              <select class="filter-select">
+                <option>All Programs</option>
+              </select>
+              <select class="filter-select">
+                <option>All Semesters</option>
+              </select>
+              <select class="filter-select">
+                <option>Balance > 0</option>
+              </select>
+              <button class="btn btn-primary">Filter</button>
+            </div>
+            <div class="balance-alert">
+              <i class="fas fa-exclamation-triangle"></i>
+              <span
+                ><strong>45 students</strong> have pending dues totaling
+                <strong>₹3,20,000</strong>.</span
+              >
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>S.N.</th>
+                    <th>Reg.No.</th>
+                    <th>Name</th>
+                    <th>Program</th>
+                    <th>Total Fee</th>
+                    <th>Paid</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>STU2024001</td>
+                    <td>Alex Rivera</td>
+                    <td>B.Tech CSE</td>
+                    <td>₹1,20,000</td>
+                    <td>₹70,000</td>
+                    <td>₹50,000</td>
+                    <td><span class="badge badge-warning">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>STU2024012</td>
+                    <td>Sarah Johnson</td>
+                    <td>MBA</td>
+                    <td>₹1,50,000</td>
+                    <td>₹75,000</td>
+                    <td>₹75,000</td>
+                    <td><span class="badge badge-danger">Overdue</span></td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>STU2024018</td>
+                    <td>Lisa Chen</td>
+                    <td>BCA</td>
+                    <td>₹80,000</td>
+                    <td>₹55,000</td>
+                    <td>₹25,000</td>
+                    <td><span class="badge badge-danger">Overdue</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEE HEADS SECTION -->
+        <div class="page-section" id="section-feeHeads">
+          <div class="page-header">
+            <h2><i class="fas fa-tags"></i> Fee Heads</h2>
+            <button class="btn btn-outline" onclick="openExportModal()">
+              <i class="fas fa-download"></i> Export
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-plus-circle"></i> Create Fee Head</h3>
+            </div>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr auto;
+                gap: 15px;
+              "
+            >
+              <div class="form-group">
+                <label>Name</label
+                ><input
+                  type="text"
+                  placeholder="e.g. Tuition Fee"
+                  id="feeHeadName"
+                />
+              </div>
+              <div class="form-group">
+                <label>Amount</label
+                ><input
+                  type="text"
+                  placeholder="e.g. 45000"
+                  id="feeHeadAmount"
+                />
+              </div>
+              <div class="form-group">
+                <label>Applicable To</label
+                ><select>
+                  <option>All Students</option>
+                </select>
+              </div>
+              <button
+                class="btn btn-success"
+                style="margin-top: 22px"
+                onclick="addFeeHead()"
+              >
+                <i class="fas fa-plus"></i> Add
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-list"></i> Fee Heads List</h3>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>S.N.</th>
+                    <th>Fee Head</th>
+                    <th>Amount</th>
+                    <th>Applicable To</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Tuition Fee</td>
+                    <td>₹45,000</td>
+                    <td>All Students</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td>
+                      <button class="action-icon" onclick="editFeeHead(1)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Hostel Fee</td>
+                    <td>₹25,000</td>
+                    <td>Hostel Students</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td>
+                      <button class="action-icon" onclick="editFeeHead(2)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Library Fee</td>
+                    <td>₹5,000</td>
+                    <td>All Students</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td>
+                      <button class="action-icon" onclick="editFeeHead(3)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Exam Fee</td>
+                    <td>₹3,000</td>
+                    <td>Per Semester</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td>
+                      <button class="action-icon" onclick="editFeeHead(4)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- EXPORT MODAL -->
+    <div class="modal-overlay" id="exportModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-download"></i> Export Data</h3>
+          <button class="modal-close" onclick="closeExportModal()">
+            &times;
+          </button>
+        </div>
+        <p style="margin-bottom: 20px; color: #6b8a9e">Choose export format:</p>
+        <div style="display: flex; gap: 10px; margin-bottom: 20px">
+          <button
+            class="btn btn-outline"
+            style="flex: 1"
+            onclick="downloadExport('csv')"
+          >
+            <i class="fas fa-file-csv"></i> CSV
+          </button>
+          <button
+            class="btn btn-outline"
+            style="flex: 1"
+            onclick="downloadExport('excel')"
+          >
+            <i class="fas fa-file-excel"></i> Excel
+          </button>
+          <button
+            class="btn btn-outline"
+            style="flex: 1"
+            onclick="downloadExport('pdf')"
+          >
+            <i class="fas fa-file-pdf"></i> PDF
+          </button>
+        </div>
+        <button
+          class="btn btn-primary"
+          style="width: 100%"
+          onclick="closeExportModal()"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Section Navigation - SIMPLE AND WORKING
+      function showSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll('.page-section').forEach(section => {
+          section.classList.remove('active');
+        });
+
+        // Show selected section
+        document.getElementById('section-' + sectionId).classList.add('active');
+
+        // Update sidebar active state
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+          link.classList.remove('active');
+        });
+
+        // Find and activate the correct sidebar link
+        const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+        const sectionMap = {
+          'overview': 0,
+          'quickReceive': 1,
+          'collectFees': 2,
+          'feeHistory': 3,
+          'balanceReport': 4,
+          'feeHeads': 5
+        };
+
+        if (sectionMap[sectionId] !== undefined) {
+          sidebarLinks[sectionMap[sectionId]].classList.add('active');
+        }
+      }
+
+      // Verify Student
+      function verifyStudent() {
+        const regNo = document.getElementById('quickRegNo').value;
+        if (!regNo) {
+          alert('Please enter a registration number');
+          return;
+        }
+
+        if (regNo.toUpperCase() === 'STU2024001') {
+          document.getElementById('studentName').textContent = 'Alex Rivera';
+          document.getElementById('studentRegNo').textContent = 'STU2024001';
+          document.getElementById('studentProgram').textContent = 'B.Tech CSE';
+          document.getElementById('studentSemester').textContent = '3rd Sem (A)';
+          document.getElementById('studentFather').textContent = 'Michael Rivera';
+          document.getElementById('studentContact').textContent = '9876543210';
+          document.getElementById('totalDue').textContent = '₹50,000';
+          document.getElementById('duesTableBody').innerHTML = `
+            <tr><td>Tuition Fee (Apr 2026)</td><td>₹45,000</td><td>Apr 15, 2026</td><td><span class="badge badge-warning">Pending</span></td></tr>
+            <tr><td>Library Fee</td><td>₹5,000</td><td>Apr 10, 2026</td><td><span class="badge badge-warning">Pending</span></td></tr>
+          `;
+        } else if (regNo.toUpperCase() === 'STU2024002') {
+          document.getElementById('studentName').textContent = 'Emma Watson';
+          document.getElementById('studentRegNo').textContent = 'STU2024002';
+          document.getElementById('studentProgram').textContent = 'BCA';
+          document.getElementById('studentSemester').textContent = '2nd Sem (B)';
+          document.getElementById('studentFather').textContent = 'Robert Watson';
+          document.getElementById('studentContact').textContent = '8765432109';
+          document.getElementById('totalDue').textContent = '₹0';
+          document.getElementById('duesTableBody').innerHTML = `
+            <tr><td colspan="4" style="text-align:center; color:#2e7d32;"><i class="fas fa-check-circle"></i> No outstanding dues</td></tr>
+          `;
+        } else {
+          document.getElementById('studentName').textContent = 'Student Name';
+          document.getElementById('studentRegNo').textContent = regNo;
+          document.getElementById('studentProgram').textContent = 'Program';
+          document.getElementById('totalDue').textContent = '₹0';
+          alert('Student found! (Demo data)');
+        }
+
+        document.getElementById('studentVerifyResult').style.display = 'block';
+      }
+
+      // Receive Payment
+      function receivePayment() {
+        const amount = document.getElementById('receiveAmount').value;
+        const method = document.getElementById('paymentMethod').value;
+
+        if (!amount || amount <= 0) {
+          alert('Please enter a valid amount');
+          return;
+        }
+
+        alert('✅ Payment of ₹' + amount + ' received via ' + method + '!\nReceipt generated.');
+
+        if (amount >= 50000) {
+          document.getElementById('duesTableBody').innerHTML = `
+            <tr><td colspan="4" style="text-align:center; color:#2e7d32;"><i class="fas fa-check-circle"></i> All dues cleared!</td></tr>
+          `;
+          document.getElementById('totalDue').textContent = '₹0';
+        }
+      }
+
+      // Print Receipt
+      function printReceipt() {
+        const studentName = document.getElementById('studentName')?.textContent || 'Alex Rivera';
+        const regNo = document.getElementById('studentRegNo')?.textContent || 'STU2024001';
+        const amount = document.getElementById('receiveAmount')?.value || '50000';
+
+
+
+      // Send Reminder
+      function sendReminder() {
+        alert('📱 Reminder sent to students with pending dues!');
+      }
+
+      // Filter by Fee Head
+      function filterByFeeHead(head) {
+        document.querySelectorAll('.fee-tag').forEach(tag => tag.classList.remove('active'));
+        event.target.classList.add('active');
+        alert('Filtered by: ' + head);
+      }
+
+      // Export Modal
+      function openExportModal() {
+        document.getElementById('exportModal').classList.add('show');
+      }
+
+      function closeExportModal() {
+        document.getElementById('exportModal').classList.remove('show');
+      }
+
+      function downloadExport(format) {
+        alert('📥 Downloading report as ' + format.toUpperCase() + ' format.');
+        closeExportModal();
+      }
+
+      // Fee Head Functions
+      function addFeeHead() {
+        const name = document.getElementById('feeHeadName').value;
+        const amount = document.getElementById('feeHeadAmount').value;
+        if (!name || !amount) {
+          alert('Please enter fee head name and amount');
+          return;
+        }
+        alert('✅ Fee head "' + name + '" added successfully!');
+        document.getElementById('feeHeadName').value = '';
+        document.getElementById('feeHeadAmount').value = '';
+      }
+
+      function editFeeHead(id) {
+        alert('✏️ Editing fee head #' + id);
+      }
+
+      // Close modal when clicking outside
+      document.getElementById('exportModal').addEventListener('click', function(e) {
+        if (e.target === this) closeExportModal();
+      });
+
+      // Initialize
+      console.log('✅ Account Fees page loaded successfully!');
+    </script>
+  </body>
+</html>

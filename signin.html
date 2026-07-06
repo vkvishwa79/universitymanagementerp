@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="University ERP System - Secure Login Portal"
+    />
+    <title>Sign In · University ERP</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:
+          "Segoe UI",
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      :root {
+        --primary-dark: #0b2b4f;
+        --primary-mid: #1a486b;
+        --accent-gold: #ffb347;
+        --accent-light: #ffd966;
+        --bg-light: #f0f5fa;
+        --white: #ffffff;
+        --text-dark: #1a3d5c;
+        --text-muted: #6b8a9e;
+        --border-light: #dde9f2;
+        --error-red: #d32f2f;
+        --success-green: #2e7d32;
+      }
+
+      body {
+        background: linear-gradient(
+          160deg,
+          var(--bg-light) 0%,
+          #e6edf4 40%,
+          #dce6f0 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Decorative background shapes */
+      body::before {
+        content: "";
+        position: fixed;
+        top: -15%;
+        right: -10%;
+        width: 550px;
+        height: 550px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 179, 71, 0.08) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        bottom: -12%;
+        left: -8%;
+        width: 450px;
+        height: 450px;
+        background: radial-gradient(
+          circle,
+          rgba(11, 43, 79, 0.06) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      /* Top Navigation Bar */
+      .top-navbar {
+        width: 100%;
+        background: var(--primary-dark);
+        padding: 0.7rem 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 3px solid var(--accent-gold);
+        box-shadow: 0 6px 16px rgba(0, 20, 30, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .nav-brand i {
+        font-size: 2.2rem;
+        color: var(--accent-light);
+        background: #1e3a5f;
+        padding: 8px;
+        border-radius: 16px;
+      }
+
+      .nav-brand span {
+        font-size: 1.7rem;
+        font-weight: 600;
+        color: white;
+        letter-spacing: -0.4px;
+      }
+
+      .nav-brand small {
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: #bdd3e8;
+        margin-left: 6px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: #e3ecf3;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 30px;
+        transition: all 0.2s;
+      }
+
+      .nav-links a i {
+        color: var(--accent-gold);
+        font-size: 1rem;
+      }
+
+      .nav-links a:hover {
+        background: #1e405e;
+        color: white;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .help-btn {
+        background: var(--accent-gold);
+        color: var(--primary-dark);
+        border: none;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s;
+        text-decoration: none;
+      }
+
+      .help-btn:hover {
+        background: #ffa01c;
+        transform: translateY(-1px);
+      }
+
+      /* Main Content Area */
+      .main-content {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 2rem 1.5rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Login Card */
+      .login-card {
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-radius: 40px;
+        box-shadow:
+          0 30px 55px -15px rgba(2, 35, 70, 0.22),
+          0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+        max-width: 520px;
+        width: 100%;
+        padding: 3rem 2.8rem;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .login-header {
+        margin-bottom: 2rem;
+      }
+
+      .login-header h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-bottom: 6px;
+        letter-spacing: -0.3px;
+      }
+
+      .login-header p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      /* Error Message */
+      .error-message {
+        background: #fee9e7;
+        color: #b81b1b;
+        padding: 14px 18px;
+        border-radius: 18px;
+        margin-bottom: 22px;
+        border-left: 5px solid var(--error-red);
+        display: none;
+        font-size: 0.9rem;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .error-message.show {
+        display: flex;
+      }
+
+      /* Form Styles */
+      .signin-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .form-group {
+        position: relative;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        color: var(--text-dark);
+        font-size: 0.85rem;
+        margin-bottom: 6px;
+      }
+
+      .input-wrapper {
+        position: relative;
+      }
+
+      .input-wrapper i {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #3a6a8e;
+        font-size: 1.1rem;
+        pointer-events: none;
+        transition: color 0.2s;
+      }
+
+      .input-wrapper input {
+        width: 100%;
+        padding: 15px 18px 15px 48px;
+        font-size: 1rem;
+        border: 2px solid var(--border-light);
+        border-radius: 32px;
+        background: #fafcfe;
+        outline: none;
+        transition: all 0.2s ease;
+        color: var(--text-dark);
+      }
+
+      .input-wrapper input:focus {
+        border-color: var(--accent-gold);
+        box-shadow: 0 0 0 5px rgba(255, 179, 71, 0.1);
+        background: var(--white);
+      }
+
+      .input-wrapper input::placeholder {
+        color: #a0bedd;
+      }
+
+      .input-wrapper input:focus + i,
+      .input-wrapper input:focus ~ i {
+        color: var(--accent-gold);
+      }
+
+      /* Options Row */
+      .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9rem;
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-dark);
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      .remember-me input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--accent-gold);
+        cursor: pointer;
+      }
+
+      .forgot-password {
+        color: var(--primary-mid);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: color 0.2s;
+        border-bottom: 1.5px dashed transparent;
+      }
+
+      .forgot-password:hover {
+        color: var(--primary-dark);
+        border-bottom-color: var(--accent-gold);
+      }
+
+      /* Sign In Button */
+      .signin-btn {
+        background: var(--primary-dark);
+        color: var(--white);
+        border: none;
+        padding: 16px 28px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 36px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        transition: all 0.2s ease;
+        box-shadow: 0 8px 20px -5px rgba(11, 43, 79, 0.3);
+        width: 100%;
+        letter-spacing: 0.2px;
+      }
+
+      .signin-btn:hover {
+        background: #1a486b;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px -5px rgba(11, 43, 79, 0.35);
+      }
+
+      .signin-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 5px 12px -3px rgba(11, 43, 79, 0.3);
+      }
+
+      /* Sign Up Link */
+      .signup-link {
+        text-align: center;
+        margin-top: 22px;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+      }
+
+      .signup-link a {
+        color: var(--primary-mid);
+        text-decoration: none;
+        font-weight: 700;
+        transition: color 0.2s;
+        border-bottom: 1.5px dashed transparent;
+      }
+
+      .signup-link a:hover {
+        color: var(--primary-dark);
+        border-bottom-color: var(--accent-gold);
+      }
+
+      /* Footer Text */
+      .footer-text {
+        text-align: center;
+        margin-top: 28px;
+        color: #8aa0b8;
+        font-size: 0.8rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 800px) {
+        .top-navbar {
+          padding: 0.7rem 1.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .login-card {
+          padding: 2rem 1.8rem;
+          border-radius: 32px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .top-navbar {
+          padding: 0.6rem 1rem;
+        }
+        .nav-brand i {
+          font-size: 1.8rem;
+          padding: 6px;
+        }
+        .nav-brand span {
+          font-size: 1.3rem;
+        }
+        .login-card {
+          padding: 1.5rem 1.2rem;
+          border-radius: 24px;
+        }
+        .login-header h2 {
+          font-size: 1.5rem;
+        }
+        .input-wrapper input {
+          padding: 13px 15px 13px 42px;
+          font-size: 0.95rem;
+        }
+        .signin-btn {
+          padding: 14px 20px;
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Navigation Bar -->
+    <nav class="top-navbar">
+      <div class="nav-brand">
+        <i class="fas fa-university"></i>
+        <span>University ERP</span>
+      </div>
+      <div class="nav-links"></div>
+      <div class="nav-right">
+        <a href="#" class="help-btn" onclick="handleHelp(event)">
+          <i class="fas fa-question-circle"></i> Support
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- Login Card -->
+      <div class="login-card">
+        <div class="login-header">
+          <h2>Sign In</h2>
+          <p>Access your university account</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="errorText">Invalid credentials. Please try again.</span>
+        </div>
+
+        <!-- Sign In Form -->
+        <form
+          class="signin-form"
+          id="signinForm"
+          onsubmit="handleSignIn(event)"
+        >
+          <!-- Application No. -->
+          <div class="form-group">
+            <label for="applicationNo">Application No.</label>
+            <div class="input-wrapper">
+              <i class="fas fa-id-card"></i>
+              <input
+                type="text"
+                id="applicationNo"
+                placeholder="Enter your application number"
+                required
+                autocomplete="username"
+              />
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+              />
+              <i
+                class="fas fa-eye"
+                id="togglePassword"
+                style="left: auto; right: 16px; cursor: pointer"
+                onclick="togglePasswordVisibility()"
+                title="Show/Hide Password"
+              >
+              </i>
+            </div>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" id="rememberMe" />
+              <span>Remember me</span>
+            </label>
+            <a
+              href="#"
+              class="forgot-password"
+              onclick="handleForgotPassword(event)"
+            >
+              Forgot Password?
+            </a>
+          </div>
+
+          <!-- Sign In Button -->
+          <button type="submit" class="signin-btn">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+          </button>
+        </form>
+
+        <!-- Sign Up Link -->
+        <p class="signup-link">
+          Don't have an account?
+          <a href="signup.html" onclick="handleNewRegistration(event)"
+            >New Registration / Sign Up!</a
+          >
+        </p>
+
+        <!-- Footer -->
+        <p class="footer-text">
+          © 2026 University ERP. All rights reserved. | Secure Login
+        </p>
+      </div>
+    </div>
+
+    <script>
+      /**
+       * Toggle password visibility
+       */
+      function togglePasswordVisibility() {
+        const passwordInput = document.getElementById("password");
+        const toggleIcon = document.getElementById("togglePassword");
+
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text";
+          toggleIcon.classList.remove("fa-eye");
+          toggleIcon.classList.add("fa-eye-slash");
+        } else {
+          passwordInput.type = "password";
+          toggleIcon.classList.remove("fa-eye-slash");
+          toggleIcon.classList.add("fa-eye");
+        }
+      }
+
+      /**
+       * Handle Sign In form submission
+       */
+      function handleSignIn(event) {
+        event.preventDefault();
+
+        const applicationNo = document
+          .getElementById("applicationNo")
+          .value.trim();
+        const password = document.getElementById("password").value;
+        const rememberMe = document.getElementById("rememberMe").checked;
+        const errorDiv = document.getElementById("errorMessage");
+        const errorText = document.getElementById("errorText");
+
+        // Basic validation
+        if (applicationNo === "" || password === "") {
+          errorText.textContent = "Please fill in all required fields.";
+          errorDiv.classList.add("show");
+          return;
+        }
+
+        // Demo credentials (replace with actual authentication)
+        const demoCredentials = [
+          { appNo: "APP2024001", password: "student123", role: "student" },
+          { appNo: "APP2024002", password: "faculty123", role: "faculty" },
+          { appNo: "ADMIN001", password: "admin123", role: "admin" },
+        ];
+
+        const user = demoCredentials.find(
+          (cred) => cred.appNo === applicationNo && cred.password === password,
+        );
+
+        if (user) {
+          // Successful login
+          errorDiv.classList.remove("show");
+
+          // Store session if remember me is checked
+          if (rememberMe) {
+            localStorage.setItem(
+              "erpUser",
+              JSON.stringify({ appNo: user.appNo, role: user.role }),
+            );
+          } else {
+            sessionStorage.setItem(
+              "erpUser",
+              JSON.stringify({ appNo: user.appNo, role: user.role }),
+            );
+          }
+
+          alert(
+            `✅ Welcome! Login successful as ${user.role}.\nRedirecting to dashboard...`,
+          );
+
+          // In production, redirect to dashboard
+          // window.location.href = 'dashboard.html';
+        } else {
+          // Failed login
+          errorText.textContent =
+            "Invalid application number or password. Please try again.";
+          errorDiv.classList.add("show");
+        }
+      }
+
+      /**
+       * Handle Forgot Password
+       */
+      function handleForgotPassword(event) {
+        event.preventDefault();
+        const appNo = document.getElementById("applicationNo").value.trim();
+
+        if (appNo) {
+          alert(
+            `📧 Password reset link will be sent to the email associated with application number: ${appNo}`,
+          );
+        } else {
+          alert(
+            "📧 Please enter your application number first, then click Forgot Password.",
+          );
+        }
+      }
+
+      /**
+       * Handle New Registration / Sign Up
+       */
+      function handleNewRegistration(event) {
+        alert("📝 Redirecting to New Registration / Sign Up page...");
+        // In production: window.location.href = 'student-registration.html';
+      }
+
+      /**
+       * Handle Help/Support button
+       */
+      function handleHelp(event) {
+        event.preventDefault();
+        alert(
+          "📞 Helpdesk: support@unierp.edu | +1 (555) 202-4141\n💬 Live chat available 24/7",
+        );
+      }
+
+      /**
+       * Check for remembered user on page load
+       */
+      document.addEventListener("DOMContentLoaded", function () {
+        const rememberedUser =
+          localStorage.getItem("erpUser") || sessionStorage.getItem("erpUser");
+
+        if (rememberedUser) {
+          const user = JSON.parse(rememberedUser);
+          document.getElementById("applicationNo").value = user.appNo || "";
+          document.getElementById("rememberMe").checked = true;
+        }
+
+        console.log("🔐 University ERP Sign In page ready.");
+      });
+    </script>
+  </body>
+</html>

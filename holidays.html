@@ -1,0 +1,197 @@
+<!-- PHP content removed -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holidays · University ERP</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; }
+        body { background: #f0f2f5; min-height: 100vh; display: flex; flex-direction: column; }
+        .top-header {
+            background: #0b2b4f; padding: 0.7rem 2.5rem; display: flex; align-items: center; justify-content: space-between;
+            color: white; border-bottom: 3px solid #ffb347;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 12px; }
+        .nav-brand i { font-size: 2.2rem; color: #ffd966; }
+        .nav-brand span { font-size: 1.5rem; font-weight: 600; }
+        .nav-links a { color: #e3ecf3; text-decoration: none; font-weight: 500; margin-left: 20px; }
+        .nav-links a:hover, .nav-links a.active { color: #ffb347; }
+        .container { max-width: 1100px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; flex: 1; }
+        .card {
+            background: white; border-radius: 24px; padding: 1.5rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid #e8ecf0; margin-bottom: 20px;
+        }
+        h2 { color: #0b2b4f; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        h2 i { color: #ffb347; }
+        .alert {
+            padding: 12px 18px; border-radius: 20px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;
+        }
+        .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .form-card {
+            background: #f8fafc; border-radius: 20px; padding: 1.5rem; margin-bottom: 2rem; border: 1px solid #e8ecf0;
+        }
+        .form-row {
+            display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end; margin-bottom: 1rem;
+        }
+        .form-group {
+            display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 180px;
+        }
+        .form-group label { font-weight: 600; color: #1e3a5f; font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 10px 12px; border: 1.5px solid #d4e0e8; border-radius: 12px; font-size: 0.95rem; outline: none;
+        }
+        .form-group textarea { resize: vertical; min-height: 60px; }
+        .btn { padding: 10px 22px; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: #0b2b4f; color: white; }
+        .btn-primary:hover { background: #1a486b; }
+        .btn-secondary { background: #ffb347; color: #0b2b4f; }
+        .btn-secondary:hover { background: #ffa01c; }
+        .btn-danger { background: #d32f2f; color: white; }
+        .btn-danger:hover { background: #b71c1c; }
+        .btn-sm { padding: 6px 14px; font-size: 0.85rem; }
+        .year-selector {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem;
+        }
+        .year-selector select { padding: 8px 12px; border-radius: 10px; border: 1.5px solid #d4e0e8; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #0b2b4f; color: white; padding: 12px 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid #dce5ec; color: #1e3a5f; }
+        tr:hover { background: #f8fafc; }
+        .type-badge {
+            display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+        }
+        .type-national { background: #e3f2fd; color: #1565c0; }
+        .type-institute { background: #e8f5e9; color: #2e7d32; }
+        .type-optional { background: #fff3e0; color: #e65100; }
+        .type-weekend { background: #f3e5f5; color: #6a1b9a; }
+        .action-links a { margin: 0 5px; text-decoration: none; }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 1rem; color: #0b2b4f; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<header class="top-header">
+    <div class="nav-brand">
+        <i class="fas fa-university"></i>
+        <span>UniversityERP</span>
+    </div>
+    <div class="nav-links">
+        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="holidays.html" class="active"><i class="fas fa-calendar"></i> Holidays</a>
+        <a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2><i class="fas fa-calendar-alt"></i> Holiday Management</h2>
+
+        <!-- PHP content removed -->
+            <div class="alert alert-<!-- PHP content removed -->">
+                <i class="fas <!-- PHP content removed -->"></i>
+                <!-- PHP content removed -->
+            </div>
+        <!-- PHP content removed -->
+
+        <!-- ADD / EDIT FORM -->
+        <div class="form-card">
+            <h3 style="margin-bottom:1rem; color:#0b2b4f;">
+                <i class="fas <!-- PHP content removed -->"></i>
+                <!-- PHP content removed -->
+            </h3>
+            <form method="POST" action="">
+                <input type="hidden" name="id" value="<!-- PHP content removed -->">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date <span style="color:red;">*</span></label>
+                        <input type="date" name="holiday_date" value="<!-- PHP content removed -->" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Title <span style="color:red;">*</span></label>
+                        <input type="text" name="title" placeholder="e.g., Republic Day" value="<!-- PHP content removed -->" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select name="type">
+                            <option value="national" <!-- PHP content removed -->>National</option>
+                            <option value="institute" <!-- PHP content removed -->>Institute</option>
+                            <option value="optional" <!-- PHP content removed -->>Optional</option>
+                            <option value="weekend" <!-- PHP content removed -->>Weekend</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2;">
+                        <label>Description</label>
+                        <textarea name="description" placeholder="Optional description"><!-- PHP content removed --></textarea>
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button type="submit" name="save_holiday" class="btn btn-primary">
+                        <i class="fas fa-save"></i> <!-- PHP content removed -->
+                    </button>
+                    <!-- PHP content removed -->
+                        <a href="holidays.html" class="btn btn-secondary"><i class="fas fa-times"></i> Cancel</a>
+                    <!-- PHP content removed -->
+                </div>
+            </form>
+        </div>
+
+        <!-- YEAR SELECTOR & HOLIDAY LIST -->
+        <div class="year-selector">
+            <label><i class="fas fa-calendar-week"></i> Year:</label>
+            <select onchange="window.location='holidays.html?year='+this.value">
+                <!-- PHP content removed -->
+                    <option value="<!-- PHP content removed -->" <!-- PHP content removed -->><!-- PHP content removed --></option>
+                <!-- PHP content removed -->
+            </select>
+            <span style="margin-left:20px; font-weight:500;">
+                Total Holidays: <!-- PHP content removed --> 
+                (National: <!-- PHP content removed -->, Institute: <!-- PHP content removed -->, Optional: <!-- PHP content removed -->, Weekend: <!-- PHP content removed -->)
+            </span>
+        </div>
+
+        <!-- PHP content removed -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- PHP content removed -->
+                        <tr>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed --></td>
+                            <td>
+                                <span class="type-badge type-<!-- PHP content removed -->">
+                                    <!-- PHP content removed -->
+                                </span>
+                            </td>
+                            <td><!-- PHP content removed --></td>
+                            <td class="action-links">
+                                <a href="holidays.html?edit=<!-- PHP content removed -->&year=<!-- PHP content removed -->" class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Edit</a>
+                                <a href="holidays.html?delete=<!-- PHP content removed -->&year=<!-- PHP content removed -->" class="btn btn-danger btn-sm" onclick="return confirm('Delete this holiday?')"><i class="fas fa-trash"></i> Delete</a>
+                            </td>
+                        </tr>
+                    <!-- PHP content removed -->
+                </tbody>
+            </table>
+        <!-- PHP content removed -->
+            <p style="text-align:center; color:#888;">No holidays found for this year. Add one above.</p>
+        <!-- PHP content removed -->
+
+        <a href="dashboard.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

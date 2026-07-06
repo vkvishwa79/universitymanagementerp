@@ -1,0 +1,294 @@
+<!-- PHP content removed -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library – Present Books · University ERP</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+      }
+
+      body {
+        background: #f0f2f5;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .top-header {
+        background: #0b2b4f;
+        padding: 0.8rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 3px solid #ffb347;
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo-area i {
+        font-size: 2rem;
+        color: #ffd966;
+      }
+
+      .logo-area h1 {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .logo-area span {
+        color: #bdd3e8;
+        font-size: 0.85rem;
+        margin-left: 8px;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #1e405e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        color: white;
+      }
+
+      .user-profile i {
+        color: #ffd966;
+      }
+
+      .back-btn {
+        background: #ffb347;
+        color: #0b2b4f;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 2rem;
+        width: 100%;
+      }
+
+      .page-header {
+        background: white;
+        border-radius: 20px;
+        padding: 1.2rem 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .page-header h2 {
+        color: #0b2b4f;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .page-header h2 i {
+        color: #ffb347;
+      }
+
+      .card {
+        background: white;
+        border-radius: 24px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e8ecf0;
+        margin-bottom: 25px;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.2rem;
+      }
+
+      .card-header h3 {
+        color: #0b2b4f;
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .card-header h3 i {
+        color: #ffb347;
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: #f8fafc;
+        padding: 14px 12px;
+        text-align: left;
+        font-weight: 600;
+        color: #1a3d5c;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid #e0e9f0;
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #eef2f6;
+        color: #3d5a73;
+        font-size: 0.9rem;
+      }
+
+      tr:hover {
+        background: #f8fafc;
+      }
+
+      .badge {
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: #6b8a9e;
+      }
+
+      .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        opacity: 0.5;
+      }
+
+      .footer-text {
+        text-align: center;
+        margin-top: 20px;
+        color: #8aa0b8;
+        font-size: 0.8rem;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="logo-area">
+        <i class="fas fa-university"></i>
+        <h1>UniERP <span>Library</span></h1>
+      </div>
+      <div class="header-actions">
+        <div class="user-profile">
+          <i class="fas fa-user-tie"></i>
+          <span>Librarian</span>
+        </div>
+        <a href="dashboard.html" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Dashboard
+        </a>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="page-header">
+        <h2><i class="fas fa-book"></i> Library Books – Currently Present</h2>
+        <span style="color: #6b8a9e"
+          >Total Available:  count($books) </span
+        >
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fas fa-list"></i> Available Books List</h3>
+        </div>
+
+        <!-- PHP content removed -->
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Added Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- PHP content removed -->
+              <tr>
+                <td> $i + 1 </td>
+                <td> htmlspecialchars($book['title']) </td>
+                <td> htmlspecialchars($book['author']) </td>
+                <td> htmlspecialchars($book['isbn']) </td>
+                <td> htmlspecialchars($book['category']) </td>
+                <td><span class="badge">Available</span></td>
+                <td> date('d M Y', strtotime($book['added_date'])) </td>
+              </tr>
+              <!-- PHP content removed -->
+            </tbody>
+          </table>
+        </div>
+        <!-- PHP content removed -->
+        <div class="empty-state">
+          <i class="fas fa-book-open"></i>
+          <p>
+            No available books at the moment. All books are either issued or
+            damaged.
+          </p>
+        </div>
+        <!-- PHP content removed -->
+      </div>
+      <div class="footer-text">
+        © 2026 University ERP. Library Management System.
+      </div>
+    </div>
+  </body>
+</html>

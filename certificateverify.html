@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificate Verification · University ERP</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(145deg, #f0f5fa 0%, #e6edf4 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ----- NAVBAR ----- */
+      .navbar {
+        background: #0b2b4f;
+        padding: 0.8rem 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 3px solid #ffb347;
+        box-shadow: 0 4px 12px rgba(0, 20, 40, 0.1);
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .nav-brand i {
+        font-size: 2.2rem;
+        color: #ffd966;
+        background: #1e3a5f;
+        padding: 8px;
+        border-radius: 16px;
+      }
+
+      .nav-brand span {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: white;
+      }
+
+      .nav-brand small {
+        color: #bdd3e8;
+        font-size: 0.9rem;
+        font-weight: 400;
+        margin-left: 6px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 24px;
+      }
+
+      .nav-links a {
+        color: #e3ecf3;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 30px;
+        transition: 0.2s;
+      }
+
+      .nav-links a:hover {
+        background: #1e405e;
+        color: white;
+      }
+
+      .nav-links a i {
+        color: #ffb347;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .back-btn {
+        background: #ffb347;
+        color: #0b2b4f;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+      }
+
+      .back-btn:hover {
+        background: #ffa01c;
+        transform: translateY(-2px);
+      }
+
+      .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #1e405e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        color: white;
+      }
+
+      .user-profile i {
+        color: #ffd966;
+        font-size: 1.3rem;
+      }
+
+      /* ----- MAIN CONTAINER ----- */
+      .main-container {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      .verification-card {
+        max-width: 1000px;
+        width: 100%;
+        background: white;
+        border-radius: 40px;
+        box-shadow: 0 25px 45px -8px rgba(2, 35, 70, 0.2);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      /* Header */
+      .card-header {
+        background: linear-gradient(135deg, #0e3452 0%, #1a486b 100%);
+        padding: 2rem 2.5rem;
+        color: white;
+      }
+
+      .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .header-left h1 {
+        font-size: 2rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .header-left h1 i {
+        color: #ffb347;
+        font-size: 2rem;
+      }
+
+      .header-left p {
+        color: #bdd3e8;
+        margin-top: 8px;
+        font-size: 1rem;
+      }
+
+      .verification-badge {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 12px 24px;
+        border-radius: 40px;
+        text-align: center;
+        border: 1px solid rgba(255, 179, 71, 0.3);
+      }
+
+      .verification-badge i {
+        color: #ffb347;
+        font-size: 2rem;
+        margin-bottom: 5px;
+      }
+
+      .verification-badge span {
+        display: block;
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+
+      /* Form Section */
+      .form-section {
+        padding: 2.5rem;
+      }
+
+      .info-banner {
+        background: #e8f0fe;
+        border-left: 5px solid #ffb347;
+        padding: 16px 24px;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #0b2b4f;
+      }
+
+      .info-banner i {
+        font-size: 1.8rem;
+        color: #ffb347;
+      }
+
+      .info-banner span {
+        font-size: 1.1rem;
+        font-weight: 500;
+      }
+
+      .verification-form {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 30px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-group.full-width {
+        grid-column: span 2;
+      }
+
+      .form-group label {
+        font-weight: 600;
+        color: #1a3d5c;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .form-group label i {
+        color: #ffb347;
+        width: 20px;
+      }
+
+      .required::after {
+        content: " *";
+        color: #d32f2f;
+      }
+
+      .form-group input,
+      .form-group select {
+        padding: 14px 18px;
+        border: 2px solid #dde9f2;
+        border-radius: 20px;
+        font-size: 1rem;
+        transition: all 0.2s;
+        background: white;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #ffb347;
+        box-shadow: 0 0 0 4px rgba(255, 179, 71, 0.15);
+      }
+
+      .form-group input::placeholder {
+        color: #a0bedd;
+      }
+
+      .form-actions {
+        grid-column: span 2;
+        display: flex;
+        gap: 20px;
+        margin-top: 16px;
+      }
+
+      .verify-btn {
+        background: #0b2b4f;
+        color: white;
+        border: none;
+        padding: 16px 32px;
+        border-radius: 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.2s;
+        flex: 1;
+        justify-content: center;
+      }
+
+      .verify-btn:hover {
+        background: #1a486b;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(11, 43, 79, 0.2);
+      }
+
+      .reset-btn {
+        background: #f0f5fa;
+        color: #1a3d5c;
+        border: 2px solid #dde9f2;
+        padding: 16px 32px;
+        border-radius: 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.2s;
+      }
+
+      .reset-btn:hover {
+        background: white;
+        border-color: #ffb347;
+      }
+
+      /* Results Section */
+      .results-section {
+        margin-top: 30px;
+        display: none;
+      }
+
+      .results-section.show {
+        display: block;
+      }
+
+      .certificate-result {
+        border-radius: 28px;
+        overflow: hidden;
+        border: 2px solid #e3ecf3;
+      }
+
+      .result-header {
+        padding: 20px 28px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .result-header.verified {
+        background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+      }
+
+      .result-header.invalid {
+        background: linear-gradient(135deg, #b71c1c 0%, #d32f2f 100%);
+      }
+
+      .result-header.pending {
+        background: linear-gradient(135deg, #e65100 0%, #ff8f00 100%);
+      }
+
+      .result-header h3 {
+        font-size: 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .status-badge {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      .result-body {
+        padding: 28px;
+        background: white;
+      }
+
+      .certificate-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 30px;
+      }
+
+      .detail-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .detail-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #6b8a9e;
+        font-weight: 600;
+      }
+
+      .detail-value {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #0b2b4f;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .detail-value i {
+        color: #ffb347;
+        font-size: 1rem;
+      }
+
+      .qr-code-section {
+        margin-top: 28px;
+        padding-top: 24px;
+        border-top: 2px dashed #dde9f2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .qr-placeholder {
+        background: #f0f5fa;
+        padding: 20px;
+        border-radius: 20px;
+        text-align: center;
+      }
+
+      .qr-placeholder i {
+        font-size: 5rem;
+        color: #0b2b4f;
+      }
+
+      .verification-info {
+        text-align: right;
+      }
+
+      .verification-info p {
+        margin-bottom: 8px;
+        color: #3d627c;
+      }
+
+      .print-btn {
+        background: #0b2b4f;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      /* Security Features */
+      .security-features {
+        display: flex;
+        gap: 30px;
+        margin-top: 30px;
+        justify-content: center;
+      }
+
+      .security-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #3d627c;
+        font-size: 0.9rem;
+      }
+
+      .security-item i {
+        color: #2e7d32;
+        font-size: 1.2rem;
+      }
+
+      /* Recent Verifications */
+      .recent-verifications {
+        margin-top: 20px;
+        padding: 20px;
+        background: #f8fafc;
+        border-radius: 20px;
+      }
+
+      .recent-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+      }
+
+      .recent-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #e0e9f0;
+      }
+
+      .recent-status {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .status-verified {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .status-pending {
+        background: #fff3e0;
+        color: #e65100;
+      }
+      .status-invalid {
+        background: #ffebee;
+        color: #c62828;
+      }
+
+      /* Loading animation */
+      .loading-spinner {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Example hint */
+      .example-hint {
+        font-size: 0.85rem;
+        color: #6b8a9e;
+        margin-top: 6px;
+      }
+
+      .example-hint i {
+        color: #ffb347;
+        margin-right: 4px;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .verification-form {
+          grid-template-columns: 1fr;
+        }
+        .form-group.full-width {
+          grid-column: span 1;
+        }
+        .form-actions {
+          grid-column: span 1;
+          flex-direction: column;
+        }
+        .certificate-details {
+          grid-template-columns: 1fr;
+        }
+        .navbar {
+          padding: 0.8rem 1.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+          gap: 20px;
+        }
+        .qr-code-section {
+          flex-direction: column;
+          text-align: center;
+          gap: 20px;
+        }
+        .verification-info {
+          text-align: center;
+        }
+      }
+
+      /* Print Styles */
+      @media print {
+        .navbar,
+        .form-section,
+        .back-btn,
+        .reset-btn,
+        .verify-btn {
+          display: none !important;
+        }
+        .verification-card {
+          box-shadow: none;
+          border: 2px solid #0b2b4f;
+        }
+        .card-header {
+          background: #0b2b4f !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .results-section {
+          display: block !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <i class="fas fa-university"></i>
+        <span>UniERP <small>· Verification</small></span>
+      </div>
+
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="#"><i class="fas fa-certificate"></i> Certificates</a>
+        <a href="find-registration.html">
+          ><i class="fas fa-check-circle"></i> Verification</a
+        >
+        <a href="#"><i class="fas fa-print"></i> Print</a>
+      </div>
+
+      <div class="nav-right">
+        <button class="back-btn" onclick="history.back()">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+        <div class="user-profile">
+          <i class="fas fa-user-shield"></i>
+          <span>Verification Portal</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-container">
+      <div class="verification-card">
+        <!-- Header -->
+        <div class="card-header">
+          <div class="header-content">
+            <div class="header-left">
+              <h1>
+                <i class="fas fa-certificate"></i>
+                Certificate Verification
+              </h1>
+              <p>Click here, To check the authenticity of the certificate.</p>
+            </div>
+            <div class="verification-badge">
+              <i class="fas fa-shield-alt"></i>
+              <span>Blockchain Secured</span>
+              <span style="font-size: 0.8rem">ISO 27001 Certified</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+          <div class="info-banner">
+            <i class="fas fa-info-circle"></i>
+            <span
+              >Enter the certificate details below to verify its authenticity.
+              All fields are required for accurate verification.</span
+            >
+          </div>
+
+          <form
+            id="verificationForm"
+            class="verification-form"
+            onsubmit="return false;"
+          >
+            <!-- Certificate Type -->
+            <div class="form-group">
+              <label class="required"
+                ><i class="fas fa-certificate"></i> Certificate</label
+              >
+              <select id="certificateType" required>
+                <option value="">Select Certificate Type</option>
+                <option value="degree">Degree Certificate</option>
+                <option value="diploma">Diploma Certificate</option>
+                <option value="transcript">Transcript</option>
+                <option value="provisional">Provisional Certificate</option>
+                <option value="migration">Migration Certificate</option>
+                <option value="character">Character Certificate</option>
+                <option value="course">Course Completion Certificate</option>
+                <option value="internship">Internship Certificate</option>
+              </select>
+            </div>
+
+            <!-- Date of Issue -->
+            <div class="form-group">
+              <label class="required"
+                ><i class="fas fa-calendar"></i> Date of Issue</label
+              >
+              <input type="date" id="issueDate" required />
+              <div class="example-hint">
+                <i class="far fa-lightbulb"></i> Format: DD/MM/YYYY
+              </div>
+            </div>
+
+            <!-- Registration Number -->
+            <div class="form-group">
+              <label class="required"
+                ><i class="fas fa-id-card"></i> Reg.No.</label
+              >
+              <input
+                type="text"
+                id="regNumber"
+                placeholder="Enter Registration Number"
+                required
+              />
+              <div class="example-hint">
+                <i class="far fa-lightbulb"></i> Try: REG2024001 or UNIV2024001
+              </div>
+            </div>
+
+            <!-- First Name -->
+            <div class="form-group">
+              <label class="required"
+                ><i class="fas fa-user"></i> First Name</label
+              >
+              <input
+                type="text"
+                id="firstName"
+                placeholder="Enter First Name"
+                required
+              />
+              <div class="example-hint">
+                <i class="far fa-lightbulb"></i> As per certificate
+              </div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-group">
+              <label class="required"
+                ><i class="fas fa-cake-candles"></i> Date of Birth</label
+              >
+              <input type="date" id="dob" required />
+              <div class="example-hint">
+                <i class="far fa-lightbulb"></i> DD/MM/YYYY format
+              </div>
+            </div>
+
+            <!-- Certificate Number (Additional) -->
+            <div class="form-group">
+              <label><i class="fas fa-barcode"></i> Certificate Number</label>
+              <input
+                type="text"
+                id="certificateNumber"
+                placeholder="Optional - For faster verification"
+              />
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+              <button
+                type="submit"
+                class="verify-btn"
+                id="verifyBtn"
+                onclick="verifyCertificate()"
+              >
+                <i class="fas fa-check-circle"></i> Verify Certificate
+              </button>
+              <button type="button" class="reset-btn" onclick="resetForm()">
+                <i class="fas fa-redo-alt"></i> Reset All Fields
+              </button>
+            </div>
+          </form>
+
+          <!-- Results Section -->
+          <div class="results-section" id="resultsSection">
+            <div id="resultsContent">
+              <!-- Results will be dynamically loaded here -->
+            </div>
+          </div>
+
+          <!-- Security Features -->
+          <div class="security-features">
+            <div class="security-item">
+              <i class="fas fa-lock"></i>
+              <span>SSL Secured</span>
+            </div>
+            <div class="security-item">
+              <i class="fas fa-link"></i>
+              <span>Blockchain Verified</span>
+            </div>
+            <div class="security-item">
+              <i class="fas fa-qrcode"></i>
+              <span>QR Code Authenticated</span>
+            </div>
+            <div class="security-item">
+              <i class="fas fa-check-double"></i>
+              <span>Tamper-Proof</span>
+            </div>
+          </div>
+
+          <!-- Recent Verifications -->
+          <div class="recent-verifications">
+            <div class="recent-header">
+              <span><i class="fas fa-history"></i> Recent Verifications</span>
+              <span style="color: #6b8a9e; font-size: 0.9rem"
+                >Last 5 queries</span
+              >
+            </div>
+            <div id="recentList">
+              <div class="recent-item">
+                <span
+                  ><i class="fas fa-certificate"></i> Degree Certificate -
+                  REG2024001</span
+                >
+                <span class="recent-status status-verified"
+                  ><i class="fas fa-check"></i> Verified</span
+                >
+              </div>
+              <div class="recent-item">
+                <span
+                  ><i class="fas fa-certificate"></i> Transcript -
+                  UNIV2023123</span
+                >
+                <span class="recent-status status-verified"
+                  ><i class="fas fa-check"></i> Verified</span
+                >
+              </div>
+              <div class="recent-item">
+                <span
+                  ><i class="fas fa-certificate"></i> Diploma - DIP2023098</span
+                >
+                <span class="recent-status status-pending"
+                  ><i class="fas fa-clock"></i> Pending</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Certificate database (simulated)
+      const certificateDatabase = [
+        {
+          certificateType: "degree",
+          regNumber: "REG2024001",
+          firstName: "Alex",
+          lastName: "Rivera",
+          dob: "2002-05-15",
+          issueDate: "2024-06-15",
+          certificateNumber: "DEG20240615001",
+          program: "B.Tech Computer Science",
+          grade: "A Grade (CGPA: 3.78)",
+          status: "verified",
+          university: "University of Technology",
+          validUntil: "Permanent",
+          qrCode: "DEG20240615001-REG2024001",
+        },
+        {
+          certificateType: "degree",
+          regNumber: "UNIV2024001",
+          firstName: "Emma",
+          lastName: "Watson",
+          dob: "2001-08-22",
+          issueDate: "2024-05-20",
+          certificateNumber: "DEG20240520002",
+          program: "BCA",
+          grade: "A+ Grade (CGPA: 3.92)",
+          status: "verified",
+          university: "University of Technology",
+          validUntil: "Permanent",
+          qrCode: "DEG20240520002-UNIV2024001",
+        },
+        {
+          certificateType: "transcript",
+          regNumber: "REG2024001",
+          firstName: "Alex",
+          lastName: "Rivera",
+          dob: "2002-05-15",
+          issueDate: "2024-06-20",
+          certificateNumber: "TRN20240620001",
+          program: "B.Tech Computer Science (Semester 1-8)",
+          grade: "CGPA: 3.78",
+          status: "verified",
+          university: "University of Technology",
+          validUntil: "Permanent",
+          qrCode: "TRN20240620001-REG2024001",
+        },
+        {
+          certificateType: "diploma",
+          regNumber: "DIP2024001",
+          firstName: "John",
+          lastName: "Smith",
+          dob: "2003-03-10",
+          issueDate: "2024-04-10",
+          certificateNumber: "DIP20240410003",
+          program: "Diploma in Computer Applications",
+          grade: "First Class (78%)",
+          status: "verified",
+          university: "University of Technology",
+          validUntil: "Permanent",
+          qrCode: "DIP20240410003-DIP2024001",
+        },
+      ];
+
+      // Recent verifications tracker
+      let recentVerifications = [];
+
+      // Verify certificate function
+      function verifyCertificate() {
+        const certificateType =
+          document.getElementById("certificateType").value;
+        const issueDate = document.getElementById("issueDate").value;
+        const regNumber = document
+          .getElementById("regNumber")
+          .value.trim()
+          .toUpperCase();
+        const firstName = document.getElementById("firstName").value.trim();
+        const dob = document.getElementById("dob").value;
+        const certificateNumber = document
+          .getElementById("certificateNumber")
+          .value.trim()
+          .toUpperCase();
+
+        // Validate all required fields
+        if (
+          !certificateType ||
+          !issueDate ||
+          !regNumber ||
+          !firstName ||
+          !dob
+        ) {
+          alert(
+            "⚠️ Please fill in all required fields to verify the certificate.",
+          );
+          return;
+        }
+
+        // Show loading state
+        const verifyBtn = document.getElementById("verifyBtn");
+        const originalText = verifyBtn.innerHTML;
+        verifyBtn.innerHTML =
+          '<span class="loading-spinner"></span> Verifying...';
+        verifyBtn.disabled = true;
+
+        // Simulate verification delay
+        setTimeout(() => {
+          // Search for certificate
+          const certificate = certificateDatabase.find(
+            (c) =>
+              c.certificateType === certificateType &&
+              c.regNumber === regNumber &&
+              c.firstName.toLowerCase() === firstName.toLowerCase() &&
+              c.dob === dob,
+          );
+
+          const resultsSection = document.getElementById("resultsSection");
+          const resultsContent = document.getElementById("resultsContent");
+
+          // Add to recent verifications
+          addToRecent(
+            certificateType,
+            regNumber,
+            certificate ? "verified" : "invalid",
+          );
+
+          if (certificate) {
+            // Check if issue date matches (optional validation)
+            const issueDateMatch = certificate.issueDate === issueDate;
+
+            // Check certificate number if provided
+            const certNumberMatch =
+              !certificateNumber ||
+              certificate.certificateNumber === certificateNumber;
+
+            if (issueDateMatch && certNumberMatch) {
+              // Fully verified
+              resultsContent.innerHTML = generateVerifiedHTML(certificate);
+            } else {
+              // Partial match - show warning
+              resultsContent.innerHTML = generatePartialMatchHTML(
+                certificate,
+                issueDateMatch,
+                certNumberMatch,
+              );
+            }
+          } else {
+            // No results found
+            resultsContent.innerHTML = generateInvalidHTML();
+          }
+
+          resultsSection.classList.add("show");
+
+          // Scroll to results
+          resultsSection.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+          });
+
+          // Reset button
+          verifyBtn.innerHTML = originalText;
+          verifyBtn.disabled = false;
+        }, 1000);
+      }
+
+      // Generate verified certificate HTML
+      function generateVerifiedHTML(certificate) {
+        const issueDate = new Date(certificate.issueDate);
+        const formattedIssueDate = issueDate.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+
+        const dob = new Date(certificate.dob);
+        const formattedDob = dob.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+
+        return `
+      <div class="certificate-result">
+        <div class="result-header verified">
+          <h3>
+            <i class="fas fa-check-circle"></i>
+            Certificate Verified Successfully
+          </h3>
+          <span class="status-badge">
+            <i class="fas fa-shield"></i> Authentic Document
+          </span>
+        </div>
+        
+        <div class="result-body">
+          <div class="certificate-details">
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-certificate"></i> Certificate Type</span>
+              <span class="detail-value">${getCertificateTypeName(certificate.certificateType)}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-id-card"></i> Registration Number</span>
+              <span class="detail-value">${certificate.regNumber}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-barcode"></i> Certificate Number</span>
+              <span class="detail-value">${certificate.certificateNumber}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-user"></i> Student Name</span>
+              <span class="detail-value">${certificate.firstName} ${certificate.lastName}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-calendar"></i> Date of Birth</span>
+              <span class="detail-value">${formattedDob}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-calendar-check"></i> Date of Issue</span>
+              <span class="detail-value">${formattedIssueDate}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-graduation-cap"></i> Program</span>
+              <span class="detail-value">${certificate.program}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-star"></i> Grade/CGPA</span>
+              <span class="detail-value">${certificate.grade}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-university"></i> Issuing Authority</span>
+              <span class="detail-value">${certificate.university}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="fas fa-clock"></i> Validity</span>
+              <span class="detail-value">${certificate.validUntil}</span>
+            </div>
+          </div>
+          
+          <div class="qr-code-section">
+            <div class="qr-placeholder">
+              <i class="fas fa-qrcode"></i>
+              <p style="margin-top:10px; font-size:0.9rem; color:#0b2b4f;">${certificate.qrCode}</p>
+              <p style="font-size:0.8rem; color:#6b8a9e;">Scan to verify online</p>
+            </div>
+            <div class="verification-info">
+              <p><i class="fas fa-check-circle" style="color:#2e7d32;"></i> <strong>Verification Status:</strong> Authentic & Valid</p>
+              <p><i class="fas fa-calendar-check"></i> <strong>Verified On:</strong> ${new Date().toLocaleString()}</p>
+              <p><i class="fas fa-link"></i> <strong>Blockchain Hash:</strong> 0x7f8a...3d2c</p>
+              <button class="print-btn" onclick="window.print()">
+                <i class="fas fa-print"></i> Print Verification Report
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+      }
+
+      // Generate partial match HTML
+      function generatePartialMatchHTML(
+        certificate,
+        issueDateMatch,
+        certNumberMatch,
+      ) {
+        let warningMessage = "";
+        if (!issueDateMatch)
+          warningMessage = "Issue date does not match our records.";
+        if (!certNumberMatch)
+          warningMessage = "Certificate number does not match our records.";
+
+        return `
+      <div class="certificate-result">
+        <div class="result-header pending">
+          <h3>
+            <i class="fas fa-exclamation-triangle"></i>
+            Partial Match Found
+          </h3>
+          <span class="status-badge">Verification Pending</span>
+        </div>
+        
+        <div class="result-body">
+          <p style="margin-bottom:20px; color:#e65100;">
+            <i class="fas fa-info-circle"></i> ${warningMessage} The certificate exists but some details need verification.
+          </p>
+          
+          <div class="certificate-details">
+            <div class="detail-item">
+              <span class="detail-label">Certificate Type</span>
+              <span class="detail-value">${getCertificateTypeName(certificate.certificateType)}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Student Name</span>
+              <span class="detail-value">${certificate.firstName} ${certificate.lastName}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Program</span>
+              <span class="detail-value">${certificate.program}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Status</span>
+              <span class="detail-value" style="color:#e65100;">Requires Additional Verification</span>
+            </div>
+          </div>
+          
+          <p style="margin-top:20px; padding:16px; background:#fff3e0; border-radius:16px;">
+            <i class="fas fa-phone"></i> Please contact the university registrar office for manual verification.<br>
+            <strong>Helpline:</strong> +1 (555) 123-4567 | <strong>Email:</strong> verify@unierp.edu
+          </p>
+        </div>
+      </div>
+    `;
+      }
+
+      // Generate invalid HTML
+      function generateInvalidHTML() {
+        return `
+      <div class="certificate-result">
+        <div class="result-header invalid">
+          <h3>
+            <i class="fas fa-times-circle"></i>
+            Certificate Not Found
+          </h3>
+          <span class="status-badge">Verification Failed</span>
+        </div>
+        
+        <div class="result-body">
+          <p style="margin-bottom:20px; color:#c62828;">
+            <i class="fas fa-exclamation-circle"></i> No matching certificate found in our database. Please verify the details entered.
+          </p>
+          
+          <div style="background:#f8fafc; padding:20px; border-radius:16px;">
+            <h4 style="margin-bottom:12px; color:#0b2b4f;">Possible Reasons:</h4>
+            <ul style="color:#3d627c; line-height:2;">
+              <li><i class="fas fa-circle" style="font-size:0.4rem; vertical-align:middle;"></i> Incorrect registration number or name</li>
+              <li><i class="fas fa-circle" style="font-size:0.4rem; vertical-align:middle;"></i> Certificate not yet digitized/uploaded</li>
+              <li><i class="fas fa-circle" style="font-size:0.4rem; vertical-align:middle;"></i> Certificate issued before digital records began</li>
+              <li><i class="fas fa-circle" style="font-size:0.4rem; vertical-align:middle;"></i> Typographical error in the entered information</li>
+            </ul>
+          </div>
+          
+          <p style="margin-top:20px;">
+            <i class="fas fa-headset"></i> <strong>Need help?</strong> Contact our verification support team.<br>
+            <strong>Email:</strong> support@unierp.edu | <strong>Phone:</strong> 1800-123-4567
+          </p>
+          
+          <p style="margin-top:16px; font-size:0.9rem;">
+            <i class="far fa-lightbulb"></i> <strong>Try these test credentials:</strong><br>
+            Certificate: Degree | Reg.No: REG2024001 | First Name: Alex | DOB: 2002-05-15 | Issue Date: 2024-06-15
+          </p>
+        </div>
+      </div>
+    `;
+      }
+
+      // Helper functions
+      function getCertificateTypeName(type) {
+        const types = {
+          degree: "Degree Certificate",
+          diploma: "Diploma Certificate",
+          transcript: "Transcript",
+          provisional: "Provisional Certificate",
+          migration: "Migration Certificate",
+          character: "Character Certificate",
+          course: "Course Completion Certificate",
+          internship: "Internship Certificate",
+        };
+        return types[type] || type;
+      }
+
+      function addToRecent(certType, regNumber, status) {
+        const recentList = document.getElementById("recentList");
+        const statusClass =
+          status === "verified" ? "status-verified" : "status-invalid";
+        const statusText = status === "verified" ? "Verified" : "Invalid";
+        const statusIcon = status === "verified" ? "fa-check" : "fa-times";
+
+        const newItem = document.createElement("div");
+        newItem.className = "recent-item";
+        newItem.innerHTML = `
+      <span><i class="fas fa-certificate"></i> ${getCertificateTypeName(certType)} - ${regNumber}</span>
+      <span class="recent-status ${statusClass}"><i class="fas ${statusIcon}"></i> ${statusText}</span>
+    `;
+
+        recentList.insertBefore(newItem, recentList.firstChild);
+
+        // Keep only last 5 items
+        while (recentList.children.length > 5) {
+          recentList.removeChild(recentList.lastChild);
+        }
+      }
+
+      function resetForm() {
+        document.getElementById("verificationForm").reset();
+        document.getElementById("resultsSection").classList.remove("show");
+      }
+
+      function goBack() {
+        if (confirm("Return to previous page?")) {
+          alert("← Returning...");
+        }
+      }
+
+      // Auto-fill with test data (double-click on header)
+      document
+        .querySelector(".header-left h1")
+        .addEventListener("dblclick", function () {
+          document.getElementById("certificateType").value = "degree";
+          document.getElementById("issueDate").value = "2024-06-15";
+          document.getElementById("regNumber").value = "REG2024001";
+          document.getElementById("firstName").value = "Alex";
+          document.getElementById("dob").value = "2002-05-15";
+
+          alert('✅ Test data loaded! Click "Verify Certificate" to check.');
+        });
+
+      // Set max date for date inputs
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("issueDate").setAttribute("max", today);
+      document.getElementById("dob").setAttribute("max", today);
+
+      // Add keyboard shortcut (Ctrl+Enter to verify)
+      document.addEventListener("keydown", function (e) {
+        if (e.ctrlKey && e.key === "Enter") {
+          verifyCertificate();
+        }
+      });
+
+      console.log("🔐 Certificate Verification Page Loaded");
+    </script>
+  </body>
+</html>

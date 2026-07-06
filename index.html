@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>University ERP · Smart Login</title>
+    <!-- Font Awesome Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(145deg, #f0f5fa 0%, #e6edf4 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ----- NAVIGATION BAR (fresh & modern) ----- */
+      .navbar {
+        background: #0b2b4f;
+        backdrop-filter: blur(4px);
+        box-shadow: 0 8px 20px rgba(0, 20, 40, 0.12);
+        padding: 0.7rem 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        border-bottom: 3px solid #ffb347;
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .nav-brand i {
+        font-size: 2.2rem;
+        color: #ffd966;
+        background: #1e3a5f;
+        padding: 8px;
+        border-radius: 16px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-brand span {
+        font-size: 1.7rem;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+        color: white;
+      }
+      .nav-brand small {
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: #bdd3e8;
+        margin-left: 6px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: #e3ecf3;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        border-radius: 30px;
+        transition: all 0.2s;
+      }
+
+      .nav-links a i {
+        font-size: 1.1rem;
+        color: #ffb347;
+      }
+
+      .nav-links a:hover {
+        background: #1e405e;
+        color: white;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .quick-badge {
+        background: #2e5a7f;
+        padding: 6px 16px;
+        border-radius: 40px;
+        color: #f9fafc;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #6082a8;
+      }
+
+      .quick-badge i {
+        color: #ffd966;
+      }
+
+      /* ----- RUNNING BROADCASTING / NEWS TICKER (below navbar) ----- */
+      .broadcast-bar {
+        background: linear-gradient(90deg, #2e5a7f 0%, #ffb347 100%);
+        border-bottom: 1px solid #ffb34740;
+        border-top: 1px solid #ffb34730;
+        padding: 0.6rem 0;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .ticker-container {
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .ticker-label {
+        background: #ffb347;
+        color: #0b2b4f;
+        font-weight: 800;
+        padding: 0.3rem 1.2rem;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        margin-right: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        z-index: 2;
+        position: relative;
+      }
+
+      .ticker-label i {
+        font-size: 0.9rem;
+      }
+
+      .ticker-track {
+        display: inline-flex;
+        animation: scrollTicker 28s linear infinite;
+        gap: 48px;
+      }
+
+      .ticker-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: #f0f6fe;
+        font-size: 0.95rem;
+        font-weight: 500;
+        padding: 0 10px;
+      }
+
+      .ticker-item i {
+        color: #ffd966;
+        font-size: 1rem;
+      }
+
+      .ticker-item strong {
+        color: #ffb347;
+        font-weight: 700;
+        margin-right: 4px;
+      }
+
+      .ticker-separator {
+        color: #ffb34780;
+        font-size: 1.2rem;
+        margin-left: 8px;
+      }
+
+      @keyframes scrollTicker {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .broadcast-bar:hover .ticker-track {
+        animation-play-state: paused;
+      }
+
+      /* Responsive ticker */
+      @media (max-width: 700px) {
+        .ticker-item {
+          font-size: 0.8rem;
+          gap: 8px;
+        }
+        .ticker-label {
+          padding: 0.2rem 0.9rem;
+          font-size: 0.75rem;
+        }
+      }
+
+      /* ----- MAIN CONTAINER (login + features) ----- */
+      .main-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.5rem;
+      }
+
+      .erp-card {
+        max-width: 1100px;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 40px;
+        box-shadow: 0 25px 45px -8px rgba(2, 35, 70, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        overflow: hidden;
+      }
+
+      /* left panel: quick features */
+      .features-panel {
+        flex: 1.1;
+        background: linear-gradient(135deg, #0e3452 0%, #1a486b 100%);
+        padding: 2.5rem 2rem;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .features-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 28px;
+      }
+
+      .features-header i {
+        font-size: 2rem;
+        background: #ffb347;
+        padding: 8px;
+        border-radius: 18px;
+        color: #0b2b4f;
+      }
+
+      .features-header h2 {
+        font-weight: 500;
+        font-size: 1.9rem;
+        letter-spacing: -0.5px;
+      }
+      .features-header h2 span {
+        font-weight: 300;
+        font-size: 1rem;
+        display: block;
+        opacity: 0.8;
+      }
+
+      .quick-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-top: 8px;
+        margin-bottom: 0;
+      }
+
+      .feature-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(4px);
+        padding: 1.5rem 0.8rem;
+        border-radius: 24px;
+        text-align: center;
+        border: 1px solid rgba(255, 215, 120, 0.25);
+        transition:
+          transform 0.15s,
+          background 0.2s;
+        cursor: default;
+      }
+
+      .feature-card:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-4px);
+        border-color: #ffb347;
+      }
+
+      .feature-card i {
+        font-size: 2.5rem;
+        color: #ffd27f;
+        margin-bottom: 12px;
+      }
+
+      .feature-card h4 {
+        font-weight: 600;
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+      }
+
+      .feature-card p {
+        font-size: 0.85rem;
+        opacity: 0.8;
+        line-height: 1.4;
+      }
+
+      /* Link styles for clickable cards */
+      .register-link,
+      .certificate-link,
+      .result-link,
+      .findregistration-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+      .register-link:hover,
+      .certificate-link:hover,
+      .result-link:hover,
+      .findregistration-link:hover {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* right panel: login */
+      .login-panel {
+        flex: 0.9;
+        padding: 2.5rem 2.5rem;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .logo-section {
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .university-logo {
+        background: #0e3452;
+        width: 75px;
+        height: 75px;
+        line-height: 75px;
+        border-radius: 30px;
+        margin: 0 auto 12px;
+        box-shadow: 0 8px 12px rgba(0, 20, 40, 0.1);
+      }
+
+      .university-logo i {
+        font-size: 2.8rem;
+        color: #ffd966;
+      }
+
+      .university-name {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #0b2b4f;
+        letter-spacing: -0.5px;
+      }
+
+      .tagline {
+        color: #3e5f7a;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+      }
+
+      .error-message {
+        background: #fee9e7;
+        color: #b81b1b;
+        padding: 12px 16px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+        border-left: 5px solid #d32f2f;
+        display: none;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .error-message i {
+        font-size: 1.2rem;
+      }
+
+      .login-form .form-group {
+        position: relative;
+        margin-bottom: 22px;
+      }
+
+      .form-group i {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #3a6a8e;
+        font-size: 1.2rem;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 16px 20px 16px 52px;
+        font-size: 1rem;
+        border: 1.5px solid #cfdee9;
+        border-radius: 36px;
+        background: white;
+        transition: all 0.2s;
+        outline: none;
+      }
+
+      .form-group input:focus {
+        border-color: #0b2b4f;
+        box-shadow: 0 0 0 4px rgba(11, 43, 79, 0.1);
+      }
+
+      .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 12px 0 24px;
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #1e3a5f;
+        font-weight: 500;
+      }
+
+      .forgot-password {
+        color: #0b2b4f;
+        text-decoration: none;
+        font-weight: 600;
+        border-bottom: 1px dashed #7f9eb5;
+      }
+
+      .login-btn {
+        background: #0b2b4f;
+        color: white;
+        border: none;
+        padding: 16px 24px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: 48px;
+        width: 100%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        transition: 0.15s;
+        box-shadow: 0 10px 18px -6px #0b2b4f70;
+        border: 1px solid #1e4f72;
+        margin-bottom: 20px;
+      }
+
+      .login-btn:hover {
+        background: #1a486b;
+        transform: scale(1.01);
+      }
+
+      .footer-text {
+        margin-top: 28px;
+        text-align: center;
+        color: #476481;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      /* responsiveness */
+      @media (max-width: 800px) {
+        .navbar {
+          padding: 0.8rem 1.5rem;
+        }
+        .nav-links {
+          gap: 12px;
+        }
+        .erp-card {
+          flex-direction: column;
+          border-radius: 32px;
+        }
+        .features-panel {
+          border-right: none;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+      }
+
+      @media (max-width: 500px) {
+        .quick-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-brand span {
+          font-size: 1.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <i class="fas fa-university"></i>
+        <span>UniversityERP</span>
+      </div>
+      <div class="nav-links">
+        <a href="#"><i class="fas fa-home"></i> Home</a>
+        <a href="academics.html" class="academics-link">
+          <i class="fas fa-calendar-alt"></i> Academics</a
+        >
+        <a href="campus.html" class="campus-link"
+          ><i class="fas fa-users"></i> Campus</a
+        >
+        <a href="#"><i class="fas fa-envelope"></i> Mail</a>
+      </div>
+      <div class="nav-right">
+        <div class="quick-badge">
+          <i class="fas fa-headset"></i>
+          <span>Helpdesk</span>
+        </div>
+        <div class="quick-badge">
+          <i class="fas fa-bell"></i>
+        </div>
+      </div>
+    </nav>
+
+    <!-- RUNNING BROADCASTING / NEWS TICKER (added under navbar) -->
+    <div class="broadcast-bar">
+      <div class="ticker-container">
+        <div class="ticker-label">
+          <i class="fas fa-broadcast-tower"></i>
+          <span>LIVE</span>
+        </div>
+        <div class="ticker-track">
+          <!-- First set of ticker items -->
+          <div class="ticker-item">
+            <i class="fas fa-chalkboard-user"></i>
+            <span
+              ><strong>📢 Notice:</strong> Mid-Semester Exams begin March 15th,
+              2026</span
+            >
+          </div>
+          <div class="ticker-item">
+            <i class="fas fa-graduation-cap"></i>
+            <span
+              ><strong>🎓 Scholarship:</strong> Last date to apply - March
+              30th</span
+            >
+          </div>
+          <div class="ticker-item">
+            <i class="fas fa-calendar-check"></i>
+            <span
+              ><strong>🗓️ Event:</strong> Annual Tech Fest "Innovate 2026" on
+              April 10-12</span
+            >
+          </div>
+          <div class="ticker-item">
+            <i class="fas fa-globe"></i>
+            <span
+              ><strong>🌍 International:</strong> Summer Exchange Program
+              registrations open</span
+            >
+          </div>
+          <div class="ticker-item">
+            <i class="fas fa-id-card"></i>
+            <span
+              ><strong>🆔 Update:</strong> ID card renewal deadline extended
+              till 20th March</span
+            >
+          </div>
+          <div class="ticker-item">
+            <i class="fas fa-book"></i>
+            <span
+              ><strong>📚 Library:</strong> New e-resources added to digital
+              portal</span
+            >
+          </div>
+          <!-- Duplicate set for seamless loop -->
+          <div class="ticker-item">
+            <i class="fas fa-chalkboard-user"></i>
+            <span
+              ><strong>📢 Notice:</strong> Mid-Semester Exams begin March 15th,
+              2026</span
+            >
+          </div>
+          <div class="ticker-item">
+            <i class="fas fa-graduation-cap"></i>
+            <span
+              ><strong>🎓 Scholarship:</strong> Last date to apply - March
+              30th</span
+            >
+          </div>
+          <div class="ticker-item">
+            <i class="fas fa-calendar-check"></i>
+            <span
+              ><strong>🗓️ Event:</strong> Annual Tech Fest "Innovate 2026" on
+              April 10-12</span
+            >
+          </div>
+          <div class="ticker-item">
+            <i class="fas fa-globe"></i>
+            <span
+              ><strong>🌍 International:</strong> Summer Exchange Program
+              registrations open</span
+            >
+          </div>
+          <div class="ticker-item">
+            <i class="fas fa-id-card"></i>
+            <span
+              ><strong>🆔 Update:</strong> ID card renewal deadline extended
+              till 20th March</span
+            >
+          </div>
+          <div class="ticker-item">
+            <i class="fas fa-book"></i>
+            <span
+              ><strong>📚 Library:</strong> New e-resources added to digital
+              portal</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT: login panel + QUICK FEATURES -->
+    <div class="main-wrapper">
+      <div class="erp-card">
+        <!-- LEFT SIDE: QUICK FEATURE CARDS -->
+        <div class="features-panel">
+          <div class="features-header">
+            <i class="fas fa-bolt"></i>
+            <h2>Quick Access <span>what would you like to do?</span></h2>
+          </div>
+
+          <div class="quick-grid">
+            <!-- Exam Results Card -->
+            <div class="feature-card">
+              <a href="result.html" class="result-link">
+                <i class="fas fa-file-alt"></i>
+                <h4>Exam Results</h4>
+                <p>Semester grades & transcripts</p>
+              </a>
+            </div>
+            <!-- Student Registration Card -->
+            <div class="feature-card">
+              <a
+                href="registration.html"
+                class="register-link"
+                action="registration.html"
+              >
+                <i class="fas fa-user"></i>
+                <h4>Student Registration</h4>
+                <p>for new admission registration</p>
+              </a>
+            </div>
+            <!-- Certificate Verify Card -->
+            <div class="feature-card">
+              <a
+                href="certificateverify.html"
+                class="certificate-link"
+                action=""
+              >
+                <i class="fas fa-certificate"></i>
+                <h4>Certificate Verify</h4>
+                <p>certificate verify here!</p>
+              </a>
+            </div>
+            <!-- Find Registration Card -->
+            <div class="feature-card">
+              <a href="find-registration.html" class="findregistration-link">
+                <i class="fas fa-id-card"></i>
+                <h4>Find Registration</h4>
+                <p>find the student registration</p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: LOGIN (preserved original functionality) -->
+        <div class="login-panel">
+          <div class="logo-section">
+            <div class="university-logo">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="university-name">University ERP</div>
+            <div class="tagline">Enterprise Resource Planning System</div>
+          </div>
+
+          <div id="errorMessage" class="error-message" style="display: none">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>Invalid username or password. Please try again.</span>
+          </div>
+
+          <!-- Login form -->
+          <form
+            class="login-form"
+            id="loginForm"
+            method="POST"
+            action="dashboard.html"
+          >
+            <div class="form-group">
+              <i class="fas fa-user"></i>
+              <input
+                type="text"
+                name="username"
+                id="username"
+                placeholder="Username / Student ID / Employee ID"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                name="password"
+                id="password"
+                placeholder="Password"
+                required
+              />
+            </div>
+            <div class="form-options">
+              <label class="remember-me">
+                <input type="checkbox" id="remember" />
+                <span>Remember me</span>
+              </label>
+              <a href="#" class="forgot-password">Forgot Password?</a>
+            </div>
+            <button type="submit" class="login-btn">
+              <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+          </form>
+          <div class="footer-text">
+            © 2026 University ERP. All rights reserved. | Secure Login
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

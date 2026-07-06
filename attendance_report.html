@@ -1,0 +1,253 @@
+<!-- PHP content removed -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Report · University ERP</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; }
+        body { background: #f0f2f5; min-height: 100vh; display: flex; flex-direction: column; }
+        .top-header {
+            background: #0b2b4f; padding: 0.7rem 2.5rem; display: flex; align-items: center; justify-content: space-between;
+            color: white; border-bottom: 3px solid #ffb347;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 12px; }
+        .nav-brand i { font-size: 2.2rem; color: #ffd966; }
+        .nav-brand span { font-size: 1.5rem; font-weight: 600; }
+        .nav-links a { color: #e3ecf3; text-decoration: none; font-weight: 500; margin-left: 20px; }
+        .nav-links a:hover, .nav-links a.active { color: #ffb347; }
+        .container { max-width: 1200px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; flex: 1; }
+        .card {
+            background: white; border-radius: 24px; padding: 1.5rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid #e8ecf0; margin-bottom: 20px;
+        }
+        h2 { color: #0b2b4f; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        h2 i { color: #ffb347; }
+        .tab-btns { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+        .tab-btn { padding: 10px 25px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 2px solid #0b2b4f; color: #0b2b4f; transition: 0.2s; }
+        .tab-btn.active { background: #0b2b4f; color: white; }
+        .tab-btn:hover:not(.active) { background: #e8f0fe; }
+        .selector-row {
+            display: flex; flex-wrap: wrap; gap: 15px; align-items: center; margin-bottom: 1.5rem;
+            background: #f8fafc; padding: 1rem; border-radius: 16px;
+        }
+        select, input[type="number"] { padding: 10px 15px; border: 1.5px solid #d4e0e8; border-radius: 12px; font-size: 0.9rem; outline: none; }
+        .btn { padding: 10px 20px; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; background: #0b2b4f; color: white; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 20px; margin-bottom: 2rem; }
+        .summary-card { background: #f8fafc; border-radius: 16px; padding: 1.2rem; text-align: center; border: 1px solid #e8ecf0; }
+        .summary-card h3 { font-size: 2rem; margin-bottom: 5px; }
+        .summary-card p { color: #6b8a9e; font-size: 0.9rem; }
+        .chart-container { margin: 2rem 0; height: 300px; }
+        .report-section { margin-top: 2rem; }
+        .report-section h3 { color: #0b2b4f; margin-bottom: 1rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #0b2b4f; color: white; padding: 12px 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid #dce5ec; color: #1e3a5f; }
+        tr:hover { background: #f8fafc; }
+        .text-green { color: #2e7d32; font-weight: 600; }
+        .text-red { color: #c62828; font-weight: 600; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 30px; font-size: 0.8rem; font-weight: 600; }
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-danger { background: #f8d7da; color: #721c24; }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 1rem; color: #0b2b4f; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<header class="top-header">
+    <div class="nav-brand">
+        <i class="fas fa-university"></i>
+        <span>UniversityERP</span>
+    </div>
+    <div class="nav-links">
+        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="attendance_report.html" class="active"><i class="fas fa-chart-bar"></i> Report</a>
+        <a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2><i class="fas fa-chart-line"></i> Attendance Analysis Report</h2>
+
+        <div class="tab-btns">
+            <a href="?tab=student&month=<!-- PHP content removed -->&year=<!-- PHP content removed -->" class="tab-btn <!-- PHP content removed -->">
+                <i class="fas fa-user-graduate"></i> Student
+            </a>
+            <a href="?tab=staff&month=<!-- PHP content removed -->&year=<!-- PHP content removed -->" class="tab-btn <!-- PHP content removed -->">
+                <i class="fas fa-chalkboard-user"></i> Staff
+            </a>
+        </div>
+
+        <form method="GET" class="selector-row">
+            <input type="hidden" name="tab" value="<!-- PHP content removed -->">
+            <label>Month:</label>
+            <select name="month" onchange="this.form.submit()">
+                <!-- PHP content removed -->
+                    <option value="<!-- PHP content removed -->" <!-- PHP content removed -->>
+                        <!-- PHP content removed -->
+                    </option>
+                <!-- PHP content removed -->
+            </select>
+            <label>Year:</label>
+            <input type="number" name="year" value="<!-- PHP content removed -->" min="2020" max="2100" style="width:100px;" onchange="this.form.submit()">
+            <button type="submit" class="btn"><i class="fas fa-sync-alt"></i> Update</button>
+        </form>
+
+        <!-- Overall Summary -->
+        <div class="summary-grid">
+            <div class="summary-card">
+                <h3 class="text-blue"><!-- PHP content removed --></h3>
+                <p>Working Days</p>
+            </div>
+            <div class="summary-card">
+                <h3 class="text-green"><!-- PHP content removed --></h3>
+                <p>Total Present</p>
+            </div>
+            <div class="summary-card">
+                <h3 class="text-red"><!-- PHP content removed --></h3>
+                <p>Total Absent</p>
+            </div>
+            <div class="summary-card">
+                <h3 class="text-blue"><!-- PHP content removed --></h3>
+                <p>Not Marked</p>
+            </div>
+            <div class="summary-card">
+                <h3 class="<!-- PHP content removed -->">
+                    <!-- PHP content removed -->%
+                </h3>
+                <p>Overall %</p>
+            </div>
+        </div>
+
+        <!-- Daily Chart -->
+        <!-- PHP content removed -->
+        <div class="chart-container">
+            <canvas id="dailyChart"></canvas>
+        </div>
+        <!-- PHP content removed -->
+        <p style="text-align:center; color:#888;">No attendance data for this month.</p>
+        <!-- PHP content removed -->
+
+        <!-- Top / Bottom Performance Tables -->
+        <!-- PHP content removed -->
+            <div class="report-section">
+                <h3><i class="fas fa-trophy"></i> Top 10 Students (by Attendance %)</h3>
+                <table>
+                    <thead><tr><th>#</th><th>Name</th><th>App. No.</th><th>Present Days</th><th>%</th></tr></thead>
+                    <tbody>
+                    <!-- PHP content removed -->
+                        <tr>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed -->/<!-- PHP content removed --></td>
+                            <td><span class="badge badge-success"><!-- PHP content removed -->%</span></td>
+                        </tr>
+                    <!-- PHP content removed -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="report-section">
+                <h3><i class="fas fa-exclamation-triangle"></i> Bottom 10 Students</h3>
+                <table>
+                    <thead><tr><th>#</th><th>Name</th><th>App. No.</th><th>Present Days</th><th>%</th></tr></thead>
+                    <tbody>
+                    <!-- PHP content removed -->
+                        <tr>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed -->/<!-- PHP content removed --></td>
+                            <td><span class="badge badge-danger"><!-- PHP content removed -->%</span></td>
+                        </tr>
+                    <!-- PHP content removed -->
+                    </tbody>
+                </table>
+            </div>
+        <!-- PHP content removed -->
+            <div class="report-section">
+                <h3><i class="fas fa-trophy"></i> Top 10 Staff (by Attendance %)</h3>
+                <table>
+                    <thead><tr><th>#</th><th>Name</th><th>Staff ID</th><th>Present Days</th><th>%</th></tr></thead>
+                    <tbody>
+                    <!-- PHP content removed -->
+                        <tr>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed -->/<!-- PHP content removed --></td>
+                            <td><span class="badge badge-success"><!-- PHP content removed -->%</span></td>
+                        </tr>
+                    <!-- PHP content removed -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="report-section">
+                <h3><i class="fas fa-exclamation-triangle"></i> Bottom 10 Staff</h3>
+                <table>
+                    <thead><tr><th>#</th><th>Name</th><th>Staff ID</th><th>Present Days</th><th>%</th></tr></thead>
+                    <tbody>
+                    <!-- PHP content removed -->
+                        <tr>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed --></td>
+                            <td><!-- PHP content removed -->/<!-- PHP content removed --></td>
+                            <td><span class="badge badge-danger"><!-- PHP content removed -->%</span></td>
+                        </tr>
+                    <!-- PHP content removed -->
+                    </tbody>
+                </table>
+            </div>
+        <!-- PHP content removed -->
+
+        <a href="dashboard.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+</div>
+
+<!-- PHP content removed -->
+<script>
+    const ctx = document.getElementById('dailyChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: <!-- PHP content removed -->,
+            datasets: [
+                {
+                    label: 'Present',
+                    data: <!-- PHP content removed -->,
+                    backgroundColor: '#2e7d32',
+                    borderRadius: 5
+                },
+                {
+                    label: 'Absent',
+                    data: <!-- PHP content removed -->,
+                    backgroundColor: '#c62828',
+                    borderRadius: 5
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: { display: true, text: 'Daily Attendance Breakdown' }
+            },
+            scales: {
+                x: { stacked: true },
+                y: { stacked: true, beginAtZero: true }
+            }
+        }
+    });
+</script>
+<!-- PHP content removed -->
+
+</body>
+</html>

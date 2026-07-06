@@ -1,0 +1,1854 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>University ERP · Complete Dashboard</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+      }
+
+      body {
+        background: #f0f2f5;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* ----- TOP HEADER ----- */
+      .top-header {
+        background: #0b2b4f;
+        padding: 0.5rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #ffb347;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo-area i {
+        font-size: 2rem;
+        color: #ffd966;
+      }
+
+      .logo-area h1 {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .logo-area span {
+        color: #bdd3e8;
+        font-size: 0.85rem;
+        margin-left: 5px;
+      }
+
+      .search-area {
+        display: flex;
+        align-items: center;
+        background: white;
+        border-radius: 40px;
+        padding: 5px 5px 5px 20px;
+        min-width: 350px;
+      }
+
+      .search-area i {
+        color: #6b8a9e;
+      }
+
+      .search-area input {
+        border: none;
+        outline: none;
+        padding: 10px 15px;
+        font-size: 0.9rem;
+        width: 100%;
+      }
+
+      .search-area button {
+        background: #ffb347;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 40px;
+        color: #0b2b4f;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .admin-control {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .admin-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #1e405e;
+        padding: 8px 16px;
+        border-radius: 40px;
+        color: white;
+      }
+
+      .admin-badge i {
+        color: #ffd966;
+      }
+
+      .logout-btn {
+        background: #d32f2f;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+      }
+      .inventory:hover {
+        text-decoration: none; /* keeps it clean on hover */
+        color: inherit;
+      }
+      .inventory-link {
+        text-decoration: none; /* removes underline */
+        color: inherit; /* removes blue color */
+        display: block; /* makes full card clickable */
+      }
+      .addcourse:hover {
+        text-decoration: none; /* keeps it clean on hover */
+        color: inherit;
+      }
+      .addcourse-link {
+        text-decoration: none; /* removes underline */
+        color: inherit; /* removes blue color */
+        display: block; /* makes full card clickable */
+      }
+      .account:hover {
+        text-decoration: none; /* keeps it clean on hover */
+        color: inherit;
+      }
+      .account-link {
+        text-decoration: none; /* removes underline */
+        color: inherit; /* removes blue color */
+        display: block; /* makes full card clickable */
+      }
+
+      .admin:hover {
+        text-decoration: none; /* keeps it clean on hover */
+        color: inherit;
+      }
+      .admin-link {
+        text-decoration: none; /* removes underline */
+        color: inherit; /* removes blue color */
+        display: block; /* makes full card clickable */
+      }
+      .feescollection:hover {
+        text-decoration: none; /* keeps it clean on hover */
+        color: inherit;
+      }
+      .feescollection-link {
+        text-decoration: none; /* removes underline */
+        color: inherit; /* removes blue color */
+        display: block; /* makes full card clickable */
+      }
+
+      /* ----- MAIN LAYOUT ----- */
+      .main-layout {
+        display: flex;
+        flex: 1;
+      }
+
+      /* ----- SIDEBAR WITH QUICK OPEN/CLOSE MODULES ----- */
+      .sidebar {
+        width: 280px;
+        background: #0b2b4f;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        padding: 1.5rem 0.5rem;
+        overflow-y: auto;
+        max-height: calc(100vh - 65px);
+        position: sticky;
+        top: 65px;
+      }
+
+      .sidebar-section {
+        margin-bottom: 15px;
+      }
+
+      .sidebar-title {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: white;
+        padding: 0 12px 8px;
+        font-weight: 600;
+      }
+
+      .sidebar-menu {
+        list-style: none;
+      }
+
+      /* Module Group - Quick Open/Close using Details/Summary */
+      .module-group {
+        margin-bottom: 2px;
+      }
+
+      .module-group summary {
+        list-style: none;
+        cursor: pointer;
+      }
+
+      .module-group summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .module-group summary .menu-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        color: #ffb347;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.15s;
+      }
+
+      .module-group summary .menu-link i {
+        width: 22px;
+        font-size: 1.1rem;
+        color: #ffb347;
+      }
+
+      .module-group summary .menu-link .arrow {
+        margin-left: auto;
+        font-size: 0.7rem;
+        transition: transform 0.2s;
+      }
+
+      .module-group[open] summary .menu-link .arrow {
+        transform: rotate(90deg);
+      }
+
+      .module-group summary .menu-link:hover {
+        background: #f0f5fa;
+        color: #0b2b4f;
+      }
+
+      .module-group summary .menu-link.active {
+        background: #0b2b4f;
+        color: white;
+      }
+
+      .module-group summary .menu-link.active i {
+        color: #ffd966;
+      }
+
+      /* Submenu Items */
+      .module-submenu {
+        margin-left: 34px;
+        margin-top: 5px;
+        margin-bottom: 8px;
+      }
+
+      .module-submenu a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        font-size: 0.8rem;
+        color: #5a7a8e;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: all 0.15s;
+      }
+
+      .module-submenu a i {
+        font-size: 0.7rem;
+        color: #ffb347;
+        width: 14px;
+      }
+
+      .module-submenu a:hover {
+        background: #e8f0fe;
+        color: #0b2b4f;
+      }
+
+      .module-submenu .coming-soon {
+        opacity: 0.6;
+        cursor: default;
+      }
+
+      .module-submenu .coming-soon:hover {
+        background: transparent;
+      }
+
+      /* Simple Menu Items (non-expandable) */
+      .simple-menu-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        color: #3d5a73;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.15s;
+      }
+
+      .simple-menu-item a i {
+        width: 22px;
+        font-size: 1.1rem;
+        color: #ffb347;
+      }
+
+      .simple-menu-item a:hover {
+        background: #f0f5fa;
+        color: #0b2b4f;
+      }
+
+      .simple-menu-item a.active {
+        background: #0b2b4f;
+        color: white;
+      }
+
+      .simple-menu-item a.active i {
+        color: #ffd966;
+      }
+
+      /* ----- MAIN CONTENT ----- */
+      .content-area {
+        flex: 1;
+        padding: 1.5rem 2rem;
+        background: #f0f2f5;
+        overflow-y: auto;
+      }
+
+      /* Welcome Banner */
+      .welcome-banner {
+        background: linear-gradient(135deg, #0e3452 0%, #1a486b 100%);
+        border-radius: 24px;
+        padding: 1.5rem 2rem;
+        margin-bottom: 25px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .welcome-text h2 {
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+      }
+
+      .welcome-text p {
+        opacity: 0.8;
+      }
+
+      .welcome-icon i {
+        font-size: 3rem;
+        color: #ffd966;
+      }
+
+      /* Stats Row */
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .stat-box {
+        background: white;
+        border-radius: 20px;
+        padding: 1.2rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e8ecf0;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+
+      .stat-box:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+      }
+
+      .stat-info h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #0b2b4f;
+        line-height: 1.2;
+      }
+
+      .stat-info p {
+        color: #6b8a9e;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+
+      .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+      }
+
+      .icon-students {
+        background: #e3f2fd;
+        color: #1565c0;
+      }
+      .icon-staff {
+        background: #f3e5f5;
+        color: #6a1b9a;
+      }
+      .icon-books {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .icon-exams {
+        background: #fff3e0;
+        color: #e65100;
+      }
+      .icon-hostel {
+        background: #e0f7fa;
+        color: #00838f;
+      }
+      .icon-vehicle {
+        background: #fce4ec;
+        color: #c62828;
+      }
+
+      /* Two Column Layout */
+      .two-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 25px;
+      }
+
+      /* Card Style */
+      .card {
+        background: white;
+        border-radius: 24px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e8ecf0;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.2rem;
+      }
+
+      .card-header h3 {
+        color: #0b2b4f;
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .card-header h3 i {
+        color: #ffb347;
+      }
+
+      .view-link {
+        color: #1565c0;
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      /* Accounting Mini Cards */
+      .accounting-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .accounting-item {
+        background: #f8fafc;
+        border-radius: 16px;
+        padding: 1rem;
+        text-align: center;
+        text-decoration: none;
+        border: 1px solid #e8ecf0;
+        transition: all 0.15s;
+      }
+
+      .accounting-item:hover {
+        background: white;
+        border-color: #ffb347;
+      }
+
+      .accounting-item i {
+        font-size: 1.5rem;
+        color: #ffb347;
+        margin-bottom: 8px;
+      }
+
+      .accounting-item h4 {
+        color: #0b2b4f;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .accounting-item p {
+        color: #6b8a9e;
+        font-size: 0.75rem;
+      }
+
+      /* Table Styles */
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        text-align: left;
+        padding: 12px 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #6b8a9e;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid #e8ecf0;
+      }
+
+      td {
+        padding: 12px 8px;
+        font-size: 0.85rem;
+        color: #3d5a73;
+        border-bottom: 1px solid #f0f2f5;
+      }
+
+      .badge {
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .badge-success {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .badge-warning {
+        background: #fff3e0;
+        color: #e65100;
+      }
+
+      /* Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 30px 20px;
+        color: #a0bedd;
+      }
+
+      .empty-state i {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        opacity: 0.5;
+      }
+
+      .empty-state p {
+        font-size: 0.85rem;
+      }
+
+      /* Three Column */
+      .three-column {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-bottom: 25px;
+      }
+
+      /* Quick Links Grid */
+      .quick-links-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+      }
+
+      .quick-link-item {
+        background: #f8fafc;
+        border-radius: 16px;
+        padding: 0.8rem;
+        text-align: center;
+        text-decoration: none;
+        border: 1px solid #e8ecf0;
+        transition: all 0.15s;
+      }
+
+      .quick-link-item:hover {
+        background: white;
+        border-color: #ffb347;
+      }
+
+      .quick-link-item i {
+        font-size: 1.3rem;
+        color: #ffb347;
+        margin-bottom: 5px;
+        display: block;
+      }
+
+      .quick-link-item span {
+        font-size: 0.7rem;
+        color: #3d5a73;
+        font-weight: 500;
+      }
+
+      /* Responsive */
+      @media (max-width: 1400px) {
+        .stats-row {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .three-column {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .quick-links-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (max-width: 1100px) {
+        .two-column {
+          grid-template-columns: 1fr;
+        }
+        .search-area {
+          min-width: 250px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .sidebar {
+          display: none;
+        }
+        .three-column {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .stats-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .accounting-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .top-header {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .quick-links-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* Module Content Cards */
+      .module-content-card {
+        background: white;
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e8ecf0;
+        text-align: center;
+      }
+
+      .module-content-card i {
+        font-size: 4rem;
+        color: #ffb347;
+        margin-bottom: 20px;
+      }
+
+      .module-content-card h2 {
+        color: #0b2b4f;
+        margin-bottom: 10px;
+      }
+
+      .module-content-card p {
+        color: #6b8a9e;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="logo-area">
+        <i class="fas fa-university"></i>
+        <h1>University ERP <span></span></h1>
+      </div>
+
+      <div class="search-area">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search Students, Staff, Books..." />
+        <button type="button">Search</button>
+      </div>
+
+      <div class="admin-control">
+        <div class="admin-badge">
+          <a href="admincontrol.html" class="admin-link">
+            <i class="fas fa-user-shield"></i>
+            <span>Admin Control</span></a
+          >
+        </div>
+        <a href="index.html" class="logout-btn" action="index.html">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <div class="main-layout">
+      <!-- LEFT SIDEBAR WITH QUICK OPEN/CLOSE MODULES -->
+      <aside class="sidebar">
+        <!-- Dashboard (Simple) -->
+        <div class="sidebar-section">
+          <ul class="sidebar-menu">
+            <li class="simple-menu-item">
+              <a href="#" class="active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ALL 18 MODULES WITH QUICK OPEN/CLOSE -->
+        <div class="sidebar-section">
+          <div class="sidebar-title">📋 All Modules (18)</div>
+          <ul class="sidebar-menu">
+            <!-- 1. Web CMS -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <a href="addcourse.html" class="addcourse-link">
+                      <i class="fas fa-globe"></i>
+                      <span>Add Course</span>
+                      <i class="fas fa-chevron-right arrow"></i>
+                    </a>
+                  </span>
+                </summary>
+              </details>
+            </li>
+
+            <!-- 2. Front Desk -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-desktop"></i>
+                    <span>Front Desk</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="#frontdesk-visitor"
+                    ><i class="fas fa-user-plus"></i> Visitor Log</a
+                  >
+                  <a href="#frontdesk-inquiry"
+                    ><i class="fas fa-question-circle"></i> Inquiry</a
+                  >
+                  <a href="#frontdesk-call-log"
+                    ><i class="fas fa-phone"></i> Call Log</a
+                  >
+                  <a href="#frontdesk-postal"
+                    ><i class="fas fa-envelope"></i> Postal</a
+                  >
+                  <a href="#frontdesk-complaint"
+                    ><i class="fas fa-exclamation"></i> Complaint</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 3. Student & Staff -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-users"> </i>
+                    <span>Student & Staff</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="student-registration.html"
+                    ><i class="fas fa-user-graduate"></i> Student
+                    Registration</a
+                  >
+                  <a href="guardian-registration.html"
+                    ><i class="fas fa-user-shield"></i> Guardian Registration</a
+                  >
+                  <a href="staff-registration.html"
+                    ><i class="fas fa-chalkboard-user"></i> Staff
+                    Registration</a
+                  >
+                  <a href="#student-staff-directory"
+                    ><i class="fas fa-address-book"></i> Directory</a
+                  >
+                  <a href="#student-staff-idcard"
+                    ><i class="fas fa-id-card"></i> ID Card</a
+                  >
+                  <a href="#student-staff-disable"
+                    ><i class="fas fa-user-slash"></i> Disable Reason</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 4. Account -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <a href="account.html" class="account-link">
+                      <i class="fas fa-calculator"></i>
+                      <span>Account</span>
+                    </a>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="feescollection.html" class="feescollection-link"
+                    ><i class="fas fa-money-bill"></i> Fees Collection</a
+                  >
+                  <a href="#account-salary"
+                    ><i class="fas fa-hand-holding-usd"></i> Staff Payroll</a
+                  >
+                  <a href="#account-transaction"
+                    ><i class="fas fa-exchange-alt"></i> Transaction</a
+                  >
+                  <a href="#account-ledger"
+                    ><i class="fas fa-book"></i> Ledger</a
+                  >
+                  <a href="#account-bank"
+                    ><i class="fas fa-university"></i> Bank Account</a
+                  >
+                  <a href="#account-report"
+                    ><i class="fas fa-chart-bar"></i> Reports</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 5. Inventory -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <a href="inventory.html" class="inventory-link">
+                      <i class="fas fa-boxes"></i>
+                      <span>Inventory</span></a
+                    >
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+              </details>
+            </li>
+
+            <!-- 6. Library -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-book"></i>
+                    <span>Library</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="library.html"
+                    ><i class="fas fa-book-open"></i> Books</a
+                  >
+                  <a href="issue_books.html"
+                    ><i class="fas fa-bookmark"></i> Issue Book</a
+                  >
+                  <a href="return_books.html"
+                    ><i class="fas fa-undo"></i> Return Book</a
+                  >
+                  <a href="library_members.html"
+                    ><i class="fas fa-users"></i> Members</a
+                  >
+                  <a href="#library-fine"><i class="fas fa-coins"></i> Fine</a>
+                </div>
+              </details>
+            </li>
+
+            <!-- 7. Attendance -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="student_attendance.html"
+                    ><i class="fas fa-user-graduate"></i> Student Attendance</a
+                  >
+                  <a href="staff_attendance.html"
+                    ><i class="fas fa-user-tie"></i> Staff Attendance</a
+                  >
+                  <a href="attendance_report.html"
+                    ><i class="fas fa-chart-line"></i> Report</a
+                  >
+                  <a href="holidays.html"
+                    ><i class="fas fa-calendar"></i> Holiday</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 8. Exam -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Exam</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="exam_schedule.html"
+                    ><i class="fas fa-calendar-alt"></i> Schedule</a
+                  >
+                  <a href="exam_mark_ledger.html"
+                    ><i class="fas fa-pencil-alt"></i> Marks ledger</a
+                  >
+                  <a href="exam_results.html"
+                    ><i class="fas fa-trophy"></i> Result</a
+                  >
+                  <a href="offline_upload_results.html"
+                    ><i class="fas fa-trophy"></i> Offline Result</a
+                  >
+                  <a href="admit_card.html"
+                    ><i class="fas fa-ticket-alt"></i> Admit Card</a
+                  >
+                  <a href="exam_routine.html"
+                    ><i class="fas fa-clock"></i> Routine</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 9. Certificate -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-certificate"></i>
+                    <span>Certificate</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="#certificate-issue"
+                    ><i class="fas fa-print"></i> Issue Certificate</a
+                  >
+                  <a href="#certificate-history"
+                    ><i class="fas fa-history"></i> Issue History</a
+                  >
+                  <a href="#certificate-bonafide"
+                    ><i class="fas fa-file"></i> Bonafide</a
+                  >
+                  <a href="#certificate-character"
+                    ><i class="fas fa-user-check"></i> Character</a
+                  >
+                  <a href="#certificate-transfer"
+                    ><i class="fas fa-exchange-alt"></i> Transfer</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 10. Hostel -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-building"></i>
+                    <span>Hostel</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="#hostel-rooms"
+                    ><i class="fas fa-door-open"></i> Rooms</a
+                  >
+                  <a href="#hostel-resident"
+                    ><i class="fas fa-user"></i> Residents</a
+                  >
+                  <a href="#hostel-allocation"
+                    ><i class="fas fa-bed"></i> Room Allocation</a
+                  >
+                  <a href="#hostel-fees"
+                    ><i class="fas fa-money-bill"></i> Hostel Fees</a
+                  >
+                  <a href="#hostel-mess"
+                    ><i class="fas fa-utensils"></i> Mess/Food</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 11. Transport -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-bus"></i>
+                    <span>Transport</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="#transport-vehicle"
+                    ><i class="fas fa-bus-alt"></i> Vehicles</a
+                  >
+                  <a href="#transport-route"
+                    ><i class="fas fa-route"></i> Routes</a
+                  >
+                  <a href="#transport-student"
+                    ><i class="fas fa-users"></i> Students</a
+                  >
+                  <a href="#transport-staff"
+                    ><i class="fas fa-user-tie"></i> Staff</a
+                  >
+                  <a href="#transport-fees"
+                    ><i class="fas fa-ticket-alt"></i> Transport Fees</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 12. Assignment -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignment</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="#assignment-create"
+                    ><i class="fas fa-plus-circle"></i> Create</a
+                  >
+                  <a href="#assignment-list"
+                    ><i class="fas fa-list"></i> All Assignments</a
+                  >
+                  <a href="#assignment-submit"
+                    ><i class="fas fa-upload"></i> Submissions</a
+                  >
+                  <a href="#assignment-grade"
+                    ><i class="fas fa-star"></i> Grading</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 13. Application -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-file-signature"></i>
+                    <span>Application</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="#application-leave"
+                    ><i class="fas fa-calendar-minus"></i> Leave</a
+                  >
+                  <a href="#application-admission"
+                    ><i class="fas fa-user-plus"></i> Admission</a
+                  >
+                  <a href="#application-scholarship"
+                    ><i class="fas fa-award"></i> Scholarship</a
+                  >
+                  <a href="#application-other"
+                    ><i class="fas fa-ellipsis-h"></i> Other</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 14. Upload Download -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Upload Download</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="#upload-docs"
+                    ><i class="fas fa-upload"></i> Upload</a
+                  >
+                  <a href="#download-docs"
+                    ><i class="fas fa-download"></i> Download</a
+                  >
+                  <a href="#file-manager"
+                    ><i class="fas fa-folder"></i> File Manager</a
+                  >
+                  <a href="#syllabus"><i class="fas fa-book"></i> Syllabus</a>
+                </div>
+              </details>
+            </li>
+
+            <!-- 15. Meeting -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-video"></i>
+                    <span>Meeting</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="#meeting-schedule"
+                    ><i class="fas fa-calendar-plus"></i> Schedule</a
+                  >
+                  <a href="#meeting-join"
+                    ><i class="fas fa-video"></i> Join Meeting</a
+                  >
+                  <a href="#meeting-history"
+                    ><i class="fas fa-history"></i> History</a
+                  >
+                  <a href="#meeting-recording"
+                    ><i class="fas fa-record-vinyl"></i> Recordings</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 16. Alert -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-bell"></i>
+                    <span>Alert</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="#alert-notice"
+                    ><i class="fas fa-bullhorn"></i> Notice Board</a
+                  >
+                  <a href="#alert-sms"><i class="fas fa-sms"></i> Send SMS</a>
+                  <a href="#alert-email"
+                    ><i class="fas fa-envelope"></i> Send Email</a
+                  >
+                  <a href="#alert-template"
+                    ><i class="fas fa-code"></i> Templates</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 17. Academic -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Academic</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="#academic-class"
+                    ><i class="fas fa-chalkboard"></i> Class</a
+                  >
+                  <a href="#academic-section"
+                    ><i class="fas fa-layer-group"></i> Section</a
+                  >
+                  <a href="#academic-subject"
+                    ><i class="fas fa-book"></i> Subject</a
+                  >
+                  <a href="#academic-syllabus"
+                    ><i class="fas fa-list"></i> Syllabus</a
+                  >
+                  <a href="#academic-timetable"
+                    ><i class="fas fa-table"></i> Time Table</a
+                  >
+                </div>
+              </details>
+            </li>
+
+            <!-- 18. More (Additional) -->
+            <li class="module-group">
+              <details>
+                <summary>
+                  <span class="menu-link">
+                    <i class="fas fa-ellipsis-h"></i>
+                    <span>More</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                  </span>
+                </summary>
+                <div class="module-submenu">
+                  <a href="#more-settings"
+                    ><i class="fas fa-cog"></i> Settings</a
+                  >
+                  <a href="#more-report"
+                    ><i class="fas fa-chart-pie"></i> Reports</a
+                  >
+                  <a href="#more-backup"
+                    ><i class="fas fa-database"></i> Backup</a
+                  >
+                  <a href="#more-help"
+                    ><i class="fas fa-question-circle"></i> Help</a
+                  >
+                </div>
+              </details>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="sidebar-section">
+          <div class="sidebar-title">⚡ Quick Actions</div>
+          <ul class="sidebar-menu">
+            <li class="simple-menu-item">
+              <a href="#">
+                <i class="fas fa-user-plus"></i>
+                <span>Add Student</span>
+              </a>
+            </li>
+            <li class="simple-menu-item">
+              <a href="#">
+                <i class="fas fa-user-tie"></i>
+                <span>Add Staff</span>
+              </a>
+            </li>
+            <li class="simple-menu-item">
+              <a href="#">
+                <i class="fas fa-book-medical"></i>
+                <span>Add Book</span>
+              </a>
+            </li>
+            <li class="simple-menu-item">
+              <a href="student_attendance.html">
+                <i class="fas fa-calendar-plus"></i>
+                <span>Mark Attendance</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT AREA -->
+      <main class="content-area">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h2>Good afternoon, Admin! 👋</h2>
+            <p>
+              Welcome back to University ERP. Here's what's happening today.
+            </p>
+          </div>
+          <div class="welcome-icon">
+            <i class="fas fa-chalkboard-user"></i>
+          </div>
+        </div>
+
+        <!-- STATS ROW -->
+        <div class="stats-row">
+          <a href="#" class="stat-box">
+            <div class="stat-info">
+              <h3>2,456</h3>
+              <p>Students</p>
+            </div>
+            <div class="stat-icon icon-students">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+          </a>
+          <a href="#" class="stat-box">
+            <div class="stat-info">
+              <h3>189</h3>
+              <p>Staff</p>
+            </div>
+            <div class="stat-icon icon-staff">
+              <i class="fas fa-chalkboard-user"></i>
+            </div>
+          </a>
+          <a href="#" class="stat-box">
+            <div class="stat-info">
+              <h3>24,567</h3>
+              <p>Books</p>
+            </div>
+            <div class="stat-icon icon-books"><i class="fas fa-book"></i></div>
+          </a>
+          <a href="#" class="stat-box">
+            <div class="stat-info">
+              <h3>12</h3>
+              <p>Exams</p>
+            </div>
+            <div class="stat-icon icon-exams">
+              <i class="fas fa-file-alt"></i>
+            </div>
+          </a>
+          <a href="#" class="stat-box">
+            <div class="stat-info">
+              <h3>240</h3>
+              <p>Hostel Bed</p>
+            </div>
+            <div class="stat-icon icon-hostel"><i class="fas fa-bed"></i></div>
+          </a>
+          <a href="#" class="stat-box">
+            <div class="stat-info">
+              <h3>18</h3>
+              <p>Vehicle</p>
+            </div>
+            <div class="stat-icon icon-vehicle"><i class="fas fa-bus"></i></div>
+          </a>
+        </div>
+
+        <!-- QUICK ACCESS MODULES (All 18 Tabs) -->
+        <div class="card" style="margin-bottom: 25px">
+          <div class="card-header">
+            <h3><i class="fas fa-th-large"></i> Quick Access - All Modules</h3>
+            <a href="#" class="view-link">View All</a>
+          </div>
+
+          <div class="quick-links-grid">
+            <a href="#webcms" class="quick-link-item">
+              <i class="fas fa-globe"></i>
+              <span>Web CMS</span>
+            </a>
+            <a href="#frontdesk" class="quick-link-item">
+              <i class="faa fa-desk"></i>
+              <span>Front Desk</span>
+            </a>
+            <a href="#studentstaff" class="quick-link-item">
+              <i class="fas fa-users"></i>
+              <span>Student & Staff</span>
+            </a>
+            <a href="#account" class="quick-link-item">
+              <i class="fas fa-calculator"></i>
+              <span>Account</span>
+            </a>
+            <a href="#inventory" class="quick-link-item">
+              <i class="fas fa-boxes"></i>
+              <span>Inventory</span>
+            </a>
+            <a href="#library" class="quick-link-item">
+              <i class="fas fa-book"></i>
+              <span>Library</span>
+            </a>
+            <a href="#attendance" class="quick-link-item">
+              <i class="fas fa-calendar-check"></i>
+              <span>Attendance</span>
+            </a>
+            <a href="#exam" class="quick-link-item">
+              <i class="fas fa-file-alt"></i>
+              <span>Exam</span>
+            </a>
+            <a href="#certificate" class="quick-link-item">
+              <i class="fas fa-certificate"></i>
+              <span>Certificate</span>
+            </a>
+            <a href="#hostel" class="quick-link-item">
+              <i class="fas fa-building"></i>
+              <span>Hostel</span>
+            </a>
+            <a href="#transport" class="quick-link-item">
+              <i class="fas fa-bus"></i>
+              <span>Transport</span>
+            </a>
+            <a href="#assignment" class="quick-link-item">
+              <i class="fas fa-tasks"></i>
+              <span>Assignment</span>
+            </a>
+            <a href="#application" class="quick-link-item">
+              <i class="fas fa-file-signature"></i>
+              <span>Application</span>
+            </a>
+            <a href="#upload" class="quick-link-item">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Upload/Download</span>
+            </a>
+            <a href="#meeting" class="quick-link-item">
+              <i class="fas fa-video"></i>
+              <span>Meeting</span>
+            </a>
+            <a href="#alert" class="quick-link-item">
+              <i class="fas fa-bell"></i>
+              <span>Alert</span>
+            </a>
+            <a href="#academic" class="quick-link-item">
+              <i class="fas fa-graduation-cap"></i>
+              <span>Academic</span>
+            </a>
+            <a href="#more" class="quick-link-item">
+              <i class="fas fa-ellipsis-h"></i>
+              <span>More</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- TWO COLUMN LAYOUT -->
+        <div class="two-column">
+          <!-- LEFT COLUMN - Accounting & Fees -->
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-coins"></i> Accounting</h3>
+              <a href="#" class="view-link"
+                >View All <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+
+            <div class="accounting-grid">
+              <a href="#" class="accounting-item">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h4>Fees Collection</h4>
+                <p>₹12,40,000</p>
+              </a>
+              <a href="#" class="accounting-item">
+                <i class="fas fa-money-bill-wave"></i>
+                <h4>Staff Payroll</h4>
+                <p>₹8,50,000</p>
+              </a>
+              <a href="#" class="accounting-item">
+                <i class="fas fa-exchange-alt"></i>
+                <h4>Transaction</h4>
+                <p>156 today</p>
+              </a>
+              <a href="#" class="accounting-item">
+                <i class="fas fa-chart-pie"></i>
+                <h4>Reports</h4>
+                <p>View</p>
+              </a>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>SN</th>
+                    <th>Reg.No.</th>
+                    <th>Fees Title</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>STU2024001</td>
+                    <td>Tuition Fee</td>
+                    <td>2024-04-15</td>
+                    <td>₹45,000</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>STU2024002</td>
+                    <td>Hostel Fee</td>
+                    <td>2024-04-14</td>
+                    <td>₹25,000</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>STU2024015</td>
+                    <td>Library Fee</td>
+                    <td>2024-04-13</td>
+                    <td>₹5,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN - Library -->
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-book-open"></i> Library</h3>
+              <a href="#" class="view-link"
+                >View All <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+
+            <div style="display: flex; gap: 20px; margin-bottom: 20px">
+              <a href="#" style="text-decoration: none; color: inherit">
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <i class="fas fa-book" style="color: #ffb347"></i>
+                  <span style="font-weight: 500">Book Issue</span>
+                  <span
+                    style="
+                      background: #e8f5e9;
+                      color: #2e7d32;
+                      padding: 2px 10px;
+                      border-radius: 20px;
+                      font-size: 0.8rem;
+                    "
+                    >24</span
+                  >
+                </div>
+              </a>
+              <a href="#" style="text-decoration: none; color: inherit">
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <i class="fas fa-clock" style="color: #e65100"></i>
+                  <span style="font-weight: 500">Return Period Over</span>
+                  <span
+                    style="
+                      background: #ffebee;
+                      color: #c62828;
+                      padding: 2px 10px;
+                      border-radius: 20px;
+                      font-size: 0.8rem;
+                    "
+                    >3</span
+                  >
+                </div>
+              </a>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>SN</th>
+                    <th>Reg.No.</th>
+                    <th>Book</th>
+                    <th>Issued On</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>STU2024005</td>
+                    <td>Data Structures</td>
+                    <td>Apr 10</td>
+                    <td>Apr 24</td>
+                    <td><span class="badge badge-success">Issued</span></td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>STU2024012</td>
+                    <td>Database Systems</td>
+                    <td>Apr 05</td>
+                    <td>Apr 19</td>
+                    <td><span class="badge badge-warning">Due Soon</span></td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>FAC001</td>
+                    <td>AI Programming</td>
+                    <td>Mar 28</td>
+                    <td>Apr 11</td>
+                    <td>
+                      <span
+                        style="
+                          background: #ffebee;
+                          color: #c62828;
+                          padding: 4px 10px;
+                          border-radius: 30px;
+                          font-size: 0.7rem;
+                        "
+                        >Overdue</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- THREE COLUMN LAYOUT -->
+        <div class="three-column">
+          <!-- Attendance Column -->
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-calendar-check"></i> Attendance</h3>
+              <a href="#" class="view-link"
+                >Booklet <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>SN</th>
+                    <th>Year</th>
+                    <th>Month</th>
+                    <th>Days</th>
+                    <th>Holiday</th>
+                    <th>Open Day</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>2024</td>
+                    <td>April</td>
+                    <td>30</td>
+                    <td>4</td>
+                    <td>26</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>2024</td>
+                    <td>March</td>
+                    <td>31</td>
+                    <td>5</td>
+                    <td>26</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Up Coming Birthday Column -->
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-cake-candles"></i> Up Coming Birthday</h3>
+            </div>
+
+            <div style="display: flex; gap: 20px; margin-bottom: 15px">
+              <div style="display: flex; align-items: center; gap: 8px">
+                <span
+                  style="font-size: 1.5rem; font-weight: 700; color: #1565c0"
+                  >5</span
+                >
+                <span style="color: #6b8a9e; font-size: 0.8rem">Student</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px">
+                <span
+                  style="font-size: 1.5rem; font-weight: 700; color: #6a1b9a"
+                  >2</span
+                >
+                <span style="color: #6b8a9e; font-size: 0.8rem">Staff</span>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>S.N.</th>
+                    <th>Program/Class</th>
+                    <th>Name</th>
+                    <th>DOB</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>B.Tech CSE</td>
+                    <td>Alex Rivera</td>
+                    <td>Apr 20</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>BCA</td>
+                    <td>Emma Watson</td>
+                    <td>Apr 22</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Overall Summary Column -->
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-chart-bar"></i> Overall Summary</h3>
+            </div>
+
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+              "
+            >
+              <div
+                style="background: #f8fafc; border-radius: 16px; padding: 1rem"
+              >
+                <h4
+                  style="
+                    color: #0b2b4f;
+                    font-size: 0.85rem;
+                    margin-bottom: 12px;
+                  "
+                >
+                  <i class="fas fa-user-check"></i> Faculty Active Students
+                </h4>
+                <div
+                  style="font-size: 1.5rem; font-weight: 700; color: #1565c0"
+                >
+                  1,892
+                </div>
+              </div>
+              <div
+                style="background: #f8fafc; border-radius: 16px; padding: 1rem"
+              >
+                <h4
+                  style="
+                    color: #0b2b4f;
+                    font-size: 0.85rem;
+                    margin-bottom: 12px;
+                  "
+                >
+                  <i class="fas fa-user-graduate"></i> Student Status
+                </h4>
+                <div
+                  style="
+                    height: 8px;
+                    background: #e8ecf0;
+                    border-radius: 10px;
+                    margin: 10px 0;
+                  "
+                >
+                  <div
+                    style="
+                      width: 85%;
+                      height: 100%;
+                      background: #2e7d32;
+                      border-radius: 10px;
+                    "
+                  ></div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 0.8rem;
+                  "
+                >
+                  <span>Active: 2,088</span><span>Inactive: 368</span>
+                </div>
+              </div>
+              <div
+                style="background: #f8fafc; border-radius: 16px; padding: 1rem"
+              >
+                <h4
+                  style="
+                    color: #0b2b4f;
+                    font-size: 0.85rem;
+                    margin-bottom: 12px;
+                  "
+                >
+                  <i class="fas fa-graduation-cap"></i> Academic Status
+                </h4>
+                <div
+                  style="
+                    height: 8px;
+                    background: #e8ecf0;
+                    border-radius: 10px;
+                    margin: 10px 0;
+                  "
+                >
+                  <div
+                    style="
+                      width: 78%;
+                      height: 100%;
+                      background: #1565c0;
+                      border-radius: 10px;
+                    "
+                  ></div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 0.8rem;
+                  "
+                >
+                  <span>Pass: 1,916</span><span>Fail: 540</span>
+                </div>
+              </div>
+              <div
+                style="background: #f8fafc; border-radius: 16px; padding: 1rem"
+              >
+                <h4
+                  style="
+                    color: #0b2b4f;
+                    font-size: 0.85rem;
+                    margin-bottom: 12px;
+                  "
+                >
+                  <i class="fas fa-chalkboard-user"></i> Staff Status
+                </h4>
+                <div
+                  style="
+                    height: 8px;
+                    background: #e8ecf0;
+                    border-radius: 10px;
+                    margin: 10px 0;
+                  "
+                >
+                  <div
+                    style="
+                      width: 92%;
+                      height: 100%;
+                      background: #6a1b9a;
+                      border-radius: 10px;
+                    "
+                  ></div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 0.8rem;
+                  "
+                >
+                  <span>Active: 174</span><span>Inactive: 15</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

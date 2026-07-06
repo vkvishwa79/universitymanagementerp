@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Life · Springfield Academy</title>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fbfdff;
+      color: #1a2e44;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ---------- REDESIGNED NAVIGATION (functional) ---------- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid #e0ebf5;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .logo i {
+      font-size: 2.2rem;
+      color: #0a2e5c;
+      background: #e3edf8;
+      padding: 10px;
+      border-radius: 16px;
+    }
+
+    .logo span {
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      color: #0b2b4a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      color: #2c577b;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .nav-links a i {
+      font-size: 1rem;
+      color: #1d5f96;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #0a2e5c;
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-btn {
+      background: #eaf1fb;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 40px;
+      font-weight: 500;
+      color: #0f3a5e;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .nav-btn i {
+      margin-right: 6px;
+    }
+
+    .nav-btn:hover {
+      background: #d4e3f5;
+    }
+
+    /* ---------- MAIN HERO SLIDER (College Photos) ---------- */
+    .hero-slider-container {
+      position: relative;
+      margin: 2rem 0 2.5rem;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 30px 40px -12px rgba(0, 30, 60, 0.15);
+    }
+
+    .hero-slides {
+      display: flex;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .hero-slide {
+      flex: 0 0 100%;
+      height: 500px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 3rem;
+      position: relative;
+    }
+
+    .hero-slide::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+      border-radius: 0 0 40px 40px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      max-width: 600px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-btn {
+      background: white;
+      color: #0a2e5c;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .hero-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(255,255,255,0.3);
+    }
+
+    .hero-slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.9);
+      border: none;
+      width: 52px;
+      height: 52px;
+      border-radius: 60px;
+      cursor: pointer;
+      font-size: 1.4rem;
+      color: #0a2e5c;
+      z-index: 20;
+      transition: 0.2s;
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-slider-btn:hover {
+      background: white;
+    }
+
+    .hero-prev {
+      left: 24px;
+    }
+
+    .hero-next {
+      right: 24px;
+    }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .hero-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .hero-dot.active {
+      background: white;
+      width: 32px;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1.5rem;
+      color: #0a253c;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title i {
+      color: #1a5f9e;
+      font-size: 1.9rem;
+    }
+
+    /* Gallery label */
+    .gallery-label {
+      display: inline-block;
+      background: #eaf1fb;
+      padding: 5px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+      margin-left: 15px;
+      color: #194569;
+      font-size: 0.9rem;
+    }
+
+    /* Carousel for student/college galleries */
+    .carousel-container {
+      position: relative;
+      margin: 2rem 0 3rem;
+    }
+
+    .carousel-wrapper {
+      overflow: hidden;
+      border-radius: 32px;
+      box-shadow: 0 20px 30px -8px rgba(0, 30, 60, 0.1);
+    }
+
+    .carousel-slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      padding: 0.5rem;
+    }
+
+    .photo-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.05);
+      border: 1px solid #dfebf5;
+      transition: transform 0.2s;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .photo-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 15px;
+    }
+
+    .photo-tag {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #0a2e5c;
+    }
+
+    .photo-caption {
+      padding: 1rem 1.2rem 1.2rem;
+    }
+
+    .photo-caption h4 {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .photo-caption p {
+      color: #55728f;
+      font-size: 0.9rem;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      cursor: pointer;
+      font-size: 1.4rem;
+      color: #0a2e5c;
+      z-index: 10;
+      transition: 0.2s;
+      border: 1px solid #cddef0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-btn:hover {
+      background: #0a2e5c;
+      color: white;
+    }
+
+    .btn-prev {
+      left: -20px;
+    }
+
+    .btn-next {
+      right: -20px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 1.5rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 20px;
+      background: #c2d6e8;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .dot.active {
+      background: #0a2e5c;
+      width: 28px;
+    }
+
+    /* Facts grid */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .fact-card {
+      background: white;
+      padding: 1.8rem 1.5rem;
+      border-radius: 28px;
+      border: 1px solid #e1ecf5;
+      box-shadow: 0 12px 26px -8px rgba(0, 30, 60, 0.06);
+    }
+
+    .fact-card i {
+      font-size: 2.2rem;
+      color: #1d5b96;
+      margin-bottom: 1rem;
+    }
+
+    .fact-card h4 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 1px solid #cbdae8;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      color: #3e6582;
+    }
+
+    /* Toast notification */
+    .toast-message {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0a2e5c;
+      color: white;
+      padding: 14px 30px;
+      border-radius: 60px;
+      font-weight: 500;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .toast-message.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .hero-slide { height: 400px; }
+      .hero-content h1 { font-size: 2.4rem; }
+      .carousel-slide { grid-template-columns: 1fr; }
+      .facts-grid { grid-template-columns: repeat(2,1fr); }
+      .nav-links { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 500px) {
+      .facts-grid { grid-template-columns: 1fr; }
+      .hero-slide { height: 350px; padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Toast notification -->
+<div id="toast" class="toast-message"></div>
+
+<div class="container">
+
+  <!-- ========== FUNCTIONAL NAVIGATION ========== -->
+  <nav class="navbar">
+    <div class="logo" onclick="showToast('🏛️ vivek Academy · Est. 2026+')">
+      <i class="fas fa-tree"></i>
+      <span>vivek</span>
+    </div>
+    <div class="nav-links">
+      <a class="active" onclick="showToast('📍 Campus Overview · 200+ acres')"><i class="fas fa-map"></i> Campus</a>
+      <a onclick="showToast('📚 Academics · 60+ programs')"><i class="fas fa-graduation-cap"></i> Academics</a>
+      <a onclick="showToast('🖼️ Photo Gallery · Student & Campus')"><i class="fas fa-images"></i> Gallery</a>
+      <a onclick="showToast('📅 Upcoming Events · Spring Fest')"><i class="fas fa-calendar"></i> Events</a>
+      <a onclick="showToast('👥 Student Life · 150+ clubs')"><i class="fas fa-users"></i> Student Life</a>
+      <a onclick="showToast('📞 Contact Admissions')"><i class="fas fa-phone"></i> Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="showToast('🔐 Student Portal · Login')"><i class="fas fa-user-graduate"></i> Portal</button>
+      <button class="nav-btn" onclick="showToast('🔍 Search courses, people, events')"><i class="fas fa-search"></i> Search</button>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN HERO SLIDER (College Photos) ========== -->
+  <div class="hero-slider-container" id="heroSlider">
+    <div class="hero-slides" id="heroSlides">
+      <!-- Slide 1 -->
+      <div class="hero-slide" style="background-image: url('https://images.pexels.com/photos/207692/pexels-photo-207692.jpeg?auto=compress&cs=tinysrgb&w=1200');">
+        <div class="hero-content">
+          <h1>Welcome to Springfield Academy</h1>
+          <p>Historic Main Building · Est. 1892</p>
+          <button class="hero-btn" onclick="showToast('🎓 Schedule a campus tour')"><i class="fas fa-calendar"></i> Visit Campus</button>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="hero-slide" style="background-image: url('https://images.pexels.com/photos/256490/pexels-photo-256490.jpeg?auto=compress&cs=tinysrgb&w=1200');">
+        <div class="hero-content">
+          <h1>Knowledge Commons Library</h1>
+          <p>5 floors · 300,000+ volumes · 24/7 study</p>
+          <button class="hero-btn" onclick="showToast('📖 Explore digital archives')"><i class="fas fa-book"></i> Virtual Tour</button>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="hero-slide" style="background-image: url('https://images.pexels.com/photos/159490/yale-university-landscape-university-school-159490.jpeg?auto=compress&cs=tinysrgb&w=1200');">
+        <div class="hero-content">
+          <h1>Engineering & Innovation Quad</h1>
+          <p>Robotics · AI Lab · Makerspace</p>
+          <button class="hero-btn" onclick="showToast('🔬 Research opportunities')"><i class="fas fa-flask"></i> Discover</button>
+        </div>
+      </div>
+      <!-- Slide 4 -->
+      <div class="hero-slide" style="background-image: url('https://images.pexels.com/photos/1205651/pexels-photo-1205651.jpeg?auto=compress&cs=tinysrgb&w=1200');">
+        <div class="hero-content">
+          <h1>Hawks Stadium</h1>
+          <p>Home of the Springfield Hawks · 12,000 seats</p>
+          <button class="hero-btn" onclick="showToast('🏈 Game schedule')"><i class="fas fa-ticket"></i> Tickets</button>
+        </div>
+      </div>
+    </div>
+    <button class="hero-slider-btn hero-prev" onclick="heroCarousel.prevSlide()"><i class="fas fa-chevron-left"></i></button>
+    <button class="hero-slider-btn hero-next" onclick="heroCarousel.nextSlide()"><i class="fas fa-chevron-right"></i></button>
+    <div class="hero-dots" id="heroDots"></div>
+  </div>
+
+  <!-- ========== STUDENT PHOTOS SECTION ========== -->
+  <div class="section-title">
+    <i class="fas fa-user-graduate"></i> 
+    <span>Student Life · Photo Gallery</span>
+    <span class="gallery-label"><i class="fas fa-arrow-left"></i> <i class="fas fa-arrow-right"></i> swipe</span>
+  </div>
+
+  <div class="carousel-container" id="studentCarousel">
+    <div class="carousel-wrapper">
+      <div class="carousel-slides" id="studentSlides">
+        <div class="carousel-slide">
+          <div class="photo-card">
+            <div class="photo-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.pexels.com/photos/5212317/pexels-photo-5212317.jpeg?auto=compress&cs=tinysrgb&w=600');">
+              <span class="photo-tag"><i class="far fa-user"></i> student</span>
+            </div>
+            <div class="photo-caption"><h4>Library study session</h4><p>Group learning in Knowledge Commons</p></div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.pexels.com/photos/1181534/pexels-photo-1181534.jpeg?auto=compress&cs=tinysrgb&w=600');">
+              <span class="photo-tag"><i class="far fa-user"></i> student</span>
+            </div>
+            <div class="photo-caption"><h4>Campus hangout</h4><p>Students relaxing at the Quad</p></div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=600');">
+              <span class="photo-tag"><i class="far fa-user"></i> student</span>
+            </div>
+            <div class="photo-caption"><h4>Innovation Lab</h4><p>Robotics club workshop</p></div>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <div class="photo-card">
+            <div class="photo-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.pexels.com/photos/1181619/pexels-photo-1181619.jpeg?auto=compress&cs=tinysrgb&w=600');">
+              <span class="photo-tag"><i class="far fa-user"></i> student</span>
+            </div>
+            <div class="photo-caption"><h4>Sports practice</h4><p>Intramural soccer</p></div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.pexels.com/photos/5940841/pexels-photo-5940841.jpeg?auto=compress&cs=tinysrgb&w=600');">
+              <span class="photo-tag"><i class="far fa-user"></i> student</span>
+            </div>
+            <div class="photo-caption"><h4>Art studio</h4><p>Fine arts & creativity</p></div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.pexels.com/photos/6146961/pexels-photo-6146961.jpeg?auto=compress&cs=tinysrgb&w=600');">
+              <span class="photo-tag"><i class="far fa-user"></i> student</span>
+            </div>
+            <div class="photo-caption"><h4>Dorm life</h4><p>Residence hall common</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-btn btn-prev" data-carousel="student" data-direction="prev"><i class="fas fa-chevron-left"></i></button>
+    <button class="carousel-btn btn-next" data-carousel="student" data-direction="next"><i class="fas fa-chevron-right"></i></button>
+    <div class="carousel-dots" id="studentDots"></div>
+  </div>
+
+  <!-- ========== COLLEGE ARCHITECTURE PHOTOS ========== -->
+  <div class="section-title">
+    <i class="fas fa-building"></i>
+    <span>College & Architecture · Photo Gallery</span>
+    <span class="gallery-label"><i class="fas fa-arrow-left"></i> <i class="fas fa-arrow-right"></i> swipe</span>
+  </div>
+
+  <div class="carousel-container" id="collegeCarousel">
+    <div class="carousel-wrapper">
+      <div class="carousel-slides" id="collegeSlides">
+        <div class="carousel-slide">
+          <div class="photo-card">
+            <div class="photo-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.pexels.com/photos/207692/pexels-photo-207692.jpeg?auto=compress&cs=tinysrgb&w=600');">
+              <span class="photo-tag"><i class="far fa-building"></i> college</span>
+            </div>
+            <div class="photo-caption"><h4>Main Academic Building</h4><p>Historic facade, modern inside</p></div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.pexels.com/photos/1290141/pexels-photo-1290141.jpeg?auto=compress&cs=tinysrgb&w=600');">
+              <span class="photo-tag"><i class="far fa-building"></i> college</span>
+            </div>
+            <div class="photo-caption"><h4>Residence Halls</h4><p>Modern living spaces</p></div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.pexels.com/photos/261895/pexels-photo-261895.jpeg?auto=compress&cs=tinysrgb&w=600');">
+              <span class="photo-tag"><i class="far fa-building"></i> college</span>
+            </div>
+            <div class="photo-caption"><h4>Performing Arts Center</h4><p>Theatre & concerts</p></div>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <div class="photo-card">
+            <div class="photo-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.pexels.com/photos/207692/pexels-photo-207692.jpeg?auto=compress&cs=tinysrgb&w=600');">
+              <span class="photo-tag"><i class="far fa-building"></i> college</span>
+            </div>
+            <div class="photo-caption"><h4>Science Complex</h4><p>Research laboratories</p></div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.pexels.com/photos/159490/yale-university-landscape-university-school-159490.jpeg?auto=compress&cs=tinysrgb&w=600');">
+              <span class="photo-tag"><i class="far fa-building"></i> college</span>
+            </div>
+            <div class="photo-caption"><h4>Engineering Quad</h4><p>Tech hub & innovation</p></div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.pexels.com/photos/1205651/pexels-photo-1205651.jpeg?auto=compress&cs=tinysrgb&w=600');">
+              <span class="photo-tag"><i class="far fa-building"></i> college</span>
+            </div>
+            <div class="photo-caption"><h4>Athletic Center</h4><p>Gym & indoor courts</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-btn btn-prev" data-carousel="college" data-direction="prev"><i class="fas fa-chevron-left"></i></button>
+    <button class="carousel-btn btn-next" data-carousel="college" data-direction="next"><i class="fas fa-chevron-right"></i></button>
+    <div class="carousel-dots" id="collegeDots"></div>
+  </div>
+
+  <!-- Quick facts -->
+  <div class="facts-grid">
+    <div class="fact-card"><i class="fas fa-landmark"></i><h4>42 buildings</h4><p>Historic & modern</p></div>
+    <div class="fact-card"><i class="fas fa-tree"></i><h4>Botanical garden</h4><p>15 acres</p></div>
+    <div class="fact-card"><i class="fas fa-wifi"></i><h4>Campus-wide WiFi</h4><p>Outdoor coverage</p></div>
+    <div class="fact-card"><i class="fas fa-bicycle"></i><h4>Bike sharing</h4><p>Free for students</p></div>
+  </div>
+
+  <footer>
+    <div style="display:flex; justify-content:space-between;">
+      <span>© 2026 vivek Academy · Photo gallery: student life & college architecture</span>
+      <span><i class="fab fa-instagram"></i> @vivekcampus</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // Toast function
+    window.showToast = function(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    };
+
+    // ========== HERO CAROUSEL ==========
+    class HeroCarousel {
+      constructor() {
+        this.slides = document.getElementById('heroSlides');
+        this.slideElements = this.slides.children;
+        this.totalSlides = this.slideElements.length;
+        this.currentIndex = 0;
+        this.dotsContainer = document.getElementById('heroDots');
+        this.initDots();
+        this.updateCarousel();
+        this.startAutoPlay();
+      }
+
+      initDots() {
+        this.dotsContainer.innerHTML = '';
+        for (let i = 0; i < this.totalSlides; i++) {
+          const dot = document.createElement('span');
+          dot.classList.add('hero-dot');
+          dot.dataset.index = i;
+          dot.addEventListener('click', () => this.goToSlide(i));
+          this.dotsContainer.appendChild(dot);
+        }
+        this.dots = this.dotsContainer.children;
+      }
+
+      updateCarousel() {
+        this.slides.style.transform = `translateX(-${this.currentIndex * 100}%)`;
+        Array.from(this.dots).forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === this.currentIndex);
+        });
+      }
+
+      nextSlide() {
+        this.currentIndex = (this.currentIndex + 1) % this.totalSlides;
+        this.updateCarousel();
+      }
+
+      prevSlide() {
+        this.currentIndex = (this.currentIndex - 1 + this.totalSlides) % this.totalSlides;
+        this.updateCarousel();
+      }
+
+      goToSlide(index) {
+        this.currentIndex = index;
+        this.updateCarousel();
+      }
+
+      startAutoPlay() {
+        setInterval(() => this.nextSlide(), 5000);
+      }
+    }
+
+    window.heroCarousel = new HeroCarousel();
+
+    // ========== GALLERY CAROUSEL CLASS ==========
+    class GalleryCarousel {
+      constructor(containerId, slidesId, dotsId) {
+        this.container = document.getElementById(containerId);
+        this.slidesElement = document.getElementById(slidesId);
+        this.dotsContainer = document.getElementById(dotsId);
+        this.slides = this.slidesElement.children;
+        this.totalSlides = this.slides.length;
+        this.currentIndex = 0;
+        
+        this.prevBtn = this.container.querySelector('.btn-prev');
+        this.nextBtn = this.container.querySelector('.btn-next');
+        
+        this.initDots();
+        this.updateCarousel();
+        this.attachEvents();
+      }
+      
+      initDots() {
+        this.dotsContainer.innerHTML = '';
+        for (let i = 0; i < this.totalSlides; i++) {
+          const dot = document.createElement('span');
+          dot.classList.add('dot');
+          dot.dataset.index = i;
+          dot.addEventListener('click', () => this.goToSlide(i));
+          this.dotsContainer.appendChild(dot);
+        }
+        this.dots = this.dotsContainer.children;
+      }
+      
+      updateCarousel() {
+        this.slidesElement.style.transform = `translateX(-${this.currentIndex * 100}%)`;
+        Array.from(this.dots).forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === this.currentIndex);
+        });
+      }
+      
+      goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= this.totalSlides) index = this.totalSlides - 1;
+        this.currentIndex = index;
+        this.updateCarousel();
+      }
+      
+      nextSlide() {
+        this.currentIndex = (this.currentIndex + 1) % this.totalSlides;
+        this.updateCarousel();
+      }
+      
+      prevSlide() {
+        this.currentIndex = (this.currentIndex - 1 + this.totalSlides) % this.totalSlides;
+        this.updateCarousel();
+      }
+      
+      attachEvents() {
+        this.prevBtn.addEventListener('click', () => this.prevSlide());
+        this.nextBtn.addEventListener('click', () => this.nextSlide());
+        
+        let touchStartX = 0;
+        this.slidesElement.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+        this.slidesElement.addEventListener('touchend', (e) => {
+          if (!touchStartX) return;
+          const diff = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(diff) > 50) {
+            diff > 0 ? this.prevSlide() : this.nextSlide();
+          }
+          touchStartX = 0;
+        });
+      }
+    }
+
+    // Initialize gallery carousels
+    const studentCarousel = new GalleryCarousel('studentCarousel', 'studentSlides', 'studentDots');
+    const collegeCarousel = new GalleryCarousel('collegeCarousel', 'collegeSlides', 'collegeDots');
+
+    window.addEventListener('resize', () => {
+      studentCarousel.updateCarousel();
+      collegeCarousel.updateCarousel();
+    });
+
+    // Make nav links functional with active state
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    console.log('✅ Campus page ready — functional nav, hero slider with college photos, movable galleries.');
+  })();
+</script>
+</body>
+</html>

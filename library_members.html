@@ -1,0 +1,260 @@
+<!-- PHP content removed -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Members · University ERP</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+      }
+      body {
+        background: #f0f2f5;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .top-header {
+        background: #0b2b4f;
+        padding: 0.7rem 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: white;
+        border-bottom: 3px solid #ffb347;
+      }
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .nav-brand i {
+        font-size: 2.2rem;
+        color: #ffd966;
+      }
+      .nav-brand span {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+      .nav-links a {
+        color: #e3ecf3;
+        text-decoration: none;
+        font-weight: 500;
+        margin-left: 20px;
+      }
+      .nav-links a:hover {
+        color: #ffb347;
+      }
+      .container {
+        max-width: 1100px;
+        width: 100%;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+        flex: 1;
+      }
+      .card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        padding: 1.5rem 2rem;
+        border: 1px solid #e8ecf0;
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      h2 {
+        color: #0b2b4f;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      h2 i {
+        color: #ffb347;
+      }
+      .search-form {
+        display: flex;
+        gap: 10px;
+      }
+      .search-form input {
+        padding: 10px 18px;
+        border: 1.5px solid #d4e0e8;
+        border-radius: 30px;
+        outline: none;
+        width: 250px;
+      }
+      .search-form button {
+        background: #0b2b4f;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .btn-back {
+        background: #ffb347;
+        color: #0b2b4f;
+        text-decoration: none;
+        padding: 8px 18px;
+        border-radius: 30px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.2s;
+      }
+      .btn-back:hover {
+        background: #ffa01c;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        background: #0b2b4f;
+        color: white;
+        padding: 12px 15px;
+        text-align: left;
+      }
+      td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #dce5ec;
+        color: #1e3a5f;
+      }
+      tr:hover {
+        background: #f8fafc;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 30px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .badge-issued {
+        background: #d4edda;
+        color: #155724;
+      }
+      .badge-zero {
+        background: #f0f0f0;
+        color: #666;
+      }
+      .action-link {
+        color: #1565c0;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .action-link:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 700px) {
+        .top-header {
+          padding: 0.7rem 1rem;
+        }
+        .search-form input {
+          width: 180px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="nav-brand">
+        <i class="fas fa-university"></i>
+        <span>UniversityERP</span>
+      </div>
+      <div class="nav-links">
+        <a href="dashboard.html"
+          ><i class="fas fa-tachometer-alt"></i> Dashboard</a
+        >
+        <a href="library_members.html" style="color: #ffb347"
+          ><i class="fas fa-users"></i> Members</a
+        >
+        <a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-users"></i> Library Members</h2>
+          <form class="search-form" method="GET" action="">
+            <input
+              type="text"
+              name="search"
+              placeholder="Search by name, ID, course..."
+              value="<!-- PHP content removed -->"
+            />
+            <button type="submit"><i class="fas fa-search"></i> Search</button>
+          </form>
+        </div>
+
+        <!-- PHP content removed -->
+        <table>
+          <thead>
+            <tr>
+              <th>App. No.</th>
+              <th>Student Name</th>
+              <th>Course</th>
+              <th>Email</th>
+              <th>Books Issued</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- PHP content removed -->
+            <tr>
+              <td>
+                <!-- PHP content removed -->
+              </td>
+              <td><!-- PHP content removed --></td>
+              <td><!-- PHP content removed --></td>
+              <td><!-- PHP content removed --></td>
+              <td>
+                <span
+                  class="badge <!-- PHP content removed -->"
+                >
+                  <!-- PHP content removed -->
+                </span>
+              </td>
+              <td>
+                <a
+                  href="issue_book.html?student_id=<!-- PHP content removed -->"
+                  class="action-link"
+                >
+                  <i class="fas fa-book"></i> Issue Book
+                </a>
+              </td>
+            </tr>
+            <!-- PHP content removed -->
+          </tbody>
+        </table>
+        <!-- PHP content removed -->
+        <p style="text-align: center; color: #6b8a9e; padding: 2rem">
+          No members found.
+        </p>
+        <!-- PHP content removed -->
+
+        <div style="margin-top: 1.5rem">
+          <a href="dashboard.html" class="btn-back"
+            ><i class="fas fa-arrow-left"></i> Back to Dashboard</a
+          >
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

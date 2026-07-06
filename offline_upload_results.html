@@ -1,0 +1,1121 @@
+<!-- PHP content removed -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline Upload Results · University ERP</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      background: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ----- TOP HEADER ----- */
+    .top-header {
+      background: #0b2b4f;
+      padding: 0.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #ffb347;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-area i {
+      font-size: 2rem;
+      color: #ffd966;
+    }
+
+    .logo-area h1 {
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .logo-area span {
+      color: #bdd3e8;
+      font-size: 0.85rem;
+      margin-left: 5px;
+    }
+
+    .search-area {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 40px;
+      padding: 5px 5px 5px 20px;
+      min-width: 350px;
+    }
+
+    .search-area i {
+      color: #6b8a9e;
+    }
+
+    .search-area input {
+      border: none;
+      outline: none;
+      padding: 10px 15px;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    .search-area button {
+      background: #ffb347;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      color: #0b2b4f;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-control {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .admin-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e405e;
+      padding: 8px 16px;
+      border-radius: 40px;
+      color: white;
+    }
+
+    .admin-badge i {
+      color: #ffd966;
+    }
+
+    .admin-badge a {
+      text-decoration: none;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logout-btn {
+      background: #d32f2f;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    /* ----- MAIN LAYOUT ----- */
+    .main-layout {
+      display: flex;
+      flex: 1;
+    }
+
+    /* ----- SIDEBAR ----- */
+    .sidebar {
+      width: 280px;
+      background: #0b2b4f;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+      padding: 1.5rem 0.5rem;
+      overflow-y: auto;
+      max-height: calc(100vh - 65px);
+      position: sticky;
+      top: 65px;
+    }
+
+    .sidebar-section {
+      margin-bottom: 15px;
+    }
+
+    .sidebar-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: white;
+      padding: 0 12px 8px;
+      font-weight: 600;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+    }
+
+    .module-group {
+      margin-bottom: 2px;
+    }
+
+    .module-group summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .module-group summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .module-group summary .menu-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: #ffb347;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .module-group summary .menu-link i {
+      width: 22px;
+      font-size: 1.1rem;
+      color: #ffb347;
+    }
+
+    .module-group summary .menu-link .arrow {
+      margin-left: auto;
+      font-size: 0.7rem;
+      transition: transform 0.2s;
+    }
+
+    .module-group[open] summary .menu-link .arrow {
+      transform: rotate(90deg);
+    }
+
+    .module-group summary .menu-link:hover {
+      background: #f0f5fa;
+      color: #0b2b4f;
+    }
+
+    .module-submenu {
+      margin-left: 34px;
+      margin-top: 5px;
+      margin-bottom: 8px;
+    }
+
+    .module-submenu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: #5a7a8e;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: all 0.15s;
+    }
+
+    .module-submenu a i {
+      font-size: 0.7rem;
+      color: #ffb347;
+      width: 14px;
+    }
+
+    .module-submenu a:hover {
+      background: #e8f0fe;
+      color: #0b2b4f;
+    }
+
+    .simple-menu-item a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: #ffb347;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .simple-menu-item a i {
+      width: 22px;
+      font-size: 1.1rem;
+      color: #ffb347;
+    }
+
+    .simple-menu-item a:hover {
+      background: #f0f5fa;
+      color: #0b2b4f;
+    }
+
+    .simple-menu-item a.active {
+      background: #1e405e;
+      color: white;
+    }
+
+    .simple-menu-item a.active i {
+      color: #ffd966;
+    }
+
+    /* ----- MAIN CONTENT AREA ----- */
+    .content-area {
+      flex: 1;
+      padding: 1.5rem 2rem;
+      background: #f0f2f5;
+      overflow-y: auto;
+    }
+
+    /* Welcome Banner */
+    .welcome-banner {
+      background: linear-gradient(135deg, #0e3452 0%, #1a486b 100%);
+      border-radius: 24px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 25px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .welcome-text h2 {
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+    }
+
+    .welcome-text p {
+      opacity: 0.8;
+    }
+
+    .welcome-icon i {
+      font-size: 3rem;
+      color: #ffd966;
+    }
+
+    /* Card Styles */
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      border: 1px solid #e8ecf0;
+      margin-bottom: 25px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-header h3 {
+      color: #0b2b4f;
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-header h3 i {
+      color: #ffb347;
+    }
+
+    .alert {
+      padding: 12px 18px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .alert-success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-left: 4px solid #2e7d32;
+    }
+
+    .alert-error {
+      background: #ffebee;
+      color: #c62828;
+      border-left: 4px solid #c62828;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #1a3d5c;
+      font-size: 0.85rem;
+    }
+
+    .form-group input, .form-group select {
+      padding: 10px 14px;
+      border: 1px solid #e0e9f0;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      background: white;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: #0b2b4f;
+      color: white;
+    }
+
+    .btn-success {
+      background: #2e7d32;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #d32f2f;
+      color: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #dde9f2;
+      color: #3d5a73;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-bar input, .filter-bar select {
+      padding: 8px 12px;
+      border: 1px solid #e0e9f0;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #f8fafc;
+      padding: 14px 12px;
+      text-align: left;
+      font-weight: 600;
+      color: #1a3d5c;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      border-bottom: 2px solid #e0e9f0;
+    }
+
+    td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #eef2f6;
+      color: #3d5a73;
+      font-size: 0.9rem;
+    }
+
+    tr:hover {
+      background: #f8fafc;
+    }
+
+    .badge-success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 4px 10px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .action-icons {
+      display: flex;
+      gap: 5px;
+    }
+
+    .action-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: none;
+      background: #f0f5fa;
+      color: #3d5a73;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .action-icon:hover {
+      background: #0b2b4f;
+      color: white;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #6b8a9e;
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      opacity: 0.5;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full-width { grid-column: span 1; }
+    }
+
+    @media (max-width: 700px) {
+      .search-area { min-width: 200px; }
+      .top-header { flex-wrap: wrap; gap: 10px; }
+      .content-area { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<header class="top-header">
+  <div class="logo-area">
+    <i class="fas fa-university"></i>
+    <h1>University ERP <span>Offline Results</span></h1>
+  </div>
+  
+  <div class="search-area">
+    <i class="fas fa-search"></i>
+    <input type="text" placeholder="Search Students, Staff, Books...">
+    <button type="button">Search</button>
+  </div>
+  
+  <div class="admin-control">
+    <div class="admin-badge">
+      <a href="admincontrol.html">
+        <i class="fas fa-user-shield"></i>
+        <span>Admin Control</span>
+      </a>
+    </div>
+    <a href="index.html" class="logout-btn">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </div>
+</header>
+
+<!-- MAIN LAYOUT with SIDEBAR -->
+<div class="main-layout">
+  
+  <!-- LEFT SIDEBAR - FULL VERSION -->
+  <aside class="sidebar">
+    
+    <!-- Dashboard Link -->
+    <div class="sidebar-section">
+      <ul class="sidebar-menu">
+        <li class="simple-menu-item">
+          <a href="dashboard.html">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ALL 18 MODULES -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">📋 All Modules (18)</div>
+      <ul class="sidebar-menu">
+        
+        <!-- 1. Web CMS / Add Course -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <a href="addcourse.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; width: 100%;">
+                  <i class="fas fa-globe"></i>
+                  <span>Add Course</span>
+                  <i class="fas fa-chevron-right arrow" style="margin-left: auto;"></i>
+                </a>
+              </span>
+            </summary>
+          </details>
+        </li>
+
+        <!-- 2. Front Desk -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-desktop"></i>
+                <span>Front Desk</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#frontdesk-visitor"><i class="fas fa-user-plus"></i> Visitor Log</a>
+              <a href="#frontdesk-inquiry"><i class="fas fa-question-circle"></i> Inquiry</a>
+              <a href="#frontdesk-call-log"><i class="fas fa-phone"></i> Call Log</a>
+              <a href="#frontdesk-postal"><i class="fas fa-envelope"></i> Postal</a>
+              <a href="#frontdesk-complaint"><i class="fas fa-exclamation"></i> Complaint</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 3. Student & Staff -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-users"></i>
+                <span>Student & Staff</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="student-registration.html"><i class="fas fa-user-graduate"></i> Student Registration</a>
+              <a href="guardian-registration.html"><i class="fas fa-user-shield"></i> Guardian Registration</a>
+              <a href="staff-registration.html"><i class="fas fa-chalkboard-user"></i> Staff Registration</a>
+              <a href="#student-staff-directory"><i class="fas fa-address-book"></i> Directory</a>
+              <a href="#student-staff-idcard"><i class="fas fa-id-card"></i> ID Card</a>
+              <a href="#student-staff-disable"><i class="fas fa-user-slash"></i> Disable Reason</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 4. Account -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <a href="account.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; width: 100%;">
+                  <i class="fas fa-calculator"></i>
+                  <span>Account</span>
+                  <i class="fas fa-chevron-right arrow" style="margin-left: auto;"></i>
+                </a>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="feescollection.html"><i class="fas fa-money-bill"></i> Fees Collection</a>
+              <a href="#account-salary"><i class="fas fa-hand-holding-usd"></i> Staff Payroll</a>
+              <a href="#account-transaction"><i class="fas fa-exchange-alt"></i> Transaction</a>
+              <a href="#account-ledger"><i class="fas fa-book"></i> Ledger</a>
+              <a href="#account-bank"><i class="fas fa-university"></i> Bank Account</a>
+              <a href="#account-report"><i class="fas fa-chart-bar"></i> Reports</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 5. Inventory -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <a href="inventory.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; width: 100%;">
+                  <i class="fas fa-boxes"></i>
+                  <span>Inventory</span>
+                  <i class="fas fa-chevron-right arrow" style="margin-left: auto;"></i>
+                </a>
+              </span>
+            </summary>
+          </details>
+        </li>
+
+        <!-- 6. Library -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-book"></i>
+                <span>Library</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="library.html"><i class="fas fa-book-open"></i> Books</a>
+              <a href="issue_books.html"><i class="fas fa-bookmark"></i> Issue Book</a>
+              <a href="return_books.html"><i class="fas fa-undo"></i> Return Book</a>
+              <a href="library_members.html"><i class="fas fa-users"></i> Members</a>
+              <a href="#library-fine"><i class="fas fa-coins"></i> Fine</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 7. Attendance -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-calendar-check"></i>
+                <span>Attendance</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="student_attendance.html"><i class="fas fa-user-graduate"></i> Student Attendance</a>
+              <a href="staff_attendance.html"><i class="fas fa-user-tie"></i> Staff Attendance</a>
+              <a href="attendance_report.html"><i class="fas fa-chart-line"></i> Report</a>
+              <a href="holidays.html"><i class="fas fa-calendar"></i> Holiday</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 8. Exam (ACTIVE - Offline Result page) -->
+        <li class="module-group">
+          <details open>
+            <summary>
+              <span class="menu-link" style="background: #1e405e; color: white;">
+                <i class="fas fa-file-alt"></i>
+                <span>Exam</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#exam-schedule"><i class="fas fa-calendar-alt"></i> Schedule</a>
+              <a href="#exam-marks"><i class="fas fa-pencil-alt"></i> Marks Entry</a>
+              <a href="#exam-result"><i class="fas fa-trophy"></i> Result</a>
+              <a href="offline_upload_results.html" style="background: #e8f0fe; color: #0b2b4f; font-weight: 500;">
+                <i class="fas fa-file-excel"></i> Offline Result
+              </a>
+              <a href="#exam-admit"><i class="fas fa-ticket-alt"></i> Admit Card</a>
+              <a href="#exam-routine"><i class="fas fa-clock"></i> Routine</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 9. Certificate -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-certificate"></i>
+                <span>Certificate</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#certificate-issue"><i class="fas fa-print"></i> Issue Certificate</a>
+              <a href="#certificate-history"><i class="fas fa-history"></i> Issue History</a>
+              <a href="#certificate-bonafide"><i class="fas fa-file"></i> Bonafide</a>
+              <a href="#certificate-character"><i class="fas fa-user-check"></i> Character</a>
+              <a href="#certificate-transfer"><i class="fas fa-exchange-alt"></i> Transfer</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 10. Hostel -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-building"></i>
+                <span>Hostel</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#hostel-rooms"><i class="fas fa-door-open"></i> Rooms</a>
+              <a href="#hostel-resident"><i class="fas fa-user"></i> Residents</a>
+              <a href="#hostel-allocation"><i class="fas fa-bed"></i> Room Allocation</a>
+              <a href="#hostel-fees"><i class="fas fa-money-bill"></i> Hostel Fees</a>
+              <a href="#hostel-mess"><i class="fas fa-utensils"></i> Mess/Food</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 11. Transport -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-bus"></i>
+                <span>Transport</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#transport-vehicle"><i class="fas fa-bus-alt"></i> Vehicles</a>
+              <a href="#transport-route"><i class="fas fa-route"></i> Routes</a>
+              <a href="#transport-student"><i class="fas fa-users"></i> Students</a>
+              <a href="#transport-staff"><i class="fas fa-user-tie"></i> Staff</a>
+              <a href="#transport-fees"><i class="fas fa-ticket-alt"></i> Transport Fees</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 12. Assignment -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-tasks"></i>
+                <span>Assignment</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#assignment-create"><i class="fas fa-plus-circle"></i> Create</a>
+              <a href="#assignment-list"><i class="fas fa-list"></i> All Assignments</a>
+              <a href="#assignment-submit"><i class="fas fa-upload"></i> Submissions</a>
+              <a href="#assignment-grade"><i class="fas fa-star"></i> Grading</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 13. Application -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-file-signature"></i>
+                <span>Application</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#application-leave"><i class="fas fa-calendar-minus"></i> Leave</a>
+              <a href="#application-admission"><i class="fas fa-user-plus"></i> Admission</a>
+              <a href="#application-scholarship"><i class="fas fa-award"></i> Scholarship</a>
+              <a href="#application-other"><i class="fas fa-ellipsis-h"></i> Other</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 14. Upload Download -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Upload Download</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#upload-docs"><i class="fas fa-upload"></i> Upload</a>
+              <a href="#download-docs"><i class="fas fa-download"></i> Download</a>
+              <a href="#file-manager"><i class="fas fa-folder"></i> File Manager</a>
+              <a href="#syllabus"><i class="fas fa-book"></i> Syllabus</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 15. Meeting -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-video"></i>
+                <span>Meeting</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#meeting-schedule"><i class="fas fa-calendar-plus"></i> Schedule</a>
+              <a href="#meeting-join"><i class="fas fa-video"></i> Join Meeting</a>
+              <a href="#meeting-history"><i class="fas fa-history"></i> History</a>
+              <a href="#meeting-recording"><i class="fas fa-record-vinyl"></i> Recordings</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 16. Alert -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-bell"></i>
+                <span>Alert</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#alert-notice"><i class="fas fa-bullhorn"></i> Notice Board</a>
+              <a href="#alert-sms"><i class="fas fa-sms"></i> Send SMS</a>
+              <a href="#alert-email"><i class="fas fa-envelope"></i> Send Email</a>
+              <a href="#alert-template"><i class="fas fa-code"></i> Templates</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 17. Academic -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Academic</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#academic-class"><i class="fas fa-chalkboard"></i> Class</a>
+              <a href="#academic-section"><i class="fas fa-layer-group"></i> Section</a>
+              <a href="#academic-subject"><i class="fas fa-book"></i> Subject</a>
+              <a href="#academic-syllabus"><i class="fas fa-list"></i> Syllabus</a>
+              <a href="#academic-timetable"><i class="fas fa-table"></i> Time Table</a>
+            </div>
+          </details>
+        </li>
+
+        <!-- 18. More -->
+        <li class="module-group">
+          <details>
+            <summary>
+              <span class="menu-link">
+                <i class="fas fa-ellipsis-h"></i>
+                <span>More</span>
+                <i class="fas fa-chevron-right arrow"></i>
+              </span>
+            </summary>
+            <div class="module-submenu">
+              <a href="#more-settings"><i class="fas fa-cog"></i> Settings</a>
+              <a href="#more-report"><i class="fas fa-chart-pie"></i> Reports</a>
+              <a href="#more-backup"><i class="fas fa-database"></i> Backup</a>
+              <a href="#more-help"><i class="fas fa-question-circle"></i> Help</a>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">⚡ Quick Actions</div>
+      <ul class="sidebar-menu">
+        <li class="simple-menu-item">
+          <a href="#">
+            <i class="fas fa-user-plus"></i>
+            <span>Add Student</span>
+          </a>
+        </li>
+        <li class="simple-menu-item">
+          <a href="#">
+            <i class="fas fa-user-tie"></i>
+            <span>Add Staff</span>
+          </a>
+        </li>
+        <li class="simple-menu-item">
+          <a href="#">
+            <i class="fas fa-book-medical"></i>
+            <span>Add Book</span>
+          </a>
+        </li>
+        <li class="simple-menu-item">
+          <a href="student_attendance.html">
+            <i class="fas fa-calendar-plus"></i>
+            <span>Mark Attendance</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="content-area">
+    
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <h2>Offline Results Management 📄</h2>
+        <p>Upload and manage exam results, mark sheets, and grade files.</p>
+      </div>
+      <div class="welcome-icon">
+        <i class="fas fa-file-excel"></i>
+      </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <!-- PHP content removed -->
+        <div class="alert alert-success">✅  $success </div>
+    <!-- PHP content removed -->
+        <div class="alert alert-error">⚠️  $error </div>
+    <!-- PHP content removed -->
+        <div class="alert alert-success">✅ File deleted successfully.</div>
+    <!-- PHP content removed -->
+
+    <!-- Upload Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-cloud-upload-alt"></i> Upload New Result</h3>
+        </div>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Exam Title <span style="color:#d32f2f;">*</span></label>
+                    <input type="text" name="exam_title" placeholder="e.g., Mid-Term Exam 2026" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject <span style="color:#d32f2f;">*</span></label>
+                    <input type="text" name="subject" placeholder="e.g., Data Structures" required>
+                </div>
+                <div class="form-group">
+                    <label>Program/Class <span style="color:#d32f2f;">*</span></label>
+                    <select name="program_class" required>
+                        <option value="">Select Program</option>
+                        <option>B.Tech CSE</option>
+                        <option>BCA</option>
+                        <option>MCA</option>
+                        <option>MBA</option>
+                        <option>BBA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Semester <span style="color:#d32f2f;">*</span></label>
+                    <select name="semester" required>
+                        <option value="">Select Semester</option>
+                        <!-- PHP content removed -->
+                            <option> $i st Semester</option>
+                        <!-- PHP content removed -->
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label>Select Result File <span style="color:#d32f2f;">*</span></label>
+                    <input type="file" name="result_file" accept=".pdf,.xls,.xlsx,.csv" required>
+                    <small style="color:#6b8a9e;">Allowed: PDF, Excel, CSV (Max 10MB)</small>
+                </div>
+            </div>
+            <button type="submit" name="upload_result" class="btn btn-success" style="margin-top:20px;">
+                <i class="fas fa-upload"></i> Upload Result
+            </button>
+        </form>
+    </div>
+
+    <!-- Filter & List Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-list"></i> Uploaded Result Files</h3>
+            <span style="color:#6b8a9e;"> count($results)  file(s) uploaded</span>
+        </div>
+        
+        <form method="GET" class="filter-bar">
+            <input type="text" name="exam_title" placeholder="Exam Title" value=" htmlspecialchars($filter_exam) ">
+            <select name="program_class">
+                <option value="">All Programs</option>
+                <option  $filter_class=='B.Tech CSE'?'selected':'' >B.Tech CSE</option>
+                <option  $filter_class=='BCA'?'selected':'' >BCA</option>
+                <option  $filter_class=='MCA'?'selected':'' >MCA</option>
+                <option  $filter_class=='MBA'?'selected':'' >MBA</option>
+            </select>
+            <select name="semester">
+                <option value="">All Semesters</option>
+                <!-- PHP content removed -->
+                    <option  $filter_semester=="$i st Semester"?'selected':'' > $i st Semester</option>
+                <!-- PHP content removed -->
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-filter"></i> Apply</button>
+            <a href="offline_upload_results.html" class="btn btn-outline btn-sm">Clear</a>
+        </form>
+
+        <!-- PHP content removed -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Exam Title</th>
+                            <th>Subject</th>
+                            <th>Class</th>
+                            <th>Semester</th>
+                            <th>File Name</th>
+                            <th>Size</th>
+                            <th>Uploaded</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <!-- PHP content removed -->
+                        <tr>
+                            <td> $i+1 </td>
+                            <td> htmlspecialchars($r['exam_title']) </td>
+                            <td> htmlspecialchars($r['subject']) </td>
+                            <td> htmlspecialchars($r['program_class']) </td>
+                            <td> htmlspecialchars($r['semester']) </td>
+                            <td> htmlspecialchars($r['file_name']) </td>
+                            <td> round($r['file_size']/1024,2)  KB</td>
+                            <td> date('d M Y', strtotime($r['upload_date'])) </td>
+                            <td><span class="badge-success"> $r['status'] </span></td>
+                            <td>
+                                <div class="action-icons">
+                                    <a href=" $r['file_path'] " class="action-icon" download title="Download">
+                                        <i class="fas fa-download"></i>
+                                    </a>
+                                    <a href=" $r['file_path'] " class="action-icon" target="_blank" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="?delete_id= $r['id'] " class="action-icon" style="background:#ffebee; color:#c62828;" onclick="return confirm('Delete this result file?')" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    <!-- PHP content removed -->
+                    </tbody>
+                </table>
+            </div>
+        <!-- PHP content removed -->
+            <div class="empty-state">
+                <i class="fas fa-file-excel"></i>
+                <p>No result files uploaded yet.</p>
+                <p style="font-size:0.8rem; margin-top:10px;">Use the form above to upload your first result file.</p>
+            </div>
+        <!-- PHP content removed -->
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

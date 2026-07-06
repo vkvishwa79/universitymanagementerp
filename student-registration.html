@@ -1,0 +1,1855 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration · University ERP</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(145deg, #f0f5fa 0%, #e6edf4 100%);
+        min-height: 100vh;
+      }
+      .registration-container {
+        max-width: 1400px;
+        margin: 2rem auto;
+        padding: 0 2rem;
+      }
+
+      /* ----- FEATURE BUTTONS BAR (New) ----- */
+      .feature-buttons-bar {
+        background: white;
+        border-radius: 20px;
+        padding: 15px 25px;
+        margin-bottom: 25px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e0e9f0;
+      }
+
+      .feature-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .feature-btn {
+        padding: 10px 20px;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+        border: none;
+        background: #f0f5fa;
+        color: #1a3d5c;
+      }
+
+      .feature-btn i {
+        font-size: 1rem;
+      }
+
+      .feature-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .feature-btn.primary {
+        background: #0b2b4f;
+        color: white;
+      }
+
+      .feature-btn.primary i {
+        color: #ffd966;
+      }
+
+      .feature-btn.warning {
+        background: #fff3e0;
+        color: #e67e22;
+      }
+
+      .feature-btn.warning i {
+        color: #e67e22;
+      }
+
+      .feature-btn.danger {
+        background: #ffebee;
+        color: #d32f2f;
+      }
+
+      .feature-btn.danger i {
+        color: #d32f2f;
+      }
+
+      .feature-btn.success {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+
+      .feature-btn.success i {
+        color: #2e7d32;
+      }
+
+      .feature-btn.info {
+        background: #e3f2fd;
+        color: #1565c0;
+      }
+
+      .feature-btn.info i {
+        color: #1565c0;
+      }
+
+      .feature-divider {
+        width: 1px;
+        height: 35px;
+        background: #e0e9f0;
+        margin: 0 5px;
+      }
+
+      /* ----- NAVBAR ----- */
+      .navbar {
+        background: #0b2b4f;
+        padding: 0.8rem 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 3px solid #ffb347;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .nav-brand i {
+        font-size: 2.2rem;
+        color: #ffd966;
+        background: #1e3a5f;
+        padding: 8px;
+        border-radius: 16px;
+      }
+
+      .nav-brand span {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: white;
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .login-link-btn {
+        background: transparent;
+        border: 2px solid #ffb347;
+        color: #ffb347;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+      }
+
+      .login-link-btn:hover {
+        background: #ffb347;
+        color: #0b2b4f;
+        transform: translateY(-2px);
+      }
+
+      .save-btn,
+      .cancel-btn {
+        padding: 10px 24px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+        border: none;
+      }
+
+      .save-btn {
+        background: #2e7d32;
+        color: white;
+      }
+
+      .save-btn:hover {
+        background: #1b5e20;
+        transform: translateY(-2px);
+      }
+
+      .cancel-btn {
+        background: #d32f2f;
+        color: white;
+      }
+
+      .cancel-btn:hover {
+        background: #b71c1c;
+      }
+
+      /* ----- MAIN CONTAINER ----- */
+      .registration-container {
+        max-width: 1400px;
+        margin: 2rem auto;
+        padding: 0 2rem;
+      }
+
+      /* ----- SECTION TABS ----- */
+      .section-tabs {
+        display: flex;
+        background: white;
+        border-radius: 60px;
+        padding: 8px;
+        box-shadow: 0 10px 25px rgba(0, 20, 40, 0.1);
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .tab-btn {
+        padding: 14px 24px;
+        border: none;
+        background: transparent;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #3d627c;
+        cursor: pointer;
+        border-radius: 50px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+
+      .tab-btn i {
+        color: #ffb347;
+      }
+
+      .tab-btn:hover {
+        background: #f0f5fa;
+        color: #0b2b4f;
+      }
+
+      .tab-btn.active {
+        background: #0b2b4f;
+        color: white;
+      }
+
+      .tab-btn.active i {
+        color: #ffd966;
+      }
+
+      /* ----- FORM SECTIONS ----- */
+      .form-sections {
+        background: white;
+        border-radius: 40px;
+        box-shadow: 0 25px 45px -8px rgba(2, 35, 70, 0.15);
+        padding: 2.5rem;
+      }
+
+      .section {
+        display: none;
+      }
+
+      .section.active {
+        display: block;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 28px;
+        padding-bottom: 16px;
+        border-bottom: 3px solid #ffb347;
+      }
+
+      .section-header i {
+        font-size: 2rem;
+        color: #ffb347;
+        background: #fff3e0;
+        padding: 10px;
+        border-radius: 16px;
+      }
+
+      .section-header h2 {
+        font-size: 1.8rem;
+        color: #0b2b4f;
+        font-weight: 600;
+      }
+
+      /* Form Grid */
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px 24px;
+      }
+
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 24px;
+      }
+
+      .form-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px 20px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .form-group.full-width {
+        grid-column: span 3;
+      }
+
+      .form-group label {
+        font-weight: 600;
+        color: #1a3d5c;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .form-group label i {
+        color: #ffb347;
+        width: 16px;
+      }
+
+      .required::after {
+        content: " *";
+        color: #d32f2f;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        padding: 12px 16px;
+        border: 2px solid #e0e9f0;
+        border-radius: 16px;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+        background: white;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #ffb347;
+        box-shadow: 0 0 0 4px rgba(255, 179, 71, 0.1);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      /* Checkbox group */
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .checkbox-item input {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      /* Profile Image Upload */
+      .profile-upload {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .profile-preview {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: #f0f5fa;
+        border: 3px dashed #ffb347;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .profile-preview i {
+        font-size: 2.5rem;
+        color: #a0bedd;
+      }
+
+      .profile-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .upload-btn {
+        background: #0b2b4f;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 30px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Document Checklist with Upload */
+      .document-checklist {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .doc-category {
+        background: #f8fafc;
+        border-radius: 20px;
+        padding: 20px;
+        border: 1px solid #e0e9f0;
+      }
+
+      .doc-category h4 {
+        color: #0b2b4f;
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .doc-category h4 i {
+        color: #ffb347;
+      }
+
+      .doc-items {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+
+      .doc-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 10px;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e0e9f0;
+      }
+
+      .doc-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      .doc-item label {
+        flex: 1;
+        cursor: pointer;
+        font-weight: 500;
+        color: #1a3d5c;
+      }
+
+      .doc-item input[type="file"] {
+        flex: 2;
+        min-width: 150px;
+        padding: 6px;
+        border: 1px solid #e0e9f0;
+        border-radius: 8px;
+        font-size: 0.8rem;
+      }
+
+      .doc-status {
+        font-size: 0.7rem;
+        padding: 4px 8px;
+        border-radius: 20px;
+      }
+
+      .status-uploaded {
+        background: #c8e6c9;
+        color: #2e7d32;
+      }
+
+      .status-pending {
+        background: #ffecb3;
+        color: #ff8f00;
+      }
+
+      /* Table Styles */
+      .marks-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        overflow-x: auto;
+        display: block;
+      }
+
+      .marks-table th {
+        background: #0e3452;
+        color: white;
+        padding: 12px 10px;
+        font-size: 0.85rem;
+        text-align: center;
+      }
+
+      .marks-table td {
+        padding: 8px;
+        border: 1px solid #e0e9f0;
+      }
+
+      .marks-table input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #e0e9f0;
+        border-radius: 8px;
+      }
+
+      .add-row-btn {
+        margin-top: 15px;
+        background: #ffb347;
+        color: #0b2b4f;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      /* Rules section */
+      .rules-box {
+        background: #f8fafc;
+        border-radius: 20px;
+        padding: 20px;
+        border: 1px solid #e0e9f0;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+
+      .rules-box p {
+        margin-bottom: 10px;
+        color: #3d627c;
+      }
+
+      .agreement-check {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      /* Navigation buttons */
+      .section-nav {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #e0e9f0;
+      }
+
+      .nav-btn {
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+      }
+
+      .prev-btn {
+        background: #f0f5fa;
+        color: #1a3d5c;
+        border: 2px solid #dde9f2;
+      }
+
+      .next-btn {
+        background: #0b2b4f;
+        color: white;
+        border: none;
+      }
+
+      .submit-btn {
+        background: #2e7d32;
+        color: white;
+        border: none;
+      }
+
+      /* Upload Summary */
+      .upload-summary {
+        background: #e8f0fe;
+        border-radius: 16px;
+        padding: 15px;
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .upload-summary span {
+        font-weight: 600;
+        color: #0b2b4f;
+      }
+
+      .upload-summary .upload-count {
+        background: #0b2b4f;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 30px;
+      }
+
+      /* Responsive */
+      @media (max-width: 1100px) {
+        .form-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .form-group.full-width {
+          grid-column: span 2;
+        }
+        .doc-items {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .form-grid,
+        .form-grid-2,
+        .form-grid-4 {
+          grid-template-columns: 1fr;
+        }
+        .form-group.full-width {
+          grid-column: span 1;
+        }
+        .section-tabs {
+          border-radius: 30px;
+        }
+        .tab-btn {
+          padding: 10px 16px;
+          font-size: 0.8rem;
+        }
+        .navbar {
+          padding: 0.8rem 1rem;
+        }
+        .nav-actions {
+          width: 100%;
+          justify-content: flex-end;
+        }
+        .doc-item {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .doc-item input[type="file"] {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <i class="fas fa-university"></i>
+        <span
+          >UniERP
+          <small style="color: #bdd3e8; font-size: 0.8rem"
+            >· Student Registration</small
+          ></span
+        >
+      </div>
+      <div class="nav-actions">
+        <button class="login-link-btn" onclick="goToLoginPage()">
+          <i class="fas fa-sign-in-alt"></i> Back to Login
+        </button>
+        <button class="save-btn" onclick="saveDraft()">
+          <i class="fas fa-save"></i> Save Draft
+        </button>
+        <button class="cancel-btn" onclick="cancelRegistration()">
+          <i class="fas fa-times"></i> Cancel
+        </button>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="registration-container">
+      <!-- FEATURE BUTTONS BAR (New Feature) -->
+      <div class="feature-buttons-bar">
+        <div class="feature-group">
+          <button class="feature-btn primary" onclick="showStudentDetail()">
+            <i class="fas fa-user-graduate"></i> Student Detail
+          </button>
+          <button class="feature-btn success" onclick="showRegistration()">
+            <i class="fas fa-edit"></i> Registration
+          </button>
+          <button class="feature-btn info" onclick="showBulkRegistration()">
+            <i class="fas fa-upload"></i> Bulk Registration
+          </button>
+          <button class="feature-btn warning" onclick="showTransfer()">
+            <i class="fas fa-exchange-alt"></i> Transfer
+          </button>
+        </div>
+        <div class="feature-divider"></div>
+        <div class="feature-group">
+          <button class="feature-btn" onclick="showDocuments()">
+            <i class="fas fa-file-alt"></i> Documents
+          </button>
+          <button class="feature-btn danger" onclick="showBalanceFees()">
+            <i class="fas fa-coins"></i> Balance Fees
+          </button>
+          <button class="feature-btn" onclick="showLibrary()">
+            <i class="fas fa-book"></i> Library
+          </button>
+          <button class="feature-btn" onclick="showAttendance()">
+            <i class="fas fa-calendar-check"></i> Attendance
+          </button>
+        </div>
+      </div>
+
+      <!-- SECTION TABS -->
+      <div class="section-tabs">
+        <button class="tab-btn active" onclick="switchTab(0)">
+          <i class="fas fa-user"></i> 1. General Info
+        </button>
+        <button class="tab-btn" onclick="switchTab(1)">
+          <i class="fas fa-graduation-cap"></i> 2. Academic Info
+        </button>
+        <button class="tab-btn" onclick="switchTab(2)">
+          <i class="fas fa-paperclip"></i> 3. Attach Document
+        </button>
+        <button class="tab-btn" onclick="switchTab(3)">
+          <i class="fas fa-file-alt"></i> 4. Details of Annexure
+        </button>
+      </div>
+
+      <!-- FORM SECTIONS -->
+      <div class="form-sections">
+        <form id="registrationForm" onsubmit="return false;">
+          <!-- SECTION 1: GENERAL INFO (Same as before) -->
+          <div class="section active" id="section1">
+            <div class="section-header">
+              <i class="fas fa-user-circle"></i>
+              <h2>General Information</h2>
+            </div>
+
+            <h3 style="color: #0b2b4f; margin: 20px 0 16px">
+              <i class="fas fa-university"></i> Academic Info
+            </h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required"
+                  ><i class="fas fa-calendar"></i> Session</label
+                >
+                <select required>
+                  <option value="">Select Session</option>
+                  <option>2024-2025</option>
+                  <option>2025-2026</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="required"
+                  ><i class="fas fa-graduation-cap"></i> Program/Class</label
+                >
+                <select required>
+                  <option value="">Select Program</option>
+                  <option>B.Tech CSE</option>
+                  <option>B.Tech ECE</option>
+                  <option>BCA</option>
+                  <option>MCA</option>
+                  <option>MBA</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="required"
+                  ><i class="fas fa-layer-group"></i> Semester/Section</label
+                >
+                <select required>
+                  <option value="">Select Semester</option>
+                  <option>1st Sem (A)</option>
+                  <option>1st Sem (B)</option>
+                  <option>3rd Sem (A)</option>
+                </select>
+              </div>
+            </div>
+
+            <h3 style="color: #0b2b4f; margin: 30px 0 16px">
+              <i class="fas fa-user-graduate"></i> Student Info
+            </h3>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label class="required"
+                  ><i class="fas fa-user"></i> Name of Student</label
+                >
+                <input
+                  type="text"
+                  placeholder="Full Name as per documents"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="required"
+                  ><i class="fas fa-calendar"></i> Date of Birth</label
+                >
+                <input type="date" required />
+              </div>
+              <div class="form-group">
+                <label class="required"
+                  ><i class="fas fa-venus-mars"></i> Gender</label
+                >
+                <select required>
+                  <option value="">Select Gender</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-tint"></i> Blood Group</label>
+                <select>
+                  <option value="">Select</option>
+                  <option>A+</option>
+                  <option>A-</option>
+                  <option>B+</option>
+                  <option>B-</option>
+                  <option>O+</option>
+                  <option>O-</option>
+                  <option>AB+</option>
+                  <option>AB-</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="required"
+                  ><i class="fas fa-flag"></i> Nationality</label
+                >
+                <input type="text" value="Indian" required />
+              </div>
+            </div>
+
+            <h4 style="color: #1a3d5c; margin: 20px 0 12px">
+              Identification Details
+            </h4>
+            <div class="form-grid-4">
+              <div class="form-group">
+                <label>ID. 1</label
+                ><input type="text" placeholder="Aadhaar Number" />
+              </div>
+              <div class="form-group">
+                <label>ID. 2</label
+                ><input type="text" placeholder="PAN Number" />
+              </div>
+              <div class="form-group">
+                <label>ID. 3</label
+                ><input type="text" placeholder="Passport Number" />
+              </div>
+              <div class="form-group">
+                <label>ID. 4</label
+                ><input type="text" placeholder="Driving License" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required"
+                  ><i class="fas fa-phone"></i> Mobile 1</label
+                >
+                <input type="tel" placeholder="Primary Mobile" required />
+              </div>
+              <div class="form-group">
+                <label class="required"
+                  ><i class="fas fa-envelope"></i> E-mail</label
+                >
+                <input type="email" placeholder="Email Address" required />
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-language"></i> Mother Tongue</label>
+                <input type="text" placeholder="Mother Tongue" />
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-pray"></i> Religion</label>
+                <input type="text" placeholder="Religion" />
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-users"></i> Caste</label>
+                <input type="text" placeholder="Caste (if applicable)" />
+              </div>
+            </div>
+
+            <h3 style="color: #0b2b4f; margin: 30px 0 16px">
+              <i class="fas fa-camera"></i> Profile Image
+            </h3>
+            <div class="profile-upload">
+              <div
+                class="profile-preview"
+                onclick="document.getElementById('profileUpload').click()"
+              >
+                <i class="fas fa-user-circle"></i>
+                <span style="font-size: 0.8rem; margin-top: 5px"
+                  >Upload Photo</span
+                >
+                <img id="profilePreview" style="display: none" />
+              </div>
+              <div>
+                <input
+                  type="file"
+                  id="profileUpload"
+                  accept="image/*"
+                  style="display: none"
+                  onchange="previewImage(event)"
+                />
+                <button
+                  type="button"
+                  class="upload-btn"
+                  onclick="document.getElementById('profileUpload').click()"
+                >
+                  <i class="fas fa-cloud-upload-alt"></i> Choose Photo
+                </button>
+                <p style="color: #6b8a9e; font-size: 0.8rem; margin-top: 8px">
+                  Max size: 2MB (JPG, PNG)
+                </p>
+              </div>
+            </div>
+
+            <h3 style="color: #0b2b4f; margin: 30px 0 16px">
+              <i class="fas fa-home"></i> Permanent Address
+            </h3>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label class="required">Address</label>
+                <textarea
+                  placeholder="Street, Area, Landmark"
+                  required
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label class="required">State</label>
+                <select required>
+                  <option>Select State</option>
+                  <option>Maharashtra</option>
+                  <option>Delhi</option>
+                  <option>Karnataka</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="required">Postal Code</label>
+                <input type="text" placeholder="PIN Code" required />
+              </div>
+            </div>
+
+            <h3 style="color: #0b2b4f; margin: 30px 0 16px">
+              <i class="fas fa-map-pin"></i> Temporary Address
+            </h3>
+            <div class="checkbox-group" style="margin-bottom: 16px">
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  id="sameAsPermanent"
+                  onchange="copyPermanentAddress()"
+                />
+                <span>Temporary Address Same As Permanent Address</span>
+              </label>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label>Address</label>
+                <textarea
+                  placeholder="Current Residence Address"
+                  id="tempAddress"
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label>State</label>
+                <select id="tempState">
+                  <option>Select State</option>
+                  <option>Maharashtra</option>
+                  <option>Delhi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Postal Code</label>
+                <input type="text" placeholder="PIN Code" id="tempPincode" />
+              </div>
+            </div>
+
+            <h3 style="color: #0b2b4f; margin: 30px 0 16px">
+              <i class="fas fa-male"></i> Father's Detail
+            </h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">Father Name</label
+                ><input type="text" required />
+              </div>
+              <div class="form-group">
+                <label>Eligibility</label><input type="text" />
+              </div>
+              <div class="form-group">
+                <label>Occupation</label><input type="text" />
+              </div>
+              <div class="form-group">
+                <label>Office</label><input type="text" />
+              </div>
+              <div class="form-group">
+                <label>Office Number</label><input type="tel" />
+              </div>
+              <div class="form-group">
+                <label>Residence Number</label><input type="tel" />
+              </div>
+              <div class="form-group">
+                <label>Mobile 1</label><input type="tel" />
+              </div>
+              <div class="form-group">
+                <label>Mobile 2</label><input type="tel" />
+              </div>
+              <div class="form-group">
+                <label>E-mail</label><input type="email" />
+              </div>
+            </div>
+
+            <h3 style="color: #0b2b4f; margin: 30px 0 16px">
+              <i class="fas fa-user-shield"></i> Guardian's Detail
+            </h3>
+            <div class="checkbox-group" style="margin-bottom: 16px">
+              <label class="checkbox-item"
+                ><input type="radio" name="guardian" checked /> Father is
+                Guardian</label
+              >
+              <label class="checkbox-item"
+                ><input type="radio" name="guardian" /> Mother is
+                Guardian</label
+              >
+              <label class="checkbox-item"
+                ><input type="radio" name="guardian" /> Self</label
+              >
+              <label class="checkbox-item"
+                ><input type="radio" name="guardian" /> Other's</label
+              >
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Name of Guardian</label><input type="text" />
+              </div>
+              <div class="form-group">
+                <label>Eligibility</label><input type="text" />
+              </div>
+              <div class="form-group">
+                <label>Occupation</label><input type="text" />
+              </div>
+              <div class="form-group">
+                <label>Office</label><input type="text" />
+              </div>
+              <div class="form-group">
+                <label>Office Number</label><input type="tel" />
+              </div>
+              <div class="form-group">
+                <label>Residence Number</label><input type="tel" />
+              </div>
+              <div class="form-group">
+                <label>Mobile 1</label><input type="tel" />
+              </div>
+              <div class="form-group">
+                <label>Mobile 2</label><input type="tel" />
+              </div>
+              <div class="form-group">
+                <label>E-mail</label><input type="email" />
+              </div>
+              <div class="form-group">
+                <label>Relation</label><input type="text" />
+              </div>
+              <div class="form-group full-width">
+                <label>Address</label>
+                <textarea placeholder="Guardian's Address"></textarea>
+              </div>
+            </div>
+
+            <div class="section-nav">
+              <div></div>
+              <button
+                type="button"
+                class="nav-btn next-btn"
+                onclick="nextTab(1)"
+              >
+                Next: Academic Info <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- SECTION 2: ACADEMIC INFO -->
+          <div class="section" id="section2">
+            <div class="section-header">
+              <i class="fas fa-graduation-cap"></i>
+              <h2>Academic Information</h2>
+            </div>
+
+            <div style="overflow-x: auto">
+              <table class="marks-table">
+                <thead>
+                  <tr>
+                    <th>Examination</th>
+                    <th>Year</th>
+                    <th>Board/University</th>
+                    <th>ROLL NO</th>
+                    <th>Subject</th>
+                    <th>Marks Obtained</th>
+                    <th>Marks Maximum</th>
+                    <th>Percentage</th>
+                    <th>Grade Point</th>
+                    <th>Grade Letter</th>
+                  </tr>
+                </thead>
+                <tbody id="marksTableBody">
+                  <tr>
+                    <td><input type="text" value="10th" /></td>
+                    <td><input type="text" placeholder="2020" /></td>
+                    <td><input type="text" placeholder="CBSE" /></td>
+                    <td><input type="text" /></td>
+                    <td><input type="text" value="All Subjects" /></td>
+                    <td><input type="text" placeholder="450" /></td>
+                    <td><input type="text" placeholder="500" /></td>
+                    <td><input type="text" placeholder="90%" /></td>
+                    <td><input type="text" placeholder="9.0" /></td>
+                    <td><input type="text" placeholder="A+" /></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" value="12th" /></td>
+                    <td><input type="text" placeholder="2022" /></td>
+                    <td><input type="text" placeholder="CBSE" /></td>
+                    <td><input type="text" /></td>
+                    <td><input type="text" value="PCM" /></td>
+                    <td><input type="text" placeholder="420" /></td>
+                    <td><input type="text" placeholder="500" /></td>
+                    <td><input type="text" placeholder="84%" /></td>
+                    <td><input type="text" placeholder="8.4" /></td>
+                    <td><input type="text" placeholder="A" /></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <button type="button" class="add-row-btn" onclick="addMarkRow()">
+              <i class="fas fa-plus"></i> Add Row
+            </button>
+
+            <div class="section-nav">
+              <button
+                type="button"
+                class="nav-btn prev-btn"
+                onclick="prevTab(0)"
+              >
+                <i class="fas fa-arrow-left"></i> Previous: General Info
+              </button>
+              <button
+                type="button"
+                class="nav-btn next-btn"
+                onclick="nextTab(2)"
+              >
+                Next: Attach Document <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- SECTION 3: ATTACH DOCUMENT -->
+          <div class="section" id="section3">
+            <div class="section-header">
+              <i class="fas fa-paperclip"></i>
+              <h2>Attach Documents</h2>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label
+                  ><i class="fas fa-camera"></i> Upload Student Color
+                  Photo:</label
+                >
+                <input type="file" accept="image/*" id="studentPhoto" />
+                <small>Upload Photo: No file chosen</small>
+              </div>
+              <div class="form-group">
+                <label
+                  ><i class="fas fa-file-image"></i> Upload Signature:</label
+                >
+                <input type="file" accept="image/*" id="studentSignature" />
+              </div>
+            </div>
+
+            <div class="section-nav">
+              <button
+                type="button"
+                class="nav-btn prev-btn"
+                onclick="prevTab(1)"
+              >
+                <i class="fas fa-arrow-left"></i> Previous: Academic Info
+              </button>
+              <button
+                type="button"
+                class="nav-btn next-btn"
+                onclick="nextTab(3)"
+              >
+                Next: Annexure Details <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- SECTION 4: DETAILS OF ANNEXURE with UPLOAD OPTIONS -->
+          <div class="section" id="section4">
+            <div class="section-header">
+              <i class="fas fa-file-alt"></i>
+              <h2>Details of Annexure & Photo Copy</h2>
+            </div>
+
+            <div class="document-checklist">
+              <!-- Educational Documents -->
+              <div class="doc-category">
+                <h4>
+                  <i class="fas fa-graduation-cap"></i> Educational Documents
+                </h4>
+                <div class="doc-items">
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_10th"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_10th">10th Marksheet & Certificate</label>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span class="doc-status status-pending" id="status_10th"
+                      >Pending</span
+                    >
+                  </div>
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_12th"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_12th">12th Marksheet & Certificate</label>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span class="doc-status status-pending" id="status_12th"
+                      >Pending</span
+                    >
+                  </div>
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_graduation"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_graduation">Graduation Marksheet</label>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span
+                      class="doc-status status-pending"
+                      id="status_graduation"
+                      >Pending</span
+                    >
+                  </div>
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_postgrad"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_postgrad">Post Graduation Marksheet</label>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span class="doc-status status-pending" id="status_postgrad"
+                      >Pending</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Identity Documents -->
+              <div class="doc-category">
+                <h4><i class="fas fa-id-card"></i> Identity Documents</h4>
+                <div class="doc-items">
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_aadhaar"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_aadhaar">AADHAAR Card Copy</label>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span class="doc-status status-pending" id="status_aadhaar"
+                      >Pending</span
+                    >
+                  </div>
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_voter"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_voter">Voter ID Copy</label>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span class="doc-status status-pending" id="status_voter"
+                      >Pending</span
+                    >
+                  </div>
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_pan"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_pan">PAN Card Copy</label>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span class="doc-status status-pending" id="status_pan"
+                      >Pending</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Admission Documents -->
+              <div class="doc-category">
+                <h4>
+                  <i class="fas fa-file-signature"></i> Admission Documents
+                </h4>
+                <div class="doc-items">
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_registration_form"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_registration_form"
+                      >University Registration Form & Offer Letter</label
+                    >
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span
+                      class="doc-status status-pending"
+                      id="status_registration_form"
+                      >Pending</span
+                    >
+                  </div>
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_fee_receipt"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_fee_receipt"
+                      >College Registration Fee Receipt</label
+                    >
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span
+                      class="doc-status status-pending"
+                      id="status_fee_receipt"
+                      >Pending</span
+                    >
+                  </div>
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_tc"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_tc">TC & CC in Original</label>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span class="doc-status status-pending" id="status_tc"
+                      >Pending</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Category & Other Documents -->
+              <div class="doc-category">
+                <h4><i class="fas fa-tags"></i> Category & Other Documents</h4>
+                <div class="doc-items">
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_caste"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_caste">Caste Certificate</label>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span class="doc-status status-pending" id="status_caste"
+                      >Pending</span
+                    >
+                  </div>
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_special"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_special"
+                      >Special-Category Certificate</label
+                    >
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span class="doc-status status-pending" id="status_special"
+                      >Pending</span
+                    >
+                  </div>
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_weightage"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_weightage"
+                      >Weightage claimed certificate</label
+                    >
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span
+                      class="doc-status status-pending"
+                      id="status_weightage"
+                      >Pending</span
+                    >
+                  </div>
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_gap"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_gap">Gap Declaration if any</label>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span class="doc-status status-pending" id="status_gap"
+                      >Pending</span
+                    >
+                  </div>
+                  <div class="doc-item">
+                    <input
+                      type="checkbox"
+                      id="doc_other"
+                      onchange="updateUploadStatus(this)"
+                    />
+                    <label for="doc_other">Other Documents</label>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.png"
+                      onchange="markUploaded(this)"
+                    />
+                    <span class="doc-status status-pending" id="status_other"
+                      >Pending</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upload Summary -->
+            <div class="upload-summary" id="uploadSummary">
+              <span
+                ><i class="fas fa-cloud-upload-alt"></i> Documents Upload
+                Status:</span
+              >
+              <span class="upload-count" id="uploadCount">0 / 0 Uploaded</span>
+            </div>
+
+            <h3 style="margin: 30px 0 16px; color: #0b2b4f">
+              <i class="fas fa-gavel"></i> Registration Rules
+            </h3>
+            <div class="rules-box">
+              <p>
+                <strong>1.</strong> All information provided must be accurate
+                and verifiable.
+              </p>
+              <p>
+                <strong>2.</strong> Original documents must be presented for
+                verification at the time of admission.
+              </p>
+              <p>
+                <strong>3.</strong> Any false information may result in
+                cancellation of registration.
+              </p>
+              <p><strong>4.</strong> Registration fee is non-refundable.</p>
+              <p>
+                <strong>5.</strong> The university reserves the right to verify
+                all submitted documents.
+              </p>
+              <p>
+                <strong>6.</strong> Students must adhere to the university code
+                of conduct.
+              </p>
+              <p>
+                <strong>7.</strong> Attendance requirements must be met as per
+                university norms.
+              </p>
+            </div>
+
+            <h3 style="margin: 30px 0 16px; color: #0b2b4f">
+              <i class="fas fa-handshake"></i> Registration Agreement
+            </h3>
+            <div class="agreement-check">
+              <input type="checkbox" id="agreement" required />
+              <label for="agreement" style="font-weight: 500"
+                >I hereby declare that all the information provided above is
+                true and correct to the best of my knowledge. I agree to abide
+                by all rules and regulations of the university.</label
+              >
+            </div>
+
+            <div class="section-nav">
+              <button
+                type="button"
+                class="nav-btn prev-btn"
+                onclick="prevTab(2)"
+              >
+                <i class="fas fa-arrow-left"></i> Previous: Attach Document
+              </button>
+              <button
+                type="submit"
+                class="nav-btn submit-btn"
+                onclick="submitRegistration()"
+              >
+                <i class="fas fa-check-circle"></i> Submit Registration
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      let currentTab = 0;
+      const sections = ["section1", "section2", "section3", "section4"];
+      let uploadedDocs = {};
+
+      function goToLoginPage() {
+        if (confirm("Go back to login page? Any unsaved data will be lost.")) {
+          window.location.href = "login.html";
+        }
+      }
+
+      function switchTab(tabIndex) {
+        sections.forEach((section, index) => {
+          document.getElementById(section).classList.remove("active");
+        });
+        document.getElementById(sections[tabIndex]).classList.add("active");
+        document.querySelectorAll(".tab-btn").forEach((btn, index) => {
+          btn.classList.toggle("active", index === tabIndex);
+        });
+        currentTab = tabIndex;
+      }
+
+      function nextTab(nextIndex) {
+        switchTab(nextIndex);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function prevTab(prevIndex) {
+        switchTab(prevIndex);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function previewImage(event) {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            const preview = document.getElementById("profilePreview");
+            const icon = document.querySelector(".profile-preview i");
+            const span = document.querySelector(".profile-preview span");
+            preview.src = e.target.result;
+            preview.style.display = "block";
+            if (icon) icon.style.display = "none";
+            if (span) span.style.display = "none";
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      function copyPermanentAddress() {
+        const checkbox = document.getElementById("sameAsPermanent");
+        const tempAddress = document.getElementById("tempAddress");
+        const tempState = document.getElementById("tempState");
+        const tempPincode = document.getElementById("tempPincode");
+
+        if (checkbox.checked) {
+          const permAddress =
+            document.querySelector("#section1 textarea").value;
+          const permState = document.querySelector(
+            "#section1 select:nth-of-type(2)",
+          ).value;
+          const permPincode = document.querySelector(
+            '#section1 input[placeholder="PIN Code"]',
+          ).value;
+
+          tempAddress.value = permAddress;
+          tempState.value = permState;
+          tempPincode.value = permPincode;
+
+          tempAddress.disabled = true;
+          tempState.disabled = true;
+          tempPincode.disabled = true;
+        } else {
+          tempAddress.disabled = false;
+          tempState.disabled = false;
+          tempPincode.disabled = false;
+        }
+      }
+
+      function addMarkRow() {
+        const tbody = document.getElementById("marksTableBody");
+        const newRow = document.createElement("tr");
+        newRow.innerHTML = `
+      <td><input type="text" placeholder="Exam"></td>
+      <td><input type="text" placeholder="Year"></td>
+      <td><input type="text" placeholder="Board"></td>
+      <td><input type="text" placeholder="Roll No"></td>
+      <td><input type="text" placeholder="Subject"></td>
+      <td><input type="text" placeholder="Obtained"></td>
+      <td><input type="text" placeholder="Maximum"></td>
+      <td><input type="text" placeholder="%"></td>
+      <td><input type="text" placeholder="GP"></td>
+      <td><input type="text" placeholder="Grade"></td>
+    `;
+        tbody.appendChild(newRow);
+      }
+
+      function markUploaded(fileInput) {
+        const docId = fileInput
+          .closest(".doc-item")
+          .querySelector('input[type="checkbox"]').id;
+        const statusSpan = document.getElementById(
+          `status_${docId.replace("doc_", "")}`,
+        );
+
+        if (fileInput.files.length > 0) {
+          uploadedDocs[docId] = fileInput.files[0].name;
+          if (statusSpan) {
+            statusSpan.textContent = "Uploaded";
+            statusSpan.className = "doc-status status-uploaded";
+          }
+          // Auto-check the checkbox when file is uploaded
+          document.getElementById(docId).checked = true;
+        } else {
+          delete uploadedDocs[docId];
+          if (statusSpan) {
+            statusSpan.textContent = "Pending";
+            statusSpan.className = "doc-status status-pending";
+          }
+        }
+        updateUploadSummary();
+      }
+
+      function updateUploadStatus(checkbox) {
+        const docId = checkbox.id;
+        const statusSpan = document.getElementById(
+          `status_${docId.replace("doc_", "")}`,
+        );
+        const fileInput = checkbox
+          .closest(".doc-item")
+          .querySelector('input[type="file"]');
+
+        if (!checkbox.checked) {
+          if (statusSpan && statusSpan.textContent === "Uploaded") {
+            if (
+              confirm(
+                "Unchecking this document will clear the uploaded file. Continue?",
+              )
+            ) {
+              fileInput.value = "";
+              delete uploadedDocs[docId];
+              statusSpan.textContent = "Pending";
+              statusSpan.className = "doc-status status-pending";
+            } else {
+              checkbox.checked = true;
+            }
+          }
+        }
+        updateUploadSummary();
+      }
+
+      function updateUploadSummary() {
+        const totalDocs = Object.keys(uploadedDocs).length;
+        const summarySpan = document.getElementById("uploadCount");
+        if (summarySpan) {
+          summarySpan.textContent = `${totalDocs} / 15 Uploaded`;
+        }
+      }
+
+      function saveDraft() {
+        const formData = {
+          savedAt: new Date().toISOString(),
+          uploadedDocs: uploadedDocs,
+        };
+        localStorage.setItem("registrationDraft", JSON.stringify(formData));
+        alert(
+          "📝 Registration draft saved successfully! You can resume later from your dashboard.",
+        );
+      }
+
+      function cancelRegistration() {
+        if (
+          confirm(
+            "Are you sure you want to cancel? All unsaved data will be lost.",
+          )
+        ) {
+          localStorage.removeItem("registrationDraft");
+          window.location.reload();
+        }
+      }
+
+      function submitRegistration() {
+        const agreement = document.getElementById("agreement");
+        if (!agreement.checked) {
+          alert("⚠️ Please agree to the registration terms and conditions.");
+          return;
+        }
+
+        const totalUploaded = Object.keys(uploadedDocs).length;
+        if (totalUploaded === 0) {
+          alert(
+            "⚠️ Please upload at least one document in the Annexure section.",
+          );
+          return;
+        }
+
+        if (
+          confirm(
+            `Submit registration form? You have uploaded ${totalUploaded} document(s). Please verify all details before submission.`,
+          )
+        ) {
+          alert(
+            "✅ Registration submitted successfully!\n\nYour application ID: REG" +
+              new Date().getFullYear() +
+              Math.floor(Math.random() * 10000) +
+              "\n\nYou will receive a confirmation email shortly.",
+          );
+          localStorage.removeItem("registrationDraft");
+          if (confirm("Registration successful! Go to login page?")) {
+            window.location.href = "login.html";
+          }
+        }
+      }
+
+      // Update file input labels
+      document.addEventListener("change", function (e) {
+        if (e.target.type === "file" && e.target.id !== "profileUpload") {
+          const fileName = e.target.files[0]?.name || "No file chosen";
+          const small = e.target.parentElement.querySelector("small");
+          if (small && e.target.id === "studentPhoto") {
+            small.textContent = "Selected: " + fileName;
+          }
+        }
+      });
+
+      // Load draft if exists
+      window.addEventListener("load", function () {
+        const draft = localStorage.getItem("registrationDraft");
+        if (draft) {
+          if (confirm("You have a saved draft. Load it?")) {
+            alert("Draft loaded! Please re-upload files if needed.");
+          }
+        }
+      });
+
+      console.log(
+        "📋 Student Registration Page Loaded with Document Upload Features",
+      );
+    </script>
+  </body>
+</html>

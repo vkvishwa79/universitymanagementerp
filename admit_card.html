@@ -1,0 +1,350 @@
+<!-- PHP content removed -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admit Card Management · University ERP</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; }
+    body { background: #f0f2f5; display: flex; flex-direction: column; min-height: 100vh; }
+    
+    .top-header { background: #0b2b4f; padding: 0.5rem 2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #ffb347; position: sticky; top: 0; z-index: 100; }
+    .logo-area { display: flex; align-items: center; gap: 10px; }
+    .logo-area i { font-size: 2rem; color: #ffd966; }
+    .logo-area h1 { color: white; font-size: 1.5rem; font-weight: 600; }
+    .search-area { display: flex; align-items: center; background: white; border-radius: 40px; padding: 5px 5px 5px 20px; min-width: 350px; }
+    .search-area i { color: #6b8a9e; }
+    .search-area input { border: none; outline: none; padding: 10px 15px; font-size: 0.9rem; width: 100%; }
+    .search-area button { background: #ffb347; border: none; padding: 8px 20px; border-radius: 40px; color: #0b2b4f; font-weight: 600; cursor: pointer; }
+    .admin-control { display: flex; align-items: center; gap: 20px; }
+    .admin-badge { display: flex; align-items: center; gap: 8px; background: #1e405e; padding: 8px 16px; border-radius: 40px; color: white; }
+    .admin-badge a { text-decoration: none; color: white; display: flex; align-items: center; gap: 8px; }
+    .logout-btn { background: #d32f2f; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 6px; text-decoration: none; }
+    
+    .main-layout { display: flex; flex: 1; }
+    .sidebar { width: 280px; background: #0b2b4f; box-shadow: 2px 0 10px rgba(0,0,0,0.05); padding: 1.5rem 0.5rem; overflow-y: auto; max-height: calc(100vh - 65px); position: sticky; top: 65px; }
+    .sidebar-section { margin-bottom: 15px; }
+    .sidebar-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: white; padding: 0 12px 8px; font-weight: 600; }
+    .sidebar-menu { list-style: none; }
+    .module-group { margin-bottom: 2px; }
+    .module-group summary { list-style: none; cursor: pointer; }
+    .module-group summary::-webkit-details-marker { display: none; }
+    .module-group summary .menu-link { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; color: #ffb347; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.15s; }
+    .module-group summary .menu-link i { width: 22px; font-size: 1.1rem; color: #ffb347; }
+    .module-group summary .menu-link .arrow { margin-left: auto; font-size: 0.7rem; transition: transform 0.2s; }
+    .module-group[open] summary .menu-link .arrow { transform: rotate(90deg); }
+    .module-submenu { margin-left: 34px; margin-top: 5px; margin-bottom: 8px; }
+    .module-submenu a { display: flex; align-items: center; gap: 10px; padding: 8px 12px; font-size: 0.8rem; color: #5a7a8e; text-decoration: none; border-radius: 10px; transition: all 0.15s; }
+    .module-submenu a i { font-size: 0.7rem; color: #ffb347; width: 14px; }
+    .module-submenu a:hover { background: #e8f0fe; color: #0b2b4f; }
+    .simple-menu-item a { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; color: #ffb347; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.15s; }
+    .simple-menu-item a i { width: 22px; font-size: 1.1rem; color: #ffb347; }
+    .simple-menu-item a:hover { background: #f0f5fa; color: #0b2b4f; }
+    .simple-menu-item a.active { background: #1e405e; color: white; }
+    
+    .content-area { flex: 1; padding: 1.5rem 2rem; background: #f0f2f5; overflow-y: auto; }
+    .welcome-banner { background: linear-gradient(135deg, #0e3452 0%, #1a486b 100%); border-radius: 24px; padding: 1.5rem 2rem; margin-bottom: 25px; color: white; display: flex; align-items: center; justify-content: space-between; }
+    .welcome-text h2 { font-size: 1.5rem; margin-bottom: 5px; }
+    .welcome-icon i { font-size: 3rem; color: #ffd966; }
+    
+    .card { background: white; border-radius: 24px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid #e8ecf0; margin-bottom: 25px; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 10px; }
+    .card-header h3 { color: #0b2b4f; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .card-header h3 i { color: #ffb347; }
+    
+    .alert { padding: 12px 18px; border-radius: 16px; margin-bottom: 20px; font-size: 0.9rem; }
+    .alert-success { background: #e8f5e9; color: #2e7d32; border-left: 4px solid #2e7d32; }
+    .alert-error { background: #ffebee; color: #c62828; border-left: 4px solid #c62828; }
+    
+    .form-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full-width { grid-column: span 4; }
+    .form-group label { font-weight: 600; color: #1a3d5c; font-size: 0.8rem; }
+    .form-group label i { color: #ffb347; margin-right: 5px; }
+    .form-group input, .form-group select, .form-group textarea { padding: 8px 12px; border: 1px solid #e0e9f0; border-radius: 10px; font-size: 0.85rem; background: white; }
+    
+    .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: flex-end; }
+    .filter-group { display: flex; flex-direction: column; gap: 4px; }
+    .filter-group label { font-size: 0.65rem; font-weight: 600; color: #6b8a9e; text-transform: uppercase; }
+    .filter-group input, .filter-group select { padding: 6px 10px; border: 1px solid #e0e9f0; border-radius: 8px; font-size: 0.8rem; min-width: 120px; }
+    
+    .btn { padding: 8px 20px; border-radius: 25px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: none; font-size: 0.85rem; text-decoration: none; }
+    .btn-primary { background: #0b2b4f; color: white; }
+    .btn-success { background: #2e7d32; color: white; }
+    .btn-danger { background: #d32f2f; color: white; }
+    .btn-warning { background: #ffb347; color: #0b2b4f; }
+    .btn-info { background: #1565c0; color: white; }
+    .btn-outline { background: transparent; border: 1px solid #dde9f2; color: #3d5a73; }
+    .btn-sm { padding: 5px 12px; font-size: 0.75rem; }
+    
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #f8fafc; padding: 12px 10px; text-align: left; font-weight: 600; color: #1a3d5c; font-size: 0.7rem; text-transform: uppercase; border-bottom: 2px solid #e0e9f0; }
+    td { padding: 12px 10px; border-bottom: 1px solid #eef2f6; color: #3d5a73; font-size: 0.8rem; }
+    tr:hover { background: #f8fafc; }
+    
+    .badge { padding: 3px 8px; border-radius: 20px; font-size: 0.65rem; font-weight: 600; display: inline-block; }
+    .badge-success { background: #e8f5e9; color: #2e7d32; }
+    .badge-warning { background: #fff3e0; color: #e65100; }
+    .badge-danger { background: #ffebee; color: #c62828; }
+    .badge-info { background: #e3f2fd; color: #1565c0; }
+    
+    .action-icons { display: flex; gap: 5px; }
+    .action-icon { width: 28px; height: 28px; border-radius: 6px; border: none; background: #f0f5fa; color: #3d5a73; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .action-icon:hover { background: #0b2b4f; color: white; }
+    
+    .empty-state { text-align: center; padding: 40px 20px; color: #6b8a9e; }
+    .empty-state i { font-size: 3rem; margin-bottom: 10px; opacity: 0.4; }
+    
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+    .modal-content { background: white; border-radius: 20px; padding: 1.5rem; max-width: 800px; width: 90%; max-height: 85vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .close-modal { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: #6b8a9e; }
+    
+    /* Admit Card Print Styles */
+    .admit-card-container { display: none; }
+    @media print {
+        body * { visibility: hidden; }
+        .admit-card-container, .admit-card-container * { visibility: visible; }
+        .admit-card-container { position: absolute; top: 0; left: 0; width: 100%; display: block; }
+        .admit-card { margin: 0; page-break-after: avoid; break-inside: avoid; }
+        .no-print { display: none; }
+        .print-btn { display: none; }
+    }
+    
+    .admit-card { max-width: 800px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden; }
+    .admit-card-header { background: #0b2b4f; color: white; padding: 20px; text-align: center; }
+    .admit-card-header h2 { margin: 0; font-size: 24px; }
+    .admit-card-header p { margin: 5px 0 0; opacity: 0.8; }
+    .admit-card-body { padding: 20px; }
+    .admit-card-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; }
+    .info-row { display: flex; border-bottom: 1px solid #e0e9f0; padding: 8px 0; }
+    .info-label { font-weight: 600; width: 140px; color: #0b2b4f; }
+    .info-value { flex: 1; color: #3d5a73; }
+    .exam-schedule { background: #f8fafc; padding: 15px; border-radius: 12px; margin-top: 15px; }
+    .signature-section { display: flex; justify-content: space-between; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e9f0; }
+    .photo-section { text-align: center; border: 1px solid #e0e9f0; padding: 10px; border-radius: 8px; }
+    .photo-placeholder { width: 100px; height: 100px; background: #f0f2f5; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
+    @media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } .filter-group input, .filter-group select { min-width: 100px; } }
+  </style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="logo-area"><i class="fas fa-university"></i><h1>University ERP <span>Admit Card</span></h1></div>
+  <div class="search-area"><i class="fas fa-search"></i><input type="text" placeholder="Search Students..."><button>Search</button></div>
+  <div class="admin-control"><div class="admin-badge"><a href="admincontrol.html"><i class="fas fa-user-shield"></i><span>Admin Control</span></a></div><a href="index.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></div>
+</header>
+
+<div class="main-layout">
+  <aside class="sidebar">
+    <div class="sidebar-section"><ul class="sidebar-menu"><li class="simple-menu-item"><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li></ul></div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">📋 All Modules (18)</div>
+      <ul class="sidebar-menu">
+        <li class="module-group"><details><summary><span class="menu-link"><i class="fas fa-globe"></i><span>Add Course</span><i class="fas fa-chevron-right arrow"></i></span></summary></details></li>
+        <li class="module-group"><details><summary><span class="menu-link"><i class="fas fa-desktop"></i><span>Front Desk</span><i class="fas fa-chevron-right arrow"></i></span></summary></details></li>
+        <li class="module-group"><details><summary><span class="menu-link"><i class="fas fa-users"></i><span>Student & Staff</span><i class="fas fa-chevron-right arrow"></i></span></summary></details></li>
+        <li class="module-group"><details><summary><span class="menu-link"><i class="fas fa-calculator"></i><span>Account</span><i class="fas fa-chevron-right arrow"></i></span></summary></details></li>
+        <li class="module-group"><details><summary><span class="menu-link"><i class="fas fa-book"></i><span>Library</span><i class="fas fa-chevron-right arrow"></i></span></summary></details></li>
+        <li class="module-group"><details open><summary><span class="menu-link" style="background:#1e405e; color:white;"><i class="fas fa-file-alt"></i><span>Exam</span><i class="fas fa-chevron-right arrow"></i></span></summary>
+          <div class="module-submenu"><a href="exam_schedule.html"><i class="fas fa-calendar-alt"></i> Schedule</a><a href="exam_mark_ledger.html"><i class="fas fa-pencil-alt"></i> Marks Entry</a><a href="exam_results.html"><i class="fas fa-trophy"></i> Results</a><a href="offline_upload_results.html"><i class="fas fa-file-excel"></i> Offline Result</a><a href="admit_card.html" style="background:#e8f0fe; color:#0b2b4f; font-weight:500;"><i class="fas fa-ticket-alt"></i> Admit Card</a><a href="#exam-routine"><i class="fas fa-clock"></i> Routine</a></div>
+        </details></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="content-area">
+    <div class="welcome-banner"><div class="welcome-text"><h2>Admit Card Management 🎫</h2><p>Filter students, generate admit cards, and print exam hall tickets.</p></div><div class="welcome-icon"><i class="fas fa-id-card"></i></div></div>
+
+    <!-- PHP content removed --><div class="alert alert-success">✅  $success </div><!-- PHP content removed -->
+    <!-- PHP content removed --><div class="alert alert-error">⚠️  $error </div><!-- PHP content removed -->
+    <!-- PHP content removed --><div class="alert alert-success">✅ Print count updated!</div><!-- PHP content removed -->
+
+    <!-- Filter Students Section -->
+    <div class="card">
+      <div class="card-header"><h3><i class="fas fa-filter"></i> Filter Students & Print</h3><button onclick="window.print()" class="btn btn-primary btn-sm"><i class="fas fa-print"></i> Print List</button></div>
+      <form method="GET" class="filter-bar">
+        <div class="filter-group"><label>Reg.No.</label><input type="text" name="reg_number" placeholder="Reg Number" value=" htmlspecialchars($filter_reg_no) "></div>
+        <div class="filter-group"><label>Reg. Date From</label><input type="date" name="reg_date_from" value=" $filter_reg_date_from "></div>
+        <div class="filter-group"><label>Reg. Date To</label><input type="date" name="reg_date_to" value=" $filter_reg_date_to "></div>
+        <div class="filter-group"><label>Status</label><select name="status"><option value="">All Status</option><option  $filter_status=='Active'?'selected':'' >Active</option><option  $filter_status=='Inactive'?'selected':'' >Inactive</option></select></div>
+        <div class="filter-group"><label>Academic Status</label><select name="academic_status"><option value="">All</option><option  $filter_academic_status=='Enrolled'?'selected':'' >Enrolled</option><option  $filter_academic_status=='Graduated'?'selected':'' >Graduated</option><option  $filter_academic_status=='Dropped'?'selected':'' >Dropped</option></select></div>
+        <div class="filter-group"><label>Program/Class</label><select name="program_class"><option value="">All</option><!-- PHP content removed --><option  $filter_program==$p?'selected':'' > $p </option><!-- PHP content removed --></select></div>
+        <div class="filter-group"><label>Semester/Section</label><select name="semester_section"><option value="">All</option><!-- PHP content removed --><option  $filter_semester==$s?'selected':'' > $s </option><!-- PHP content removed --></select></div>
+        <div class="filter-group"><label>Batch</label><select name="batch"><option value="">All</option><!-- PHP content removed --><option  $filter_batch==$b?'selected':'' > $b </option><!-- PHP content removed --></select></div>
+        <div class="filter-group"><label>Name of Student</label><input type="text" name="student_name" placeholder="Student Name" value=" htmlspecialchars($filter_name) "></div>
+        <div class="filter-group"><label>Gender</label><select name="gender"><option value="">All</option><option  $filter_gender=='Male'?'selected':'' >Male</option><option  $filter_gender=='Female'?'selected':'' >Female</option></select></div>
+        <div class="filter-group"><label>Blood Group</label><select name="blood_group"><option value="">All</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+        <div class="filter-actions"><button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search"></i> Search</button><a href="admit_card.html" class="btn btn-outline btn-sm"><i class="fas fa-redo"></i> Reset</a></div>
+      </form>
+
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>S.N.</th><th>Reg.No.</th><th>Reg.Date</th><th>Name</th><th>Program/Class</th><th>Sem/Sec</th><th>Batch</th><th>Status</th><th>Gender</th><th>Blood Group</th><th>Action</th></tr></thead>
+          <tbody>
+            <!-- PHP content removed -->
+              <!-- PHP content removed -->
+              <tr>
+                <td> $i+1 </td>
+                <td> htmlspecialchars($s['reg_number']) </td>
+                <td> $s['reg_date'] </td>
+                <td><strong> htmlspecialchars($s['student_name']) </strong></td>
+                <td> htmlspecialchars($s['program_class']) </td>
+                <td> htmlspecialchars($s['semester_section']) </td>
+                <td> htmlspecialchars($s['batch']) </td>
+                <td><span class="badge  $s['status']=='Active'?'badge-success':'badge-danger' "> $s['status'] </span></td>
+                <td> htmlspecialchars($s['gender']) </td>
+                <td> htmlspecialchars($s['blood_group']) </td>
+                <td><div class="action-icons"><button onclick="showAdmitCardModal( $s['id'] , ' htmlspecialchars($s['student_name']) ', ' htmlspecialchars($s['reg_number']) ')" class="action-icon" style="background:#e3f2fd;" title="Generate Admit Card"><i class="fas fa-id-card"></i></button><a href="?delete_student= $s['id'] " class="action-icon" style="background:#ffebee; color:#c62828;" onclick="return confirm('Delete student?')"><i class="fas fa-trash"></i></a></div></td>
+              </tr>
+              <!-- PHP content removed -->
+            <!-- PHP content removed -->
+              <tr><td colspan="11" class="empty-state"><i class="fas fa-users"></i><p>No students found. Please add students or adjust filters.</p></td></tr>
+            <!-- PHP content removed -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Exam Filter & List -->
+    <div class="card">
+      <div class="card-header"><h3><i class="fas fa-list"></i> Target Exam List</h3><button onclick="document.getElementById('addExamModal').style.display='flex'" class="btn btn-success btn-sm"><i class="fas fa-plus"></i> Add Exam</button></div>
+      <form method="GET" class="filter-bar">
+        <div class="filter-group"><label>Year</label><select name="exam_year"><option value="">Select Year</option><option>2024</option><option>2025</option><option>2026</option></select></div>
+        <div class="filter-group"><label>Month</label><select name="exam_month"><option value="">Select Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+        <div class="filter-group"><label>Exam</label><input type="text" name="exam_title" placeholder="Exam Title" value=" htmlspecialchars($filter_exam_title) "></div>
+        <div class="filter-group"><label>Program/Class</label><select name="exam_program_class"><option value="">All</option><!-- PHP content removed --><option  $filter_exam_program==$p?'selected':'' > $p </option><!-- PHP content removed --></select></div>
+        <div class="filter-group"><label>Semester/Section</label><select name="exam_semester_section"><option value="">All</option><!-- PHP content removed --><option  $filter_exam_semester==$s?'selected':'' > $s </option><!-- PHP content removed --></select></div>
+        <div class="filter-actions"><button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search"></i> Filter</button><a href="admit_card.html" class="btn btn-outline btn-sm"><i class="fas fa-redo"></i> Reset</a></div>
+      </form>
+
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>S.N.</th><th>Year</th><th>Month</th><th>Exam</th><th>Program/Class</th><th>Semester/Section</th><th>Exam Date</th><th>Time</th><th>Venue</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <!-- PHP content removed -->
+              <!-- PHP content removed -->
+              <tr>
+                <td> $i+1 </td>
+                <td> htmlspecialchars($e['year']) </td>
+                <td> htmlspecialchars($e['month']) </td>
+                <td><strong> htmlspecialchars($e['exam_title']) </strong></td>
+                <td> htmlspecialchars($e['program_class']) </td>
+                <td> htmlspecialchars($e['semester_section']) </td>
+                <td> $e['exam_date'] </td>
+                <td> date('h:i A', strtotime($e['start_time']))  -  date('h:i A', strtotime($e['end_time'])) </td>
+                <td> htmlspecialchars($e['venue']) </td>
+                <td><span class="badge badge-info"> $e['status'] </span></td>
+                <td><div class="action-icons"><a href="?delete_exam= $e['id'] " class="action-icon" style="background:#ffebee; color:#c62828;" onclick="return confirm('Delete exam?')"><i class="fas fa-trash"></i></a></div></td>
+              </tr>
+              <!-- PHP content removed -->
+            <!-- PHP content removed -->
+              <tr><td colspan="11" class="empty-state"><i class="fas fa-calendar-alt"></i><p>No exams found. Please add exam or adjust filters.</p></td></tr>
+            <!-- PHP content removed -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Generated Admit Cards List -->
+    <div class="card">
+      <div class="card-header"><h3><i class="fas fa-id-card"></i> Generated Admit Cards</h3><span> count($admitCards)  admit card(s) generated</span></div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>S.N.</th><th>Admit Card No.</th><th>Student Name</th><th>Reg.No.</th><th>Exam</th><th>Issue Date</th><th>Print Count</th><th>Action</th></tr></thead>
+          <tbody>
+            <!-- PHP content removed -->
+              <!-- PHP content removed -->
+              <tr>
+                <td> $i+1 </td>
+                <td><strong> htmlspecialchars($ac['admit_card_number']) </strong></td>
+                <td> htmlspecialchars($ac['student_name']) </td>
+                <td> htmlspecialchars($ac['reg_number']) </td>
+                <td> htmlspecialchars($ac['exam_title']) </td>
+                <td> $ac['issue_date'] </td>
+                <td><span class="badge badge-info"> $ac['print_count']  times</span></td>
+                <td><div class="action-icons">
+                  <button onclick="printAdmitCard( $ac['id'] )" class="action-icon" style="background:#e8f5e9; color:#2e7d32;" title="Print Admit Card"><i class="fas fa-print"></i></button>
+                  <a href="?delete_admit= $ac['id'] " class="action-icon" style="background:#ffebee; color:#c62828;" onclick="return confirm('Delete admit card?')"><i class="fas fa-trash"></i></a>
+                </div></td>
+              </tr>
+              <!-- PHP content removed -->
+            <!-- PHP content removed -->
+              <tr><td colspan="7" class="empty-state"><i class="fas fa-id-card"></i><p>No admit cards generated yet.</p></td></tr>
+            <!-- PHP content removed -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Add Exam Modal -->
+<div id="addExamModal" class="modal">
+  <div class="modal-content"><div class="modal-header"><h3><i class="fas fa-plus-circle"></i> Add New Exam</h3><button class="close-modal" onclick="document.getElementById('addExamModal').style.display='none'">&times;</button></div>
+    <form method="POST"><div class="form-grid">
+      <div class="form-group"><label>Year *</label><select name="year" required><option>2024</option><option>2025</option><option>2026</option></select></div>
+      <div class="form-group"><label>Month *</label><select name="month" required><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+      <div class="form-group"><label>Exam Title *</label><input type="text" name="exam_title" required></div>
+      <div class="form-group"><label>Program/Class *</label><select name="program_class" required><option>B.Tech CSE</option><option>BCA</option><option>MCA</option><option>MBA</option><option>BBA</option></select></div>
+      <div class="form-group"><label>Semester/Section *</label><input type="text" name="semester_section" required></div>
+      <div class="form-group"><label>Exam Date</label><input type="date" name="exam_date"></div>
+      <div class="form-group"><label>Start Time</label><input type="time" name="start_time"></div>
+      <div class="form-group"><label>End Time</label><input type="time" name="end_time"></div>
+      <div class="form-group"><label>Venue</label><input type="text" name="venue" placeholder="Exam Hall"></div>
+      <div class="form-group full-width"><label>Instructions</label><textarea name="instructions" rows="3" placeholder="Exam instructions..."></textarea></div>
+    </div><div style="margin-top:15px; display:flex; gap:10px; justify-content:flex-end;"><button type="button" class="btn btn-outline" onclick="document.getElementById('addExamModal').style.display='none'">Cancel</button><button type="submit" name="add_exam" class="btn btn-success">Save Exam</button></div></form>
+  </div>
+</div>
+
+<!-- Generate Admit Card Modal -->
+<div id="admitCardModal" class="modal">
+  <div class="modal-content"><div class="modal-header"><h3><i class="fas fa-id-card"></i> Generate Admit Card</h3><button class="close-modal" onclick="document.getElementById('admitCardModal').style.display='none'">&times;</button></div>
+    <form method="POST">
+      <input type="hidden" name="student_id" id="admit_student_id">
+      <div class="form-grid">
+        <div class="form-group full-width"><label>Student</label><input type="text" id="student_name_display" disabled style="background:#f8fafc;"></div>
+        <div class="form-group full-width"><label>Select Exam *</label><select name="exam_id" id="exam_select" required><option value="">Select Exam</option><!-- PHP content removed --><option value=" $e['id'] "> htmlspecialchars($e['exam_title'])  ( $e['program_class']  -  $e['semester_section'] )</option><!-- PHP content removed --></select></div>
+      </div>
+      <div style="margin-top:15px; display:flex; gap:10px; justify-content:flex-end;"><button type="button" class="btn btn-outline" onclick="document.getElementById('admitCardModal').style.display='none'">Cancel</button><button type="submit" name="generate_admit_card" class="btn btn-primary"><i class="fas fa-download"></i> Generate Admit Card</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Admit Card Print Container -->
+<div id="admitCardPrintContainer" class="admit-card-container"></div>
+
+<script>
+function showAdmitCardModal(studentId, studentName, regNumber) {
+    document.getElementById('admit_student_id').value = studentId;
+    document.getElementById('student_name_display').value = studentName + ' (' + regNumber + ')';
+    document.getElementById('admitCardModal').style.display = 'flex';
+}
+
+function printAdmitCard(admitId) {
+    // Fetch admit card data via AJAX
+    fetch(`get_admit_card.html?id=${admitId}`)
+        .then(response => response.text())
+        .then(html => {
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(html);
+            printWindow.document.close();
+            printWindow.print();
+            
+            // Update print count
+            fetch(`update_print_count.html?id=${admitId}`, { method: 'POST' });
+        })
+        .catch(error => console.error('Error:', error));
+}
+
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+    }
+}
+</script>
+</body>
+</html>

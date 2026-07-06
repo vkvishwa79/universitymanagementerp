@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Result Lookup · Search</title>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ecf3fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* ---------- SEARCH CARD (initial view) ---------- */
+    .search-card {
+      background: white;
+      max-width: 520px;
+      width: 100%;
+      padding: 2.5rem 2.2rem;
+      border-radius: 32px;
+      box-shadow: 0 25px 35px -10px rgba(0, 25, 50, 0.15);
+      border: 1px solid rgba(255,255,255,0.5);
+      transition: all 0.2s;
+    }
+
+    .search-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .search-header i {
+      font-size: 2.8rem;
+      color: #0a2e5c;
+      background: #eaf1fb;
+      padding: 16px;
+      border-radius: 24px;
+      margin-bottom: 10px;
+    }
+
+    .search-header h2 {
+      font-weight: 700;
+      color: #0b2b4a;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+
+    .search-header p {
+      color: #5f7182;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .input-group {
+      margin-bottom: 1.6rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #1e3b58;
+      margin-bottom: 6px;
+    }
+
+    .input-icon {
+      position: relative;
+    }
+
+    .input-icon i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6b8aab;
+      font-size: 1.1rem;
+    }
+
+    .input-icon input, .input-icon select {
+      width: 100%;
+      padding: 14px 18px 14px 48px;
+      font-size: 1rem;
+      background: #f9fcff;
+      border: 1.5px solid #d4e0ec;
+      border-radius: 20px;
+      outline: none;
+      transition: 0.2s;
+      font-family: 'Inter', sans-serif;
+      color: #0b2b4a;
+      font-weight: 450;
+    }
+
+    .input-icon select {
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .input-icon input:focus, .input-icon select:focus {
+      border-color: #1a5f9e;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(26, 95, 158, 0.06);
+    }
+
+    .search-btn {
+      background: #0a2e5c;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 12px 20px -8px #0a2e5c99;
+      margin: 0.8rem 0 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .search-btn:hover {
+      background: #0f3f6f;
+      transform: scale(1.01);
+    }
+
+    .demo-hint {
+      font-size: 0.8rem;
+      color: #6a89a3;
+      text-align: center;
+      border-top: 1px dashed #bdd0e3;
+      padding-top: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .error-msg {
+      color: #c23b2b;
+      font-size: 0.85rem;
+      margin-top: -8px;
+      margin-bottom: 10px;
+      min-height: 20px;
+    }
+
+    /* ---------- RESULT CONTAINER (hidden by default) ---------- */
+    .result-container {
+      max-width: 1200px;
+      width: 100%;
+      display: none;  /* hidden until search */
+    }
+
+    /* result page styles (identical to previous, slightly adapted) */
+    .header-card {
+      background: linear-gradient(135deg, #0b2f4e 0%, #123b5e 100%);
+      border-radius: 28px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2rem;
+      color: white;
+      box-shadow: 0 20px 30px -8px rgba(7, 30, 50, 0.2);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .institution h3 {
+      font-weight: 500;
+      font-size: 1rem;
+      opacity: 0.8;
+      letter-spacing: 0.5px;
+    }
+
+    .institution h1 {
+      font-weight: 700;
+      font-size: 2.2rem;
+      margin-top: 5px;
+    }
+
+    .exam-badge {
+      background: rgba(255,255,255,0.12);
+      padding: 10px 22px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .student-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem 2rem;
+      margin-top: 1.2rem;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-icon {
+      background: #1f4b6e;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .detail-text .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      opacity: 0.7;
+      letter-spacing: 0.4px;
+    }
+
+    .detail-text .value {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.5rem 1.8rem;
+      flex: 1 1 180px;
+      box-shadow: 0 10px 18px -6px rgba(0, 20, 40, 0.06);
+      border: 1px solid #eaf0f8;
+    }
+
+    .stat-card.highlight {
+      background: #0a2e4e;
+      color: white;
+      border: none;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .marks-section {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem;
+      box-shadow: 0 15px 28px -8px rgba(0, 25, 50, 0.08);
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.8rem;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      border-radius: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+    }
+
+    th {
+      text-align: left;
+      padding: 1rem 0.8rem;
+      background: #f2f8ff;
+      font-weight: 600;
+      color: #1d3a5c;
+      border-bottom: 2px solid #cbdbe9;
+    }
+
+    td {
+      padding: 1rem 0.8rem;
+      border-bottom: 1px solid #e4ecf3;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .grade-A { background: #d4edda; color: #0e6b2e; }
+
+    .extra-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.8rem;
+    }
+
+    .remarks-card, .rank-box {
+      background: white;
+      border-radius: 24px;
+      padding: 1.8rem;
+      border: 1px solid #e2ecf5;
+    }
+
+    .result-footer {
+      margin-top: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .print-btn {
+      background: white;
+      border: 1px solid #cbdae6;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .back-search-btn {
+      background: #eaf1fb;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-weight: 500;
+      color: #0a2e5c;
+      cursor: pointer;
+      margin-right: 15px;
+    }
+
+    @media (max-width: 700px) {
+      .extra-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SEARCH SECTION (visible by default) -->
+<div id="searchSection" class="search-card">
+  <div class="search-header">
+    <i class="fas fa-magnifying-glass"></i>
+    <h2>Find your result</h2>
+    <p>Enter your details to view the exam scorecard</p>
+  </div>
+
+  <form id="lookupForm" onsubmit="handleLookup(event)">
+    <div class="input-group">
+      <label><i class="far fa-user"></i> Full Name</label>
+      <div class="input-icon">
+        <i class="fas fa-user-graduate"></i>
+        <input type="text" id="studentName" placeholder="e.g. Riya Mehta" value="Riya Mehta" required>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label><i class="far fa-id-card"></i> Roll Number</label>
+      <div class="input-icon">
+        <i class="fas fa-hashtag"></i>
+        <input type="text" id="rollNumber" placeholder="2026-CS-1142" value="2026-CS-1142" required>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label><i class="far fa-bookmark"></i> Course / Stream</label>
+      <div class="input-icon">
+        <i class="fas fa-graduation-cap"></i>
+        <select id="courseSelect" required>
+          <option value="" disabled>-- Select course --</option>
+          <option value="Science" selected>Science (PCM/PCB)</option>
+          <option value="Commerce">Commerce</option>
+          <option value="Arts">Humanities / Arts</option>
+          <option value="Computer Science">Computer Science</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="searchError" class="error-msg"></div>
+
+    <button type="submit" class="search-btn">
+      <i class="fas fa-arrow-right"></i> View Result
+    </button>
+  </form>
+
+  <div class="demo-hint">
+    <i class="far fa-lightbulb"></i> Demo: use "Riya Mehta" / "2026-CS-1142" / Science — or try other combinations.
+  </div>
+</div>
+
+<!-- RESULT SECTION (hidden until search matches) -->
+<div id="resultSection" class="result-container">
+  <!-- back button -->
+  <div style="margin-bottom: 1rem;">
+    <button class="back-search-btn" onclick="showSearchAgain()"><i class="fas fa-arrow-left"></i> New Search</button>
+  </div>
+
+  <!-- HEADER CARD (student details will be updated by JS) -->
+  <div class="header-card">
+    <div class="header-top">
+      <div class="institution">
+        <h3><i class="fas fa-university"></i> SPRINGFIELD ACADEMY · SENIOR SECONDARY</h3>
+        <h1>EXAMINATION RESULT</h1>
+      </div>
+      <div class="exam-badge">
+        <i class="fas fa-calendar-alt"></i> Final Term · 2026
+      </div>
+    </div>
+    
+    <div class="student-detail-grid" id="studentDetailGrid">
+      <!-- dynamically filled -->
+    </div>
+    <div style="margin-top: 1.5rem; display: flex; gap: 2rem; flex-wrap: wrap; font-size: 0.9rem; opacity: 0.9;">
+      <span><i class="fas fa-chalkboard-teacher"></i> Class Teacher: Mr. A. Sharma</span>
+      <span><i class="fas fa-calendar-week"></i> Exam held: March 10 – March 24, 2026</span>
+      <span><i class="fas fa-flag-checkered"></i> Result declared: April 19, 2026</span>
+    </div>
+  </div>
+
+  <!-- STATS (some may be dynamic) -->
+  <div class="summary-row">
+    <div class="stat-card"><div class="stat-label">TOTAL MARKS</div><div class="stat-value" id="totalMarks">438</div><div class="stat-sub">out of 500</div></div>
+    <div class="stat-card highlight"><div class="stat-label">PERCENTAGE</div><div class="stat-value" id="percentage">87.6%</div><div class="stat-sub">+4.2% vs prev</div></div>
+    <div class="stat-card"><div class="stat-label">OVERALL GRADE</div><div class="stat-value" id="overallGrade">A</div><div class="stat-sub">Excellent</div></div>
+    <div class="stat-card"><div class="stat-label">RESULT</div><div class="stat-value" style="color:#0e7330;">PASS</div><div class="stat-sub">with Distinction</div></div>
+  </div>
+
+  <!-- MARKS TABLE (can be partially dynamic) -->
+  <div class="marks-section">
+    <div class="section-title"><i class="fas fa-book-open"></i><h2>Subject-wise Performance</h2></div>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Subject (Code)</th><th>Max</th><th>Theory</th><th>Pract.</th><th>Total</th><th>Grade</th><th>Status</th></tr></thead>
+        <tbody id="marksTableBody">
+          <!-- filled via js -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- EXTRA -->
+  <div class="extra-grid">
+    <div class="remarks-card">
+      <h3><i class="fas fa-pen-fade"></i> Teacher's Remarks</h3>
+      <div class="remarks-content" id="remarksText">Riya demonstrates strong analytical skills.</div>
+      <ul class="info-list" style="margin-top:1.2rem; list-style:none;">
+        <li><i class="fas fa-calendar-check"></i> Attendance: 94%</li>
+        <li><i class="fas fa-trophy"></i> Co-Scholastic: A+</li>
+      </ul>
+    </div>
+    <div class="rank-box">
+      <h3><i class="fas fa-ranking-star"></i> Class Rank</h3>
+      <div class="rank-big" id="classRank">4 <span style="font-size:1.2rem;">/ 48</span></div>
+      <p>School percentile: 92nd</p>
+    </div>
+  </div>
+
+  <div class="result-footer">
+    <div><i class="fas fa-check-double"></i> Verified by Controller of Examinations</div>
+    <button class="print-btn" onclick="window.print()"><i class="fas fa-download"></i> Print</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- DOM elements ----------
+    const searchSection = document.getElementById('searchSection');
+    const resultSection = document.getElementById('resultSection');
+    const searchError = document.getElementById('searchError');
+    
+    const nameInput = document.getElementById('studentName');
+    const rollInput = document.getElementById('rollNumber');
+    const courseSelect = document.getElementById('courseSelect');
+
+    // result fields
+    const studentDetailGrid = document.getElementById('studentDetailGrid');
+    const totalMarksSpan = document.getElementById('totalMarks');
+    const percentageSpan = document.getElementById('percentage');
+    const overallGradeSpan = document.getElementById('overallGrade');
+    const marksTableBody = document.getElementById('marksTableBody');
+    const remarksText = document.getElementById('remarksText');
+    const classRankSpan = document.getElementById('classRank');
+
+    // Prefill demo values (already set in HTML attributes)
+    
+    // ---------- Mock database of students ----------
+    const studentDB = [
+      { 
+        name: 'Riya Mehta', roll: '2026-CS-1142', course: 'Science',
+        dob: '14 Oct 2008', regNo: 'SAC/24/11908', gender: 'Female',
+        classSec: 'XII · Science (A)',
+        total: 438, percentage: 87.6, grade: 'A', rank: '4 / 48',
+        remarks: 'Riya demonstrates strong analytical skills, particularly in Computer Science and Chemistry. Consistent performance.',
+        subjects: [
+          { name:'English Core', code:'ENG-301', max:100, theory:72, pract:18, total:90, grade:'A1', status:'Pass' },
+          { name:'Mathematics', code:'MATH-041', max:100, theory:68, pract:17, total:85, grade:'A2', status:'Pass' },
+          { name:'Physics', code:'PHY-042', max:100, theory:64, pract:20, total:84, grade:'A2', status:'Pass' },
+          { name:'Chemistry', code:'CHE-043', max:100, theory:70, pract:19, total:89, grade:'A1', status:'Pass' },
+          { name:'Computer Science', code:'CS-083', max:100, theory:65, pract:25, total:90, grade:'A1', status:'Pass' }
+        ]
+      },
+      { 
+        name: 'Arjun Singh', roll: '2026-COM-208', course: 'Commerce',
+        dob: '22 Jan 2009', regNo: 'SAC/24/12102', gender: 'Male',
+        classSec: 'XII · Commerce (B)',
+        total: 412, percentage: 82.4, grade: 'A', rank: '8 / 52',
+        remarks: 'Arjun has shown good improvement in Accountancy. Needs more focus in Economics.',
+        subjects: [
+          { name:'Accountancy', code:'ACC-055', max:100, theory:70, pract:15, total:85, grade:'A2', status:'Pass' },
+          { name:'Business Studies', code:'BST-054', max:100, theory:68, pract:0, total:68, grade:'B1', status:'Pass' },
+          { name:'Economics', code:'ECO-030', max:100, theory:58, pract:18, total:76, grade:'B1', status:'Pass' },
+          { name:'English', code:'ENG-301', max:100, theory:70, pract:18, total:88, grade:'A1', status:'Pass' },
+          { name:'Maths', code:'MATH-041', max:100, theory:60, pract:15, total:75, grade:'B1', status:'Pass' }
+        ]
+      },
+      { 
+        name: 'Sneha Kapoor', roll: '2026-ART-045', course: 'Arts',
+        dob: '05 Apr 2008', regNo: 'SAC/24/11337', gender: 'Female',
+        classSec: 'XII · Humanities (A)',
+        total: 445, percentage: 89.0, grade: 'A', rank: '2 / 38',
+        remarks: 'Exceptional performance in Political Science and History.',
+        subjects: [
+          { name:'History', code:'HIS-027', max:100, theory:78, pract:12, total:90, grade:'A1', status:'Pass' },
+          { name:'Political Science', code:'POL-028', max:100, theory:82, pract:10, total:92, grade:'A1', status:'Pass' },
+          { name:'English', code:'ENG-301', max:100, theory:75, pract:18, total:93, grade:'A1', status:'Pass' },
+          { name:'Psychology', code:'PSY-037', max:100, theory:68, pract:20, total:88, grade:'A1', status:'Pass' },
+          { name:'Economics', code:'ECO-030', max:100, theory:62, pract:20, total:82, grade:'A2', status:'Pass' }
+        ]
+      }
+    ];
+
+    // Additional fallback student for "Computer Science" course selection (use Riya's data, but adjust)
+    // We'll handle course selection mapping.
+
+    // ---------- Helper: find student by name, roll, course ----------
+    function findStudent(name, roll, course) {
+      const normalizedName = name.trim().toLowerCase();
+      const normalizedRoll = roll.trim().toLowerCase();
+      const normalizedCourse = course.trim();
+      
+      // First exact match
+      let match = studentDB.find(s => 
+        s.name.toLowerCase() === normalizedName && 
+        s.roll.toLowerCase() === normalizedRoll &&
+        s.course === normalizedCourse
+      );
+      
+      // if not exact, try roll only (demo friendly)
+      if (!match) {
+        match = studentDB.find(s => s.roll.toLowerCase() === normalizedRoll);
+      }
+      return match || null;
+    }
+
+    // ---------- Render result with student data ----------
+    function renderResult(student) {
+      if (!student) return;
+      
+      // build student details grid
+      const detailsHtml = `
+        <div class="detail-item"><div class="detail-icon"><i class="fas fa-user-graduate"></i></div><div class="detail-text"><div class="label">STUDENT NAME</div><div class="value">${student.name}</div></div></div>
+        <div class="detail-item"><div class="detail-icon"><i class="fas fa-id-card"></i></div><div class="detail-text"><div class="label">ROLL NUMBER</div><div class="value">${student.roll}</div></div></div>
+        <div class="detail-item"><div class="detail-icon"><i class="fas fa-layer-group"></i></div><div class="detail-text"><div class="label">CLASS / SECTION</div><div class="value">${student.classSec}</div></div></div>
+        <div class="detail-item"><div class="detail-icon"><i class="fas fa-qrcode"></i></div><div class="detail-text"><div class="label">REGISTRATION NO.</div><div class="value">${student.regNo}</div></div></div>
+        <div class="detail-item"><div class="detail-icon"><i class="fas fa-venus-mars"></i></div><div class="detail-text"><div class="label">GENDER</div><div class="value">${student.gender}</div></div></div>
+        <div class="detail-item"><div class="detail-icon"><i class="fas fa-calendar"></i></div><div class="detail-text"><div class="label">DATE OF BIRTH</div><div class="value">${student.dob}</div></div></div>
+      `;
+      studentDetailGrid.innerHTML = detailsHtml;
+      
+      totalMarksSpan.textContent = student.total;
+      percentageSpan.textContent = student.percentage + '%';
+      overallGradeSpan.textContent = student.grade;
+      
+      // remarks
+      remarksText.textContent = student.remarks;
+      
+      // rank
+      classRankSpan.innerHTML = `${student.rank.split('/')[0]} <span style="font-size:1.2rem;">/ ${student.rank.split('/')[1]}</span>`;
+      
+      // build table
+      let tableHtml = '';
+      student.subjects.forEach(sub => {
+        tableHtml += `<tr>
+          <td><span class="subject-name">${sub.name}</span> <span class="subject-code">(${sub.code})</span></td>
+          <td>${sub.max}</td><td>${sub.theory}</td><td>${sub.pract}</td><td><strong>${sub.total}</strong></td>
+          <td><span class="grade-badge grade-A">${sub.grade}</span></td><td class="status-pass">${sub.status}</td>
+        </tr>`;
+      });
+      marksTableBody.innerHTML = tableHtml;
+    }
+
+    // ---------- Show search, hide result ----------
+    window.showSearchAgain = function() {
+      searchSection.style.display = 'block';
+      resultSection.style.display = 'none';
+      searchError.textContent = '';
+    };
+
+    // ---------- Handle form submit ----------
+    window.handleLookup = function(event) {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+      const roll = rollInput.value.trim();
+      const course = courseSelect.value;
+      
+      if (!name || !roll || !course) {
+        searchError.textContent = '❌ Please fill all fields.';
+        return;
+      }
+
+      const student = findStudent(name, roll, course);
+      
+      if (!student) {
+        searchError.textContent = '⚠️ No result found. Check details or try demo: Riya Mehta / 2026-CS-1142 / Science';
+        return;
+      }
+
+      // success: render result and switch view
+      renderResult(student);
+      searchSection.style.display = 'none';
+      resultSection.style.display = 'block';
+      searchError.textContent = '';
+      
+      // scroll to top smoothly
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // ---------- Additional: prefill demo on page load (already set) ----------
+    // If user tries "Computer Science" course but uses Riya's roll, we handle.
+    // Also add one more student for CS course demo if needed.
+    // Extend DB with a Computer Science specific student (optional)
+    studentDB.push({
+      name: 'Karan Verma', roll: '2026-CS-1199', course: 'Computer Science',
+      dob: '30 Nov 2008', regNo: 'SAC/24/11882', gender: 'Male',
+      classSec: 'XII · Computer Science',
+      total: 452, percentage: 90.4, grade: 'A+', rank: '1 / 35',
+      remarks: 'Outstanding project work and programming skills.',
+      subjects: [
+        { name:'English', code:'ENG-301', max:100, theory:80, pract:18, total:98, grade:'A1', status:'Pass' },
+        { name:'Mathematics', code:'MATH-041', max:100, theory:88, pract:20, total:108, grade:'A1', status:'Pass' }, // (max 100? adjust)
+        { name:'Physics', code:'PHY-042', max:100, theory:72, pract:22, total:94, grade:'A1', status:'Pass' },
+        { name:'Computer Science', code:'CS-083', max:100, theory:78, pract:30, total:108, grade:'A1', status:'Pass' },
+        { name:'Chemistry', code:'CHE-043', max:100, theory:58, pract:20, total:78, grade:'B1', status:'Pass' }
+      ].map(s => ({...s, total: s.total > 100 ? 100 : s.total})) // cap
+    });
+    
+    // Also add rollnumber validation: any input is fine.
+    console.log('✅ Search ready — fill name, roll, course to view result.');
+  })();
+</script>
+
+<!-- minor style for subject-name, subject-code (used in js) -->
+<style>
+  .subject-name { font-weight: 600; color:#0f2d47; }
+  .subject-code { font-size:0.8rem; color:#60758b; margin-left:6px; }
+  .status-pass { color:#0e7330; font-weight:600; }
+  .info-list { list-style:none; padding-left:0; }
+  .info-list li { display:flex; gap:10px; padding:6px 0; }
+</style>
+
+</body>
+</html>
